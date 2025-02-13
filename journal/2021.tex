@@ -1,0 +1,716 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{tgpagella}
+\linespread{1.1}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage[normalem]{ulem}
+\usepackage{textcomp}
+\usepackage{hyperref}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+
+\usepackage{tikz-cd}
+\usepackage{color}
+
+\newtheorem{theo}{Theorem}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{lemm}[theo]{Lemma}
+\newtheorem{coro}[theo]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defi}[theo]{Definition}
+\newtheorem{ques}[theo]{Question}
+\newtheorem{exam}[theo]{Example}
+\newtheorem{cexam}[theo]{Counterexample}
+
+\newcommand{\kk}[1]{\mathbb{#1}}
+\newcommand{\cc}[1]{\mathcal{#1}}
+
+\def\^#1{^{[#1]}}
+\def\qandq{\quad\text{and}\quad}
+\def\ov#1{\overline{#1}}
+\def\rank{\operatorname{rank}}
+
+
+\def\lit#1#2{\bgroup\color{#1} #2\egroup}
+
+\def\eps{\varepsilon}
+\def\lra{\longrightarrow}
+
+\def\pd{\operatorname{pd}}
+\def\NN{\mathbf{N}}
+\def\ZZ{\mathbf{Z}}
+\def\QQ{\mathbf{Q}}
+\def\RR{\mathbf{R}}
+\def\CC{\mathbf{C}}
+\def\PP{\mathbf{P}}
+
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Img}{Im}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\sgn}{sgn}
+
+\newcommand{\ext}[1]{\bigwedge{}^{\!\!#1}\,}
+
+% Projective spaces
+\newcommand{\PC}[1]{\PP(\CC^{#1})}
+\newcommand{\PV}[1]{\PP(#1)}
+
+\def\<{\langle}
+\def\>{\rangle}
+\def\d{\mathrm{d}}
+
+\def\curv{\frac i{2\pi}\Theta}
+
+\newtheorem{question}{Question}
+
+\author{Gunnar Þór Magnússon}
+\date{\today}
+\title{Journal}
+
+\begin{document}
+
+\maketitle
+
+\section*{1. June 2021}
+
+\subsection*{Entire maps of finite degree are polynomials}
+
+Let $f : \kk C \to \kk C$ be a holomorphic map of degree $d$. If $f$ has an essential singularity at infinity, big Picard says it takes every value infinitely often, so that can't happen. If $f$ has a removable singularity at infinity, it is constant by Liouville. Therefore $f$ has a pole at infinity, which implies that it is a polynomial, necessarily of degree $d$.
+
+
+
+
+\section*{17. May 2021}
+\subsection*{Integrating over fibers}
+
+From math.SE\footnote{https://math.stackexchange.com/q/4140847/3225}:
+
+Let $f : \kk R \to \kk R$ be a continuous function, and let $v \in \kk R^n$. Then
+\[
+\int_{S^{n-1}} f(\langle x, v \rangle) \, d\sigma(x)
+= \omega_{n-2}\int_{-1}^1 f(|v| t) (1-t^2)^{(n-3)/2} dt,
+\]
+where $\omega_n$ is the volume of the $n$-sphere.
+
+
+I want to show this by factorizing the constant map $S^{n-1} \to \{*\}$ as 
+\[
+S^{n-1} \to [-|v|, |v|] \to \{*\},
+\]
+apply functoriality of the pushforward, and use integration over fibers.
+
+First assume $v = 0$. Then the statement we want to prove is
+\[
+\Vol(S^{n-1}) = \Vol(S^{n-2}) \int_{-1}^1 (1-t^2)^{(n-3)/2} dt.
+\]
+We have
+\[
+\int_{-1}^1 (1-t^2)^{(n-3)/2} dt
+= \frac{\sqrt \pi \Gamma((n-1)/2)}{\Gamma(n/2)}
+\]
+and
+\[
+\Vol(S^{n-1}) = \frac{2 \pi^{n/2}}{\Gamma(n/2)}
+\]
+so
+\begin{align*}
+\Vol(S^{n-2})
+\int_{-1}^1 (1-t^2)^{(n-3)/2} dt
+&= \frac{2 \pi^{(n-1)/2}}{\Gamma((n-1)/2)}
+\frac{\sqrt \pi \Gamma((n-1)/2)}{\Gamma(n/2)}
+\\
+&= \frac{2\pi^{n/2}}{\Gamma(n/2)}
+= \Vol(S^{n-1}).
+\end{align*}
+This checks out and is useful for checking that the exponent is correct. We don't have to go through this: the case $v = 0$ is equivalent to calculating $f = 1$ for a non-zero $v$.
+
+Now assume $v \not= 0$. Consider the map $p : \kk R^n \to \kk R$ given by $p(x) = \langle x, v \rangle / |v|$.
+We have
+\[
+|p(x)|^2
+= \frac{\langle x, v \rangle^2}{|v|^2}
+\leq \frac{|x|^2 |v|^2}{|v|^2} = 1
+\]
+with equality when $x$ is a multiple of $v$, so $p(x)$ ranges from $-1$ to $1$.
+If $H = \{ x \in \kk R^n \mid \langle x, v \rangle = 0\}$
+we get an orthogonal splitting
+\[
+\kk R^n \to H \oplus \kk R \frac{1}{|v|}v,
+\quad
+x \mapsto \Bigl(x - p(x) \frac{1}{|v|} v\Bigr) \oplus p(x) \frac{1}{|v|}v.
+\]
+Let $x \in S^{n-1}$, so
+\begin{align*}
+\Bigl|x - p(x)\frac{1}{|v|}v\Bigr|^2
+&= |x|^2 - 2 \frac{p(x)}{|v|} \langle x, v \rangle + \frac{p(x)^2}{|v|^2} |v|^2
+\\
+&= 1 - 2 \frac{\langle x, v \rangle^2}{|v|^2} + \frac{\langle x, v \rangle^2}{|v|^2}
+= 1 - p(x)^2.
+\end{align*}
+The fibers of $p$ are $p^{-1}(t) = \{ x \in S^{n-1} \mid \langle x, v \rangle/|v| = t \}$, and on them we have
+\[
+\Bigl|x-p(x)\frac{1}{|v|}v\Bigr|^2
+= 1 - t^2,
+\]
+so $x-p(x)\frac{1}{|v|}v \in S^{n-2}(\sqrt{1-t^2})$.
+
+We now want to calculate
+\[
+\int_{S^{n-1}} f(\langle x, v \rangle) \, d\sigma(x)
+= \int_{-1}^{1} p_*\bigl(f(\langle x, v \rangle) \, d\sigma(x)\bigr) dt.
+\]
+Pushforwards respect the wedge product, and we have $f(\langle x, v \rangle) = f(t|v|)$ on the fibers of $p$, so we get
+\[
+\int_{-1}^{1} p_*\bigl(f(\langle x, v \rangle) \, d\sigma_{n-1}(x)\bigr) dt
+= \int_{-1}^{1} f(t|v|) p_*\bigl(\sigma_{n-1}(x)\bigr) dt.
+\]
+Let $\frac{\partial}{\partial t}$ be the unit tangent field on $[-1,1]$. The differential of $p$ is
+\[
+p_*(x, \alpha) = \frac{\langle \alpha, v \rangle}{|v|},
+\]
+where $\alpha \in T_{S^{n-1},x}$, that is, $\alpha$ is such that $\langle \alpha, x \rangle = 0$. Let $\alpha(x) = v/|v| - \langle v, x \rangle/|v| x$. Then
+\[
+\langle \alpha, x \rangle
+= \frac{1}{|v|}(\langle v, x \rangle - \langle v, x \rangle |x|^2) = 0
+\]
+so $\alpha(x)$ is tangent to the sphere at $x$,
+and
+\[
+p_*(x, \alpha)
+= \frac{\langle v - \langle v, x \rangle x, v \rangle}{|v|^2}
+= \frac{|v|^2 - \langle v, x \rangle^2}{|v|^2}
+= 1 - p(x)^2
+\]
+so outside of $x = \pm v/|v|$ we have
+\[
+p_* \Bigl( \frac{1}{1-p(x)^2} \alpha \Bigr) = \frac{\partial}{\partial t}.
+\]
+We also have
+\[
+|\alpha(x)|^2
+= 1 - 2 \langle v, x \rangle^2 / |v|^2 + \langle v, x \rangle^2 / |v|^2
+= 1 - p(x)^2.
+\]
+
+The pushforward of the volume form on the sphere is the $1$-form on $[-1,1]$ defined by
+\[
+(p_* \sigma_{n-1})\Bigl( \frac{\partial}{\partial t}; t \Bigr)
+= \int_{p^{-1}(t)} \sigma_{n-1}(x_1, \ldots, x_{n-2}, \alpha),
+\]
+where $x_1,\ldots,x_{n-2}$ span the tangent space of $p^{-1}(t)$.
+
+
+
+The formula for the volume element on $j : S^{n-1} \subset \kk R^n$ is
+\[
+d\sigma(x) = j^*(\iota_x dV),
+\]
+where $x \in S^{n-1}$ and $dV$ is the volume element on $\kk R^n$. Then
+\[
+\iota_{\alpha(x)} d\sigma(x)
+= j^*(\iota_{v/|v|} \iota_x dV)
+\]
+because of anticommutativity of volume elements.
+We can pick $x_1,\ldots,x_{n-2}$ to be orthogonal to $x$; then
+\[
+\sigma_{n-1}(x_1,\ldots,x_{n-2},\alpha)
+= \Vol(x_1,\ldots,x_{n-2},v/|v|,x),
+\]
+where the volume is of the parallelepiped in $\kk R^n$ spanned by the vectors. All except $v/|v|$ are orthogonal to each other. We get
+\[
+\sigma_{n-1}(x_1,\ldots,x_{n-2},\alpha)
+= 1 - \sum_{j=1}^{n-2} \langle x_j, v \rangle / |v| - \langle x, v \rangle / |v|.
+\]
+(This might be missing a square root and some squares. Is the norm of $\alpha$ also 1?)
+Integrating the odd-degree polynomial factors over the sphere annihilates them, so we get
+\begin{align*}
+p_* \sigma_{n-1}\Bigl(\frac{\partial}{\partial t}; t \Bigr)
+&= \int_{p^{-1}(t)} \bigl(1 - \langle x, v \rangle / |v| \bigr) \, \sigma_{n-2}
+\\
+  &= (1-t^2)^{(n-2)/2} \Vol(S^{n-2}) \bigl(1 - \langle x, v \rangle / |v| \bigr).
+\end{align*}
+Then we should have (after remembering that we needed to scale by one over $1-p(x)^2 = 1-t^2$)
+\[
+\int_{S^{n-1}} f(\langle x, v \rangle) \sigma(x)
+= \int_{-1}^1 f(t|v|) \frac{(1-t^2)^{(n-2)/2} (1 - t)}{|v| (1-t^2)} \Vol(S^{n-2}) \, dt.
+\]
+
+
+SIDEBAR: Let $v_1,\ldots,v_{n-1}$ be orthonormal vectors in $\kk R^n$ and let $x \in \kk R^n$. Consider
+\[
+x' = \sum_{j=1}^{n-1} \langle x, v_j \rangle v_j.
+\]
+Then $x - x'$ is orthogonal to all of the $v_j$ because $\langle x - x', v_j \rangle = \langle x, v_j \rangle - \langle x, v_j \rangle = 0$. So
+\[
+x = \sum_{j=1}^{n-2} \langle x, v_j \rangle v_j + (x - x')
+\]
+is the orthogonal projection of $x$ onto the hyperplane spanned by
+the elements $v_1,\ldots,v_{n-1}$.
+Let $v_n$ be orthogonal to all of the $v_j$ and of norm
+$1$, so $x - x' = \langle x - x', v_n \rangle v_n$. Then
+\[
+\det(v_1,\ldots,v_{n-1}, x)
+= \det(v_1,\ldots,v_{n-1}, \langle x, v_n \rangle v_n)
+= \langle x, v_n \rangle,
+\]
+and
+\[
+\langle x, v_n \rangle^2
+= |x|^2 - \sum_{j=1}^{n-1} \langle x, v_j \rangle^2.
+\]
+
+
+
+
+\section*{5. May 2021}
+\subsection*{Return to kernels}
+
+Let $V$ be a vector space and $| \, \cdot \, |$ a norm on $V$. Set
+\[
+K(x,y) = \frac{|x+y|-|x-y|}{|x+y|+|x-y|}.
+\]
+We'd like to prove the kernel matrix associated to $n$ different points in $V$ is positive-semidefinite.
+
+Someone on math.SE did this for the original question by using a theorem of Schur on positive-semidefinite Hadamard products. It says that if $A$ and $B$ are positive-semidefinite, then the Hadamard product $A \odot B$ is as well. They applied this to the kernel matrices defined by $A(x,y) = |x+y|-|x-y|$ and $B(x,y) = 1/(|x+y|+|x-y|)$; we assume the points are picked in the open set where $|x+y| > |x-y|$.
+
+Let $x_1,\ldots,x_n$ be pairwise distinct points in $V$. Define
+\(
+A = (A(x_j,x_k))
+\).
+We know that
+\[
+|x+y|-|x-y| \leq |x + y + x - y| = 2 |x|.
+\]
+Using $|x-y|=|y-x|$ we get the upper bound $2|y|$, so
+\[
+|x+y|-|x-y| \leq 2 \min(|x|,|y|) = |x| + |y| - ||x| - |y||.
+\]
+
+The set of positive-definite Hermitian matrices is contractible: If $h_1$ and $h_2$ are positive-definite inner products and $x \in V$, then
+\[
+p(t) = (1-t) h_1(x, \ov x) + t h_2(x, \ov x)
+\]
+is a linear polynomial that satisfies $p(0) > 0$ and $p(1) > 0$, so $p(t) > 0$ for all $t$ in between. The same works for any interpolating functions that result in a monotonic $p$.
+
+
+
+I'd like to see a result where we can prove positive-definiteness by sandwiching a
+kernel between functions that are positive-definite.
+
+\begin{prop}
+Let $K_1, K_2, K_3 : V \times V \to \kk R$ be continuous symmetric functions. Suppose $K_1$ and $K_3$ are positive-definite and that $K_1 \leq K_2 \leq K_3$. Then $K_2$ is positive-definite.
+\end{prop}
+
+
+\section*{28. April 2021}
+\subsection*{A possibly semipositive kernel function}
+
+On math.SE\footnote{https://math.stackexchange.com/q/4116252/3225} someone came up with this. Let
+\[
+C = \{ x \in \kk R^n \mid x_j \geq 0 \text{ for all $j$}\}
+\]
+and define a function $K : C \times C \setminus \{(0,0)\} \to \kk R$ by
+\[
+K(x,y) = \frac{\sum_{j} \min(x_j, y_j)}{\sum_j \max(x_j, y_j)}.
+\]
+This function is continuous, smooth outside of the different diagonals, is symmetric, and satisfies $0 \leq K(x,y) \leq 1$ with $K(x,y) = 1$ if and only if $x = y$. It is not homogeneous, but satisfies $\lambda K(x,y) = K(\lambda x, \lambda y)$ for $\lambda \geq 0$.
+
+The question on math.SE asks whether the function $K$ defines a positive-semidefinite kernel. That is, let $x_1, \ldots, x_n \in \kk R^n$ and define a matrix $B = (K(x_j,x_k))$. Is $B$ semi-positive definite? I think if we restrict to the interior of $C$ we can ask whether $B$ is positive-definite.
+
+The ``shape'' of the matrix $B$ is
+\[
+B =
+\begin{pmatrix}
+1  & \cdots & b_{1n}
+\\
+\vdots & \ddots & \vdots
+\\
+b_{n1} & \cdots & 1
+\end{pmatrix}
+\]
+where $b_{jk} = b_{kj}$ and $0 \leq b_{jk} \leq 1$. If $n = 2$ these matrices satisfy $\tr B = 2 > 0$ and $\det B = 1 - b_{12}^2 \geq 0$, so they are positive-definite on the interior of $C$. In general, these matrices are not positive-semidefinite. Having numpy cruch some examples shows that the ratio of positive-definite matrices to general ones goes from $1$ when $n = 2$ to about $0.8$ when $n = 3$, and is less than one-millionth already when $n = 10$. As $n$ grows, we then expect almost none of these matrices to be positive-definite.
+
+However, having numpy randomly sample the space of matrices generated by the kernel function $K$ has \emph{only} turned up matrices that are positive-definite in all dimensions I've tried.
+
+Recall that
+\[
+\min(x,y) = \frac{x + y - |x - y|}{2}
+\qandq
+\max(x,y) = \frac{x + y + |x - y|}{2}.
+\]
+Set $\nu = (1,\ldots,1) \in \kk R^n$. Then
+\begin{align*}
+\frac{\sum_j \min(x_j,y_j)}{\sum_j \max(x_j,y_j)}
+= \frac{\langle x + y, \nu \rangle - |x-y|_1}{\langle x + y, \nu \rangle + |x-y|_1}
+= \frac{|x+y|_1 - |x-y|_1}{|x+y|_1 + |x-y|_1},
+\end{align*}
+where $|\,\cdot\,|_1$ is the $1$-norm, because $\langle x, \nu \rangle = |x|_1$ for vectors $x$ with all $x_j \geq 0$.
+
+We have
+\[
+K(x,y)
+= 1 - \frac{2 t}{1 + t} = \frac{1-t}{1+t},
+\]
+where $t = |x-y|_1/|x+y|_1$, which looks very familiar. It's close to being the angle-doubling formula for tan, but the denominator should have $t^2$. Our $t > 0$, so we can use its square root $s = \sqrt t$ and write
+\[
+K(x,y) = \frac{1-s^2}{1+s^2}
+= \frac{1-\tan^2 \theta}{1 + \tan^2 \theta}
+= \frac{\cos^2\theta - \sin^2\theta}{\cos^2\theta + \sin^2 \theta}
+= \cos 2\theta,
+\]
+where $\tan \theta = s = \sqrt t = \sqrt{|x-y|_1 / |x+y|_1}$.
+That is,
+\[
+\theta(x,y) = \tan^{-1} \sqrt{\frac{|x-y|_1}{|x+y|_1}}.
+\]
+I'm not sure this is helpful. As $0 \leq K(x,y) \leq 1$ we can just write $K(x,y) = \cos \theta(x,y)$ for $0 \leq \theta \leq \pi/2$, or $0 \leq 2\theta \leq \pi$.
+
+Let $v_1, \ldots, v_n \in \kk R^n$ and define a symmetric matrix $B = (K(v_j, v_k))$. Let $x = (x_1, \ldots, x_n)$, then the associated quadratic form is
+\begin{align*}
+q(x)
+= \sum_{jk} K(v_j, v_k) x_j x_k
+&= \sum_{jk} \bigl(
+1 - 2 \sin^2 \theta_{jk}
+\bigr) x_j x_k.
+\end{align*}
+We'd like to write this as a square, something like
+\begin{align*}
+q(x) = \sum_{jk} \bigl(\cos 2\theta_{jk} \bigr) x_j x_k
+&= \Bigl(\sum_{j} \cos \rho_jx_j \Bigr)^2
+\\
+&= \sum_{jk} \cos \rho_j\cos \rho_k \, x_j x_k.
+\end{align*}
+I think the condition to decompose the angle like this will only be fulfilled when $K$ satisfies a version of the parallelogram rule.
+
+
+\section*{23. April 2021}
+
+\subsection*{A natural bilinear form}
+
+Someone on math.SE found a natural quadratic form on special kinds of vector spaces. Let $V$ be a vector space over $k$ and consider $V \oplus V^*$. On this space, we have
+\[
+q(x, \alpha) = \alpha(x).
+\]
+This is a quadratic form, as $q(\lambda(x,\alpha)) = q(\lambda x, \lambda\alpha) = \lambda^2 q(x, \alpha)$. The associated bilinear form is
+\[
+b((x, \alpha), (y, \beta))
+= \frac12\bigl(q(x + y, \alpha + \beta) - q(x, \alpha) - q(y,\beta)\bigr)
+= \frac12 \bigl(\alpha(y) + \beta(x)\bigr).
+\]
+We can also find this form by noting the linear morphism
+\[
+V \oplus V^* \to (V \oplus V^*)^* = V^* \oplus V,
+\quad
+(x, \alpha) \mapsto (\alpha, x)
+\]
+yields the same bilinear form (up to a constant). This bilinear form is
+nondegenerate. Over $\kk R$ or $\kk C$ it is of mixed signature (if
+$q(x,\alpha)$ is positive then $q(-x,\alpha)$ is negative).
+
+If $(v_1, \ldots, v_n)$ is a basis of $V$, the matrix of this bilinear form is
+\[
+\begin{pmatrix}
+0 & I_n \\
+I_n & 0
+\end{pmatrix}.
+\]
+If we look at the augmented matrix
+\[
+\begin{pmatrix}
+0 & I_n & I_n & 0 \\
+I_n & 0 & 0 & I_n
+\end{pmatrix}
+\]
+and perform elementary operations, we see it is similar to
+\[
+\begin{pmatrix}
+I_n & 0 \\
+0 & -I_n
+\end{pmatrix},
+\]
+so over $\kk R$ the signature of the form is $(\dim V, \dim V)$. (Over $\kk C$ there's only one nondegenerate bilinear form.)
+
+There's nothing stopping us from doing this on a holomorphic bundle $E \oplus E^* \to X$. We get a holomorphic nondegenerate bilinear form $b$. We could look for connections that are compatible with it, in the sense that
+\[
+d b(s, t) = b(Ds, t) + b(s, Dt)
+\]
+for sections $s, t$ of $E \oplus E^*$. If $s$ and $t$ are holomorphic, so is the function $b(s, t)$, so I think $D^{0,1} = \bar\partial$. I think we can split $\partial b(s, t)$ in two halves and define
+\[
+\frac 12 d b(s, t) = b(Ds, t) = b(s, Dt)?
+\]
+But then whatever we get won't satisfy the Leibniz rule.
+
+
+\section*{19. April 2021}
+\subsection*{Nowhere-vanishing holomorphic one-form}
+
+
+I saw a paper on the arXiv\footnote{https://arxiv.org/abs/2104.07074} about varieties with a nowhere-vanishing holomorphic one-form. Some examples of those are a projective bundle over a torus, and large symmetric powers of curves that fiber over the curve's Jacobian. (Or compact Kahler manifolds that surject onto their Albanese variety, like ones with nef anticanonical bundle\footnote{https://arxiv.org/abs/1305.4397}, I suppose.) They have in common that some of the higher Chern classes of the manifold vanish.
+
+I was thinking whether we can construct a connection on the tangent bundle of the manifold whose curvature form vitnesses some of the vanishing? Let $\theta \in H^0(X, \Omega^1)$ be a nowhere-zero form. We get a short exact sequence
+\[
+\begin{tikzcd}
+0 \ar[r] &
+\Ker \theta \ar[r] &
+T_X \ar[r] &
+L \ar[r] &
+0,
+\end{tikzcd}
+\]
+where $L = T_X / \Ker \theta$ is a line bundle, and in fact an induced isomorphism $\theta : L \to \cc O_X$.
+
+From this we get a smooth section $\nu \in \cc C^\infty(X, T_X)$ such that $\theta(\nu) = 1$ on $X$. We can only guarantee a smooth section, not holomorphic, because we don't know when the obstruction to a lift of $\theta^{-1}(1)$ in $H^1(X, \Ker \theta)$ is zero.
+
+
+We'd like to define a connection $D$ on $T_X$ that satisfies
+\[
+\theta(D\xi) = d \theta(\xi).
+\]
+If $\xi$ is a section of $T_X$, we write
+\[
+\xi = (\xi - \theta(\xi)\nu) + \theta(\xi) \nu
+\]
+for the decomposition of $\xi$ into a part in $\Ker \theta$ and an orthogonal complement,
+and define
+\[
+D\xi = d(\theta(\xi)) \otimes \nu.
+\]
+Then $\theta(D\xi) = d \theta(\xi)$. If $f$ is a smooth function, we have
+\[
+D(f\xi)
+= d(\theta(f\xi)) \otimes \nu
+= df \otimes \theta(\xi) \nu + f d\theta(\xi) \otimes \nu
+= df \otimes \theta(\xi) \nu + f D\xi,
+\]
+which is not equal to $df \otimes \xi + f D\xi$,
+so $D$ is not a connection.
+
+This is ``lucky'', because if it were the curvature form of $D$ would be
+\begin{align*}
+D^2 \xi
+= D(D\xi)
+&= D(d \theta(\xi) \otimes \nu)
+\\
+&= d^2 \theta(\xi) \otimes \nu - d\theta(\xi) \wedge D\nu
+\\
+&= - d\theta(\xi) \wedge d\theta(\nu) \otimes \nu
+= 0
+\end{align*}
+as $\theta(\nu) = 1$, so $D$ would be a flat connection on $T_X$. This contradicts the basic examples that exist, because some of their Chern classes are nonzero (and they're not complex tori).
+
+I suppose the moral of the story is that we can't define a connection by just working on a piece of a decomposition of the bundle we care about. Or that I shouldn't try to do math in my head in the middle of the night while my daughter won't sleep.
+
+
+\paragraph{}
+
+But wait. Suppose we pick a connection $D$ on $\Ker \theta$. We then define an operator $\nabla$ on $T_X$ by
+\[
+\nabla \xi
+= D(\xi - \theta(\xi) \nu) + d\theta(\xi) \otimes \nu.
+\]
+If $f$ is a smooth function, we have
+\begin{align*}
+\nabla(f \xi)
+&= D(f\xi - f(\theta(\xi) \nu) + df \otimes \theta(\xi) \nu + f d\theta(\xi) \nu
+\\
+&= df \otimes (\xi - \theta(\xi) \nu) + df \otimes \theta(\xi) \nu + f D(\xi - \theta(\xi) \nu) + f d\theta(\xi) \otimes \nu
+\\
+&=
+df \otimes \xi + f \nabla \xi,
+\end{align*}
+so $\nabla$ is a connection. We have
+\[
+\nabla^2 \xi = D^2(\xi - \theta(\xi) \nu),
+\]
+as the other part is zero as we saw above. Note that
+\[
+\nabla^2 \nu = D^2(\nu - \nu) = 0,
+\]
+so $\dim \Ker \nabla^2 \geq 1$ everywhere on $X$. Does it follow that $\wedge^n \nabla^2 = 0$? If so, then the Chern form $c_n(\nabla) = \tr \wedge^n \nabla^2 = 0$, and by Chern--Weil we get $c_n(T_X) = 0$.
+
+After taking a walk, this follows directly from the short exact sequence
+\[
+\begin{tikzcd}
+0 \ar[r] &
+\Ker \theta \ar[r] &
+T_X \ar[r] &
+\cc O_X \ar[r] &
+0
+\end{tikzcd}
+\]
+and the additivity of the total Chern class $c(T_X) = c(\Ker \theta) \cup c(\cc O_X)$, which gives
+\[
+c_n(T_X) = c_{n-1}(\Ker \theta) \cup c_1(\cc O_X) = 0.
+\]
+
+
+\section*{10. March 2021}
+
+\subsection*{Invariant Cartan structure equation}
+
+In complex differential geometry, the Cartan structure equation
+$$
+i\Theta
+= -iH^{-1} \partial \bar\partial H
++ i H^{-1} \partial H \wedge H^{-1} \bar\partial H
+$$
+for the curvature form of a Chern connection on a holomorphic vector bundle $(E, h) \to X$ lets us calculate a lot of things. The problem (to me) is that it uses the moving frame formulation of the curvature form, while I want to use the connection formulation for everything. I'd like to have some invariant way of using this equation.
+
+I've played around with taking various derivatives, like $\partial\bar\partial$ of $\langle s, t \rangle$ or $\log |\langle s, t\rangle|^2$. This gives things that sometimes look interesting but are either not what we're looking for or problematic in other ways. I wonder if I'm not overthinking this? By just taking the derivatives of the metric we get
+$$
+\langle \Theta s, t \rangle
+= \langle D s, D t \rangle
+- \partial\bar\partial \langle s, t \rangle
+$$
+which might be enough for some of the applications where the Cartan equations are used.
+
+For example, if $\cc S \to \Gr(k, V)$ is the universal subbundle of the Grassmannian, and $f,g \in \Hom(S,V/S)$ are elements of the tangent space at $S$, then
+\begin{align*}
+\partial_f\bar\partial_g h_S(s,t)
+= \partial_f \bar\partial_g h_V(js,jt)
+&= \partial_f h_V(js, (\partial_g j)(t) + jD_St)
+\\
+&= h((\partial_f j)(s) + jD_S s,(\partial_g j)(t) + jD_St).
+\end{align*}
+We have $(\partial_fj)(s) = f(s)$ (somehow), so
+$$
+\partial_f\bar\partial_g h_S(s,t)
+= h_S(D_{S,f} s, D_{S,g} t) + h_Q(f(s),f(g)).
+$$
+Rearranging according to our version of Cartan's equation gives
+$$
+\langle F_{fg}s,t \rangle
+= h_S(D_{S,f} s, D_{S,g} t) - \partial_f\bar\partial_g h_S(s,t)
+= -h_Q(f(s),g(t)).
+$$
+The subbundle is then seminegative; we have
+$$
+\langle F_{ff}s,s \rangle
+= -h_Q(f(s),f(s)).
+$$
+If $\dim S > 1$ then there always exists a nonzero morphism $f \in \Hom(S, V/S)$ such that $\Ker f \not= 0$. For such a morphism and $s \in \Ker f \setminus \{0\}$ we have $\langle F_{ff}s, s \rangle = 0$ while $f \not=0$ and $s \not= 0$, so $\cc S$ is only seminegative in this case.
+
+
+\section*{2. March 2021}
+
+\subsection*{Estimating the norm of the exterior product}
+
+Let \(V\) be a real finite-dimen\-sional vector space, and let \(\bigwedge^\bullet V\) be the exterior algebra of \(V\).
+An inner product on \(V\) induces inner products on each component \(\bigwedge^k V\) of the exterior algebra.
+Recall that we have the exterior product
+\[
+\ext{p} V \times \ext{q} V \to \ext{p+q} V,
+\quad
+(u, v) \mapsto u \wedge v.
+\]
+Since all the spaces here are finite-dimensional, there exist constants \(C = C(p,q,n)\) such that
+\[
+|u \wedge v| \leq C |u| \, |v|
+\]
+for all \(u \in \ext p V\) and \(v \in \ext q V\). Can we estimate these constants?
+
+The answer apparently has applications to physics.
+I don't understand the connection to physics or the physical motivation, but in a \href{https://aip.scitation.org/doi/10.1063/1.1703969}{1961 paper} the physicist \href{https://en.wikipedia.org/wiki/Yang_Chen-Ning}{Yang Chen-Ning} conjectured that for even-dimensional spaces the optimal bound is achieved on powers of the standard symplectic form.
+As
+\[
+\frac{\omega^p}{p!} \wedge \frac{\omega^q}{q!} = \binom{p+q}p \frac{\omega^{p+q}}{(p+q)!},
+\]
+where \(\omega = \sum_{i=1}^n dx_{2i-1} \wedge dx_{2i}\) and \(|\omega^p / p!|^2 = \binom np\), the conjecture is that
+\[
+C(2p,2q,2n) = \tbinom{p+q}p\sqrt{\frac{\binom{n}{p+q}}{\binom np \binom nq}}.
+\]
+Yang claims to prove this for the case of \(p = 1\) in his 1961 paper, though I don't understand his proof.
+A \href{https://arxiv.org/abs/1409.3931}{preprint from 2014} claims to prove more cases of the conjecture; again the details of the proof defeat me.
+
+There are two ways of getting rather brutal estimates for these constants.
+Let \((v_1, \ldots, v_n)\) be an orthonormal basis of \(V\).
+Then \((v_I)_{|I| = p}\) and \((v_J)_{|J|=q}\) are orthonormal bases of \(\ext p V\) and \(\ext q V\).
+If \(u\) and \(v\) are elements of these bases, then \(u \wedge v\) is either 0 or has norm 1.
+
+For our first attempt, let \(x = \sum_{|I|=p} x_I v_I\) and \(y = \sum_{|J|=q} y_J v_J\) be elements of \(\bigwedge^p V\) and \(\bigwedge^q V\).
+Then
+\[
+|x \wedge y|
+=
+\biggl|
+\sum_{|I|=p, |J|=q} x_I y_J v_I \wedge v_J
+\biggr|
+\leq
+\sum_{|I|=p, |J|=q} |x_I y_J|
+= \sum_{|I|=p} |x_I| \cdot \sum_{|J|=q} |y_J|.
+\]
+By taking the inner product of \(x\) and the vector whose elements are the signs of each \(x_I\) and applying Cauchy--Schwarz, we get
+\[
+\sum_{|I|=p} |x_I| \leq \sqrt{\tbinom np} |x|.
+\]
+This gives
+\[
+|x \wedge y| \leq \sqrt{\tbinom np \tbinom nq} |x| |y|.
+\]
+Our first estimate is thus \(C(p,q,n) \leq \sqrt{\binom np \binom nq}\).
+This is likely to be a bad estimate, because when applying the triangle inequality above we assigned equal weight to all expressions \(|v_I \wedge v_J|\), even though many of them were zero.
+We also applied the Cauchy--Schwarz inequality on top of the triangle one.
+The conditions for those inequalities to be exact are orthogonal -- the triangle one is exact when all the vectors lie on a straight line, while Cauchy--Schwarz is exact when all the vectors are orthogonal -- which should yield suboptimal bounds.
+
+For our second attempt, we consider the bilinear map
+\[
+b : \ext p V \otimes \ext q V \to \ext {p+q} V,
+\quad
+u \otimes v \mapsto u \wedge v.
+\]
+Its operator norms satisfy \(\|b\|^2 \leq |b|^2\), where
+\[
+\|b\|^2 = \sup_{x,y} \frac{|b(x,y)|^2}{|x|^2|y|^2}
+\]
+and where \(|b|\) is the Hilbert--Schmidt norm. We can calculate that norm by counting the number of non-zero entries in the matrix for \(b\).
+
+Let then \(I = (i_1, \ldots, i_p)\) be a multiindex. We can choose \(\binom{n-p}{q}\) indices \(J = (j_1, \ldots, j_q)\) such that the corresponding basis elements \(v_I\) and \(v_J\) satisfy \(b(v_I \otimes v_J) = v_I \wedge v_J \not= 0\). As there are \(\binom np\) ways of picking \(I\), we conclude that the Hilbert--Schmidt norm of \(b\) is
+\[
+|b|^2 = \tbinom np \tbinom {n-p}q = \tbinom n{n-p} \tbinom {n-p}q.
+\]
+We then get a slightly better estimate
+\[
+C(p,q,n)
+\leq \sqrt{\tbinom n{n-p} \tbinom {n-p}q}
+\leq \sqrt{\tbinom np \tbinom nq}
+\]
+with equality in the second place if and only if \(p = 0\) or \(p = n\).
+
+A fun fact is that these estimates are arbitrarily bad.
+When \(p + q = n\), the Hodge star operator gives an isometry \(\bigwedge^q V \cong \bigwedge^p V\) and the Cauchy--Schwarz inequality gives
+\[
+|u \wedge v| \leq |u| |v|,
+\]
+so \(C(p,n-p,n) = 1\), which agrees with Yang's conjectured value when \(p\) and \(n\) are even.
+Our best estimate in this case is
+\[
+C(2p,2n-2p,2n) \leq \sqrt{\tbinom {2n-2p}{2p}},
+\]
+which goes to infinity as \(n\) grows.
+
+
+\bibliographystyle{alpha}
+\bibliography{main}
+
+
+\end{document}
+

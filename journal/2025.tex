@@ -1,0 +1,721 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{tgpagella}
+\linespread{1.1}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage[normalem]{ulem}
+\usepackage{textcomp}
+\usepackage{hyperref}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+
+\usepackage{tikz-cd}
+\usepackage{color}
+
+\newtheorem{theo}{Theorem}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{lemm}[theo]{Lemma}
+\newtheorem{coro}[theo]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defi}[theo]{Definition}
+\newtheorem{ques}[theo]{Question}
+\newtheorem{exam}[theo]{Example}
+\newtheorem{cexam}[theo]{Counterexample}
+
+\newcommand{\kk}[1]{\mathbb{#1}}
+\newcommand{\cc}[1]{\mathcal{#1}}
+
+\def\^#1{^{[#1]}}
+\def\qandq{\quad\text{and}\quad}
+\def\ov#1{\overline{#1}}
+\def\rank{\operatorname{rank}}
+
+
+\def\lit#1#2{\bgroup\color{#1} #2\egroup}
+
+\def\eps{\varepsilon}
+\def\lra{\longrightarrow}
+
+\def\pd{\operatorname{pd}}
+\def\NN{\mathbf{N}}
+\def\ZZ{\mathbf{Z}}
+\def\QQ{\mathbf{Q}}
+\def\RR{\mathbf{R}}
+\def\CC{\mathbf{C}}
+\def\PP{\mathbf{P}}
+
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Img}{Im}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\sgn}{sgn}
+
+\newcommand{\ext}[1]{\bigwedge{}^{\!\!#1}\,}
+
+% Projective spaces
+\newcommand{\PC}[1]{\PP(\CC^{#1})}
+\newcommand{\PV}[1]{\PP(#1)}
+
+\def\<{\langle}
+\def\>{\rangle}
+\def\d{\mathrm{d}}
+
+\def\curv{\frac i{2\pi}\Theta}
+
+\newtheorem{question}{Question}
+
+\author{Gunnar Þór Magnússon}
+\date{\today}
+\title{Journal}
+
+\begin{document}
+
+\maketitle
+
+\section{13. February 2025}
+
+
+If $X$ is a compact complex manifold with a Hermitian metric $\omega$ and $f : D \to X$ is a holomorphic function we set
+\[
+n(f) = \int_{D} \frac{\|f'(z)\|^2}{(1-|z|^2)^2} d\lambda(z).
+\]
+We then define
+\[
+A = \biggl\{
+f : D \to X
+\Bigm|
+\int_{D} \frac{\|f'(z)\|^2}{(1-|z|^2)^2} d\lambda(z) < \infty
+\biggr\}.
+\]
+
+
+
+\section{12. February 2025}
+
+
+I'm not sure $\Hom(D,X)$ is a manifold.
+Take $X = \PP^1$ for example.
+We have $\CC \subset \PP^1$ so $\cc O_{\CC}(D) = \Hom(D,\CC) \subset \Hom(D,\PP^1)$.
+Isn't that too big to be a manifold?
+It's not a Banach space.
+We would need to take something like the Bergman space for that:
+\[
+A = \biggl\{
+f : (D,0) \to (X,x) 
+\Bigm|
+\int_D \|f'\|^2 \, d\lambda < \infty
+\biggr\}.
+\]
+
+Anyway.
+Say that works out.
+What's the plan?
+
+The plan is to look at the set $A$ of all maps of the disk into the space.
+Probably only the ones with $f'(0)$ on a given line $L \subset T_{X,x}$.
+Then we want to connect some property of $(X,\omega)$ with an obstruction to taking limits of maps in this space:
+If $\omega$ is negatively curved there should be such an obstruction, and if it is not we should be able to do it.
+The limits we want to look at have something to do with the function
+\[
+\nu : A \to \RR,
+\quad
+f \mapsto \| f'(0) \|_\omega,
+\]
+which we would like to make as large as possible.
+Preferably we want a topology on $A$ and for $\nu$ to be (semi-)continuous.
+So given an $f$ with some $\nu(f)$, there should be an obstruction to deforming $f$ in a direction that increases $\nu(f)$ given by the curvature of $\omega$.
+For that sentence to make sense we need a manifold structure on $A$, otherwise we don't have deformations in certain directions.
+
+What's the connection with the curvature?
+We're looking at maps $f : D \to X$ with $f'(0) \not= 0$, so they're embeddings near $0$.
+We have an exact sequence
+\[
+0 \longrightarrow T_{D} \longrightarrow T_{X|D} \longrightarrow N_{D/X} \longrightarrow 0
+\]
+near $0$ so Codazzi--Griffiths gives the curvature on $D$ induced by the metric on $X$.
+We get a degenerate metric $f^*\omega$ on $D$ that is a metric near $0$.
+Its curvature tensor is
+\[
+R_{f^*\omega}
+= f^* R_\omega - \sigma^*q,
+\]
+where $q$ is the metric on $N_{D/X}$ and $\sigma$ is the second fundamental form.
+Then
+\begin{align*}
+R_{f^*\omega}(\xi,\ov\xi,\xi,\ov\xi)
+&= f^* R_\omega(\xi,\ov\xi,\xi,\ov\xi) - \sigma^*q(\xi,\ov\xi,\xi,\ov\xi)
+\\
+&= H_\omega(f_*\xi) \| f_*\xi \|^4 - \sigma^*q(\xi,\ov\xi,\xi,\ov\xi).
+\end{align*}
+Wu showed there always exists a $f$ such that $f_*\xi$ is a given tangent field and
+\[
+R_{f^*\omega}(\xi,\ov\xi,\xi,\ov\xi)
+= H_\omega(f_*\xi) \| f_*\xi \|^4.
+\]
+When $H_\omega \geq 0$ this means we can arrange for $f^*\omega$ to be nonnegatively curved at $0$.
+
+If this were to work out, we would be able to embed an arbitrarily large disk in any direction with $H(\xi) \geq 0$.
+But pick a manifold with a metric with $H < 0$ and then some other metric that has $H' \geq 0$ in some direction.
+Then the Kobayashi metric would degenerate in that direction; but aren't manifolds with $H < 0$ hyperbolic?
+
+
+
+I want to calculate an example.
+I want to look at a metric $h$ on $D$ that has positive curvature somewhere, say at $0$, and see that this doesn't mean there exists an entire curve that maps into $D$ (because of Liouville).
+We of course have the flat metric on $D$, and no large curve there.
+
+
+\section{11. February 2025}
+
+Demailly defined algebraic hyperbolicity once:
+
+A projective variety $X$ is \emph{algebraically hyperbolic} if there exists an ample bundle $L \to X$ and $\eps > 0$ such that for every curve $C$ and nonconstant $f : C \to X$ we have
+\[
+\eps \deg_L C \leq 2g(C) - 2.
+\]
+In particular, any variety that contains a rational or elliptic curve is not algebraically hyperbolic.
+
+Being Kobayashi hyperbolic implies being algebraically hyperbolic.
+J-P wanted Mickhail use this to show that some varieties with $c_1 = 0$ were not Kobayashi hyperbolic, by constructing a sequence of curves $g_k$ on $X$ such that the limit on the right-hand side goes to zero.
+(Originally J-P considered singular curves lying on $X$, and took the genus of the normalization, which would let one approach zero this way.)
+
+This property is apparently not stable under deformations, because a very general hypersurface in $\PP^n$ is algebraically hyperbolic but we don't know more.
+The Fermat surfaces contain rational curves, so we can in fact not pass to the limit.
+That is, being algebraically hyperbolic is not a closed property in families.
+Is it open?
+Is being Kobayashi hyperbolic open in families?
+(Brody seems to have proved it is in the analytic topology; seems to be open for the Zariski topology.)
+
+Demailly proves Kobayashi is open in families with respect to the Euclidean topology, and that algebraic hyperbolicity is open in families with respect to the countable Zariski topology (where closed sets are countable unions of algebraic sets).
+He doesn't know (at the time of writing) whether algebraic hyperbolicity is open in the Euclidean topology.
+
+\begin{ques}
+Let $\pi : X \to D$ be a family of smooth projective varieties over the unit disk.
+Suppose $X_0$ is algebraically hyperbolic.
+Is $X_t$ algebraically hyperbolic for $|t|$ small enough?
+\end{ques}
+
+Do we know an abelian variety is not algebraically hyperbolic?
+If we did, could we conclude that Kummer surfaces are not algebraically hyperbolic?
+If so, and we had openness, we could conclude K3 surfaces are not algebraically hyperbolic.
+(A Kummer surface has 16 rational curves from the resolution of the double points of the quotient, so it is not algebraically hyperbolic.)
+
+
+Demailly proves:
+If $X$ is algebraically hyperbolic, then any map $Z \to X$ from an Abelian variety $Z$ is constant.
+If $X$ is itself an Abelian variety the identity map $X \to X$ is nonconstant, so $X$ cannot be algebraically hyperbolic.
+
+
+If $X$ is not algebraically hyperbolic there exists a sequence $C_n$ of curves in $X$ such that $2(g(\ov C_n) - 1)/\deg_\omega C_n \to 0$ for some Hermitian metric $\omega$ on $X$.
+Suppose $X_{t_\nu}$ is a sequence of non-hyperbolic manifolds where $t_\nu \to t$.
+Then there are sequences of curves $C_{\nu_n}$ like above on each $X_{t_\nu}$.
+Unlike the Kobayashi case these don't all have the same domain, so we can't apply Ascoli--Arzela.
+
+
+
+A manifold $X$ is \emph{Brody hyperbolic} if any holomorphic map $f : \CC \to X$ is constant.
+It is \emph{Kobayashi hyperbolic} if the Kobayashi metric
+\[
+\kappa(\xi) 
+= \inf_\lambda\{ f : (D,0) \to (X,x) \mid \lambda f'(0) = \xi \}
+\]
+is nondegenerate.
+This is essentially one over the radius of the largest disk we can map into $X$ at $x$ in the direction of $\xi$.
+The two are equivalent for compact manifolds.
+
+Wu had an expression for the holomorphic sectional curvature of a metric.
+Given $\xi \in T_{X,x}$ we look at $f : (D,0) \to (X,x)$ such that $f'(0) = \xi$.
+Codazzi--Griffiths shows that
+\[
+R_{f^*\omega,0}\Bigl(\frac{\partial}{\partial z}\Bigr)
+\leq R_{\omega,x}(\xi, \ov\xi, \xi, \ov\xi) 
+= H(\xi) |\xi|^4
+\]
+and Wu showed we can get equality. 
+We have
+\[
+H(\xi/\lambda) |\xi/\lambda|^4
+= \frac{1}{|\lambda|^4} H(\xi)|\xi|^4,
+\]
+so if $\kappa(\xi) > 0$ this is something nonzero.
+
+On a manifold $(X,\omega)$ with $s = 0$ we have
+\[
+\int_{S(T_{X,x}, \omega)} \!\!\! H(\xi) \, d\sigma(\xi) = 0
+\]
+for every $x$.
+For every $x$ there thus exists a $\xi \in T_{X,x}$ with $H(\xi) = 0$.
+If $R \not= 0$ there are also $\nu$ with $H(\nu) < 0$ and $H(\nu) > 0$.
+Can we enlarge any $f : (D(0,r), 0) \to (X,x)$ with $f'(0) = \xi$ into a slightly larger disk $D(0,r')$ if $H(\xi) = 0$?
+
+
+
+Get inspired by the proof of the Riemann mapping theorem.
+Let
+\[
+\cc F
+= \{ f : (D,0) \to (X,x) \mid f'(0) \in \CC \xi \}.
+\]
+We want to find an element in this family that maximizes $|f'(0)| / |\xi|$.
+First need to show that it is a normal family:
+Any sequence of functions in $\cc F$ has a subsequence that converges to a holomorphic function on compact sets in $D$.
+If $\cc F$ is compact then the limit is in $\cc F$.
+We want $\cc F$ \emph{not} to be compact so $X$ won't be Kobayashi hyperbolic.
+
+
+Let $A = \{f : (D, 0) \to (X,x) \}$.
+This is just a set, not a vector space or a subset of one.
+Pick a Hermitian metric $\omega$ on $X$.
+Can define some kind of product $p : A \times A \to \CC$ by
+\[
+p(f,\bar g)
+= \int_D \omega( f'(z), g'(z) ) \, d\lambda(z),
+\]
+where $d\lambda$ is the Lebesgue measure on $D$.
+Maybe instead want to define
+\[
+d(f,g)
+= \int_D \|f' - g'\|_\omega \, d\lambda(z).
+\]
+Then $d(f,g) = d(g,f)$ and we have the triangle inequality.
+If $d(f,g) = 0$ then $f' = g'$ on all of $D$.
+Since $f(0) = g(0)$ we probably get $f(z) = g(z)$ by integrating along a path; can do that in coordinate patches to reduce to $X = \CC^n$.
+May not have $d(f,g) < \infty$ for all $f,g$.
+Could restrict to the ones that do, could add something like $e^{-|z|^2}$, or other weight to enlarge the set.
+Poincar\'e metric, maybe?
+
+This would all be be great, except the integrand doesn't make sense unless $f(z) = g(z)$ for all $z$.
+Maybe this is where we have to start assuming things, like that $X$ is simply connected and try to joink things together via homotopies and hope that everything comes out independent of those.
+Specifically, given $f$ and $g$ I would like there to be a family $H = H_{f,g} : D \times [0,1] \to X$ of maps such that $H$ restricted to $D \times \{t\}$ is holomorphic, $H(z,0) = f(z)$ and $H(z,1) = g(z)$, and parallel transport the tangent vectors to the right stalks along $H$, and then do the above.
+
+So let $f,g$ be two maps and suppose we have a homotopy $H$ between them.
+Then we get paths $\gamma_z(t) = H(z,t)$ from $f(z)$ to $g(z)$ for every $z$, and thus parallel transports $\Gamma(H)_z : T_{X,f(z)} \to T_{X,g(z)}$.
+We try to define
+\[
+d(f,g)
+= \int_D \| \Gamma(H)_z(f'(z)) - g'(z) \|_{\omega(g(z))} \, d\lambda(z).
+\]
+A priori this depends on the choice of $H$, and it's not clear $d$ is symmetric,  nondegenerate, or satisfies the triangle inequality.
+
+Suppose then that $G$ is another homotopy from $f$ to $g$.
+Then $G^-$ is a homotopy from $g$ to $f$ and we get a loop $HG^-$ from $g$ to $g$.
+Have
+\begin{align*}
+\| (\Gamma(H)_z(f') - g') - (\Gamma(G)_z(f') - g') \|
+&= \| \Gamma(H)_z(f') - \Gamma(G)_z(f') \|
+\\
+&= \| \Gamma(H)_z(f' - \Gamma(H)_z^{-1} \Gamma(G)_z f') \|.
+\end{align*}
+Recall that $\Gamma(H)_z$ is an isomorphism, that that $P = \Gamma(H)_z \Gamma(G)_z$ is an element of the holonomy group of $X$.
+We're going to assume $X$ is simply connected, and event a Calabi--Yau manifold (at least), so $\operatorname{Hol}(X) = \operatorname{Hol}^0(X) = \operatorname{SU}(n)$.
+Then $P$ is locally a unitary matrix of determinant $1$.
+The conclusion here is that $d$ depends on the homotopy unless the holonomy is trivial, which only happens when the metric is flat.
+
+Pick the $H$ such that $H_{f,f}(z,t) = f(z)$ for all $t$ (the identity homotopy) and such that $H_{g,f}(z,t) = H_{f,g}(z,1-t)$.
+Then $d(f,f) = 0$ for all $f$ and we should get $d(f,g) = d(g,f)$ for all $f,g$.
+Given $h$ as well we want to compare
+\[
+\|\Gamma(H_{f,h})_z(f') - h' \|
+\]
+and
+\[
+\|\Gamma(H_{f,g})_z(f') - g' \|
++ \|\Gamma(H_{g,h})_z(g') - h' \|.
+\]
+Applying $\Gamma(H_{g,h})$ to the former we get
+\[
+\displaylines{
+\|\Gamma(H_{g,h})_z\Gamma(H_{f,g})_z(f') - \Gamma(H_{g,h})_z(g') \|
++ \|\Gamma(H_{g,h})_z(g') - h' \|
+\hfill\cr\hfill{}
+\geq
+\|\Gamma(H_{g,h})_z\Gamma(H_{f,g})_z(f')  - h'\|.
+}
+\]
+Again $\Gamma(H_{g,h})_z \Gamma(H_{f,g})_z(f') \Gamma(H(f,h))_z^{-1} =: P$ is an element of the holonomy group, so we get
+\begin{align*}
+\|\Gamma(H_{g,h})_z\Gamma(H_{f,g})_z(f')  - h'\|
+&= \|P \Gamma(H_{f,h})_z(f')  - h'\|
+\\
+&= \|(P \Gamma(H_{f,h})_z(f') - \Gamma(H_{f,g})_z(f')) 
+\\
+&\qquad+ (\Gamma(H_{f,g})_z(f') - h')\|.
+\end{align*}
+Seems to run into the holonomy group again.
+
+Maybe take inf over all $H$ when defining $d$?
+
+
+Anyway.
+In any case we can define a function $F : A \to \RR$ by
+\[
+F(f) = \int_D \| f'(z) \|^2 \, d\lambda(z).
+\]
+Probably want $d\lambda$ to be the Poincar\'e metric.
+Have $F(f) = 0$ if and only if $f$ is constant.
+The tangent space to $A$ is something like
+\[
+T_{A,f} = H^0(D, f^*T_X).
+\]
+Does $A$ have the structure of a complex Banach variety?
+We want it to have the compact-open topology.
+The topology should be generated by the subbase
+\[
+V(K,U) = \{ f : (D,0) \to (X,x) \mid f(K) \subset U \}.
+\]
+We should be allowed to take $U$ to be charts, so these are isomorphic to
+\[
+\{ f : (D,0) \to (X,x) \mid f(K) \subset U \}
+\]
+with $U \subset \CC^n$.
+This seems to just be the set of holomorphic functions $D \to U$ that map $0$ to $0$.
+I don't think that's a Banach space, just a Montel space.
+
+
+\section{8. February 2025}
+
+Justifying some stuff from the other day:
+
+Let $U = U_1$ be the open set $y \not= 0$ in $\PP^1$.
+We have the trivial line bundle $\CC^2 \to \PP^1$ and the tautological bundle $\cc O(-1) \subset \CC^2$.
+The pullback of the tautological bundle to $\CC^2\setminus\{0\}$ is $L = \{ (z, v) \in \CC^2 \setminus \{ 0 \} \times \CC^2 \mid v = \mu z \}$.
+It is trivialized by the Euler section $\eta$ of the trivial bundle $\CC^2 \to \CC^2 \setminus \{0\}$.
+
+
+We have $\cc R^0 f_* \RR = \cc R^2 f_* \RR = \RR$ on $\PP^1$.
+Then
+\[
+E^{p,0}_1
+= E^{p,2}_1
+= \Gamma(\PP^1, \cc A^p)
+= A^p.
+\]
+I'm fairly sure $\cc R^1 f_* \RR = \RR^2$; if so we have
+\[
+E^{p,1}_1
+= \Gamma(\PP^1, \cc A^p)^{\oplus 2}
+= (A^p)^{\oplus 2}.
+\]
+The arrows $d_r^{p,q}$ are all the exterior derivative.
+
+Then
+\[
+E_2^{p,q} 
+= \frac{\Ker(E_1^{p,q} \longrightarrow E_1^{p+1,q})}{\Img(E_1^{p-1,q} \longrightarrow E_1^{p,q})}
+= \begin{cases}
+H^p(\PP^1, \RR) & \text{$q = 0,2$},
+\\
+H^p(\PP^1, \RR)^{\oplus 2} & \text{$q = 1$}.
+\end{cases}
+\]
+That is:
+\begin{align*}
+E_2^{0,0} &= H^0(\PP^1, \RR), &
+E_2^{1,0} &= H^1(\PP^1, \RR) = 0, &
+E_2^{2,0} &= H^2(\PP^1, \RR)
+\\
+E_2^{0,1} &= H^0(\PP^1, \RR)^2, &
+E_2^{1,1} &= 0, &
+E_2^{2,1} &= H^2(\PP^1, \RR)^2,
+\\
+E_2^{0,2} &= H^0(\PP^1, \RR), &
+E_2^{1,2} &= 0, &
+E_2^{2,2} &= H^2(\PP^1, \RR).
+\end{align*}
+What are $d_2^{0,1} : E_2^{0,1} \to E_2^{2,0}$ and $d_2^{0,2} : E_2^{0,2} \to E_2^{2,1}$?
+
+
+
+\section{6. February 2025}
+
+Can we calculate the cohomology of the Hopf surface with the Leray--Serre spectral sequence?
+
+The Hopf surface is a compact complex surface with a holomorphic submersion $f : S \to \PP^1$ whose fibers are an elliptic curve $E$.
+Since $\PP^1$ is simply connected the Leray--Serre spectral sequence calculates the cohomology of $S$.
+We have
+\[
+E^{p,q}_2 = H^p(\PP^1, H^q(E)) \implies H^{p+q}(S).
+\]
+The second page of the spectral sequence (which is its first page?) is
+\[
+\begin{tikzcd}
+E_2^{0,0} = \CC &
+E_2^{1,0} = 0 &
+E_2^{2,0} = \CC
+\\
+E_2^{0,1} = \CC^2 &
+E_2^{1,1} = 0 &
+E_2^{2,1} = \CC^2
+\\
+E_2^{0,2} = \CC &
+E_2^{1,2} = 0 &
+E_2^{2,2} = \CC
+\end{tikzcd}
+\]
+We have differentials $d_2^{p,q} : E_2^{p,q} \to E_2^{p+2,q-1}$.
+Adding these gives
+\[
+\begin{tikzcd}
+\CC &
+0 &
+\CC
+\\
+\CC^2 \ar[rru,"d_2^{0,1}"] &
+0 &
+\CC^2
+\\
+\CC \ar[rru,"d_2^{0,2}"] &
+0 &
+\CC
+\end{tikzcd}
+\]
+where we haven't drawn the zero differentials.
+This sequence degenerates at $E_3$ because from there on all differentials are zero.
+The above differentials should be maps
+\begin{align*}
+d_2^{0,1} &: H^0(\PP^1, H^1(E)) \longrightarrow H^2(\PP^1, H^0(E)),
+\\
+d_2^{0,2} &: H^0(\PP^1, H^2(E)) \longrightarrow H^2(\PP^1, H^1(E)).
+\end{align*}
+What are they?
+
+Without knowing what they are, the third (and final) page of the spectral sequence is
+\[
+\begin{tikzcd}
+E_3^{0,0} = \CC &
+E_3^{1,0} = 0 &
+E_3^{2,0} = \CC / \Img d_2^{0,1}
+\\
+E_3^{0,1} = \Ker d_2^{0,1} &
+E_3^{1,1} = 0 &
+E_3^{2,1} = \CC^2 / \Img d_2^{0,2}
+\\
+E_3^{0,2} = \Ker d_2^{0,2} &
+E_3^{1,2} = 0 &
+E_3^{2,2} = \CC
+\end{tikzcd}
+\]
+The spectral sequence degenerates there, so $H^{k}(X) = \bigoplus_{p+q=k} E_3^{p,q}$:
+\begin{align*}
+H^0(X) &= \CC,
+&
+H^4(X) &= \CC,
+\\
+H^1(X) &= \Ker d_2^{0,1},
+&
+H^3(X) &= \CC^2 / \Img d_2^{0,2},
+\\
+H^2(X) &= \Ker d_2^{0,2} \oplus \CC / \Img d_2^{0,1}.
+&&
+\end{align*}
+Because of Poincar\'e duality the groups in each line are isomorphic.
+A posteriori we know that $H^2(X) = 0$ so $d_2^{0,2}$ is injective and $d_2^{0,1}$ surjective, but that is what we're trying to show.
+
+
+I think we need to go back to the drawing board and construct the spectral sequence.
+We have the exact sequence
+\[
+\begin{tikzcd}
+0 \ar[r] &
+f^* \Omega_{\PP^1} \ar[r] &
+\Omega_S \ar[r] &
+\Omega_{S/E} \ar[r] &
+0
+\end{tikzcd}
+\]
+of smooth vector bundles.
+This gives a decreasing filtration $L^*\Omega_X^q$ given by
+\[
+L^p\Omega_X^q = f^* \Omega_{\PP^1}^p \wedge \Omega_{S}^{q-p}
+\]
+whose graduation is $\Gr_L^p \Omega_X^q = f^* \Omega_{\PP^1}^p \wedge \Omega_{S/E}^{q-p}$.
+A form $u$ in $L^p A^q(X)$ can be written locally as $\sum f^*v \wedge w$, where $v$ is a differential form of degree $\geq p$.
+The Leibnitz rule shows that $du$ is in $L^{p} A^{q+1}(X)$.
+The complex $(A^\bullet(X), d)$ is therefore filtered by $L$.
+We get a spectral sequence
+\[
+E_r^{p,q} \implies H^{p+q}(A^\bullet(X), d) = H^{p+q}(X, \RR).
+\]
+I'm pretty sure there's a direct sum missing in Voisin's definition of the filtration.
+It should be something like
+\[
+L^p \Omega_X^q = \bigoplus_{s \geq p} f^* \Omega_{\PP^1}^s \wedge \Omega_{S/E}^{q-s}.
+\]
+From the exact sequence we get the decomposition
+\[
+\Omega_X^k = \bigoplus_{p+q=k} f^*\Omega_{\PP^1}^p \wedge \Omega^{q}_{S/E}
+\]
+and we're just skipping factors starting from the left when defining the filtration.
+
+Anyway.
+According to Voisin, $E_0^{p,q} 
+= \Gr_L^p \Omega_X^q 
+= A^0(f^*\Omega^p_{\PP^1} \wedge \Omega^q_{S/E})$
+and the differentials $d_0$ are induced by the exterior derivative.
+Remember that we're using smooth forms everywhere and not decomposing into $(p,q)$-forms.
+
+The first page is the cohomology of this, so
+\[
+E_1^{p,q}
+= \frac{
+\Ker\bigl(d : A(f^*\Omega_{\PP^1}^p \wedge \Omega_{S/E}^q) \to A(f^*\Omega_{\PP^1}^p \wedge \Omega_{S/E}^{q+1})\bigr)}{
+\Img\bigl(d : A(f^*\Omega_{\PP^1}^p \wedge \Omega_{S/E}^{q-1}) \to A(f^*\Omega_{\PP^1}^p \wedge \Omega_{S/E}^{q})\bigr)}.
+\]
+I think we're projecting some stuff to the right degrees also.
+
+Voisin goes into more details in some proofs about the Leray spectral sequence.
+She proves that this spectral sequence agrees with Leray from page two onwards, so we have
+\[
+E_2^{p,q} = H^p(Y, f_*\cc F)
+\]
+for any sheaf $\cc F$ on $X$ where $f : X \to Y$ is continuous and
+\[
+E_r^{p,q} \implies H^{p+q}(X, \cc F).
+\]
+The complex above is a resolution of the constant sheaf $\RR$ on $X$.
+She shows that
+\[
+E_1^{p,q} = \Gamma(Y, \cc A^p_Y \otimes \cc R^q f_* \RR)
+\]
+and that 
+\[
+d_1^{p,q} : 
+\Gamma(Y, \cc A^p_Y \otimes \cc R^q f_* \RR)
+\longrightarrow
+\Gamma(Y, \cc A^{p+1}_Y \otimes \cc R^q f_* \RR)
+\]
+are induced by the Gauss--Manin connection on the sheaf associated to the local system $\cc R^q f_* \RR$ on $Y$.
+General homological algebra then lets us say what the $d_2$ are.
+
+Step 1: Calculate $\cc R^q f_* \RR$ on $\PP^1$.
+This is the sheaf associated to the presheaf $U \mapsto H^q(f^{-1}(U), \RR)$.
+The Hopf surface is defined as the quotient of $\CC^2 \setminus \{0\}$ by $\Lambda = \< \lambda \>$, where $\lambda \in \CC$ has $0 < |\lambda| < 1$ and acts by multiplication.
+We have a commutative diagram
+\[
+\begin{tikzcd}
+\CC^2 \setminus \{0\}
+\ar[dr,"\pi"] \ar[d,"q"] &
+\\
+S \ar[r,"f"] &
+\PP^1.
+\end{tikzcd}
+\]
+If $[v] \in \PP^1$ then $(qf)^{-1}([v]) = \pi^{-1}([v]) = \CC^*v$ is a line minus the origin.
+There is a covering map $g : \CC v \to \CC^* v$ given by $\mu v \mapsto \exp \mu \cdot v$, from which we see that $f^{-1}([v])$ is an elliptic curve $E$.
+Isn't this a map $\cc O(-1)(U) \to \pi^{-1}(U)$ on some open set $U$?
+If so I think $f^{-1}(U) = U \times E$ when $U \not= \PP^1$.
+
+In that case we would have
+\begin{align*}
+\cc R^q f_* \RR(U)
+= H^q(U \times E, \RR)
+&= \bigoplus_{r+s=q} H^r(U, \RR) \otimes H^s(E, \RR)
+\\
+&= H^0(U, \RR) \otimes H^q(E, \RR)
+\end{align*}
+for any proper $U \subset \PP^1$ and $\cc R^q f_*\RR(\PP^1) = H^q(X, \RR)$.
+This is just saying that we have the constant sheaf $H^q(E,\RR)$ on any proper subset.
+
+\[
+\begin{tikzcd}
+\pi^*\cc O(-1) \ar[d,"p'"] \ar[dr] &
+\\
+\CC^2 \setminus \{0\}
+\ar[d,"q"] \ar[dr,"\pi"] &
+\cc O(-1) \ar[d,"p"]
+\\
+S \ar[r,"f"] &
+\PP^1.
+\end{tikzcd}
+\]
+
+
+
+
+\section{11. January 2025}
+
+
+Somewhere way below, or somewhere in my notes, I said I thought someone suspected that positive holomorphic sectional curvature implied pseudoeffective tangent bundle.
+Why do the obvious things to do not work?
+
+Recall that a bundle $E \to X$ is pseudoeffective if $\cc O(1) \to \kk P(E)$ is a pseudoeffective line bundle, and another condition with curves of negative intersection that we don't think about.
+
+Let $X$ be a manifold with a metric $\omega$.
+If $(E,h) \to X$ is a vector bundle we get a metric on $\kk P(E)$ by taking the pullback of $\omega$ plus a small multiple of the Fubini--Study metric on the fibers.
+
+Locally we have $T_{X|U} \cong U \times \kk C^n$ so $\kk P(T_{X|U}) \cong U \times \kk P^{n-1}$.
+
+
+
+
+\section{3. January 2025}
+
+Reynir told me about a problem I remember as this (may be remembering this wrong):
+
+Define a binary operation $\cdot$ on the nonnegative reals by letting $x \cdot y$ be the nonnegative real such that $x, y, x \cdot y$ are the side lengths of a right-angled triangle.
+
+This can be defined in synthetic geometry as well, by the same idea.
+Apparently some Danish mathematician proved this operation was associative if we use triangles in three dimensions (supposedly one glues the triangles together there), and claimed it was then clear it was also associative if we use triangles in two dimensions.
+Reynir and a student have not been able to prove that.
+
+If we use triangles in good old $\RR^n$ this should be easy.
+By translating to the origin we may assume $x$ and $y$ are the lengths of vectors $u$ and $v$.
+Those vectors are orthogonal since we're asking for a right-angled triangle, so
+\[
+x \cdot y
+= |u + v|
+= \sqrt{|u|^2 + |v|^2}
+= \sqrt{x^2 + y^2}.
+\]
+Given a third real $z$ we then have
+\begin{align*}
+x \cdot (y \cdot z)
+= \sqrt{x^2 + \sqrt{y^2 + z^2}^2}
+&= \sqrt{x^2 + y^2 + z^2}
+\\
+&= \sqrt{\sqrt{x^2 + y^2}^2 + z^2}
+= (x \cdot y) \cdot z
+\end{align*}
+so this operation is associative.
+We can extend this operation to all reals by defining
+\[
+x \cdot y
+= \sgn(xy) \, |x| \cdot |y|,
+\]
+where $\sgn x$ is the sign of $x$ (1 if $x \geq 0$, $-1$ otherwise).
+
+If $x,y,z > 0$ we have
+\[
+x \cdot (y + z)
+= \sqrt{x^2 + (y+z)^2}
+\not= \sqrt{x^2 + y^2} + \sqrt{x^2 + z^2}
+= x \cdot y + x \cdot z
+\]
+for most $x,y,z$ so we don't get a ring with this as multiplication.
+
+We do have $x \cdot 0 = x$, so there is a neutral element.
+Since the operation is commutative we should actually treat it as addition, not multiplication.
+
+\bibliographystyle{alpha}
+\bibliography{main}
+
+
+\end{document}

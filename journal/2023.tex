@@ -1,0 +1,3000 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{tgpagella}
+\linespread{1.1}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage[normalem]{ulem}
+\usepackage{textcomp}
+\usepackage{hyperref}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+
+\usepackage{tikz-cd}
+\usepackage{color}
+
+\newtheorem{theo}{Theorem}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{lemm}[theo]{Lemma}
+\newtheorem{coro}[theo]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defi}[theo]{Definition}
+\newtheorem{ques}[theo]{Question}
+\newtheorem{exam}[theo]{Example}
+\newtheorem{cexam}[theo]{Counterexample}
+
+\newcommand{\kk}[1]{\mathbb{#1}}
+\newcommand{\cc}[1]{\mathcal{#1}}
+
+\def\^#1{^{[#1]}}
+\def\qandq{\quad\text{and}\quad}
+\def\ov#1{\overline{#1}}
+\def\rank{\operatorname{rank}}
+
+
+\def\lit#1#2{\bgroup\color{#1} #2\egroup}
+
+\def\eps{\varepsilon}
+\def\lra{\longrightarrow}
+
+\def\pd{\operatorname{pd}}
+\def\NN{\mathbf{N}}
+\def\ZZ{\mathbf{Z}}
+\def\QQ{\mathbf{Q}}
+\def\RR{\mathbf{R}}
+\def\CC{\mathbf{C}}
+\def\PP{\mathbf{P}}
+
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Img}{Im}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\Rm}{Rm}
+\DeclareMathOperator{\sgn}{sgn}
+
+\newcommand{\ext}[1]{\bigwedge{}^{\!\!#1}\,}
+
+% Projective spaces
+\newcommand{\PC}[1]{\PP(\CC^{#1})}
+\newcommand{\PV}[1]{\PP(#1)}
+
+\def\<{\langle}
+\def\>{\rangle}
+\def\d{\mathrm{d}}
+
+\def\curv{\frac i{2\pi}\Theta}
+
+\newtheorem{question}{Question}
+
+\author{Gunnar Þór Magnússon}
+\date{\today}
+\title{Journal}
+
+\begin{document}
+
+\maketitle
+
+\section{27. November 2023}
+
+\subsection*{Inner products that are not}
+
+If $V$ is a vector space (let's suppose it real to avoid conjugations) then an
+inner product on $V$ is a bilinear map $g : V \otimes V \to \kk R$ such that
+\begin{align*}
+	g(v, v) &\geq 0,
+	\\
+	g(u, v) &= g(v, u),
+	\\
+	g(v, v) &= 0 \text{ if and only if $v = 0$}.
+\end{align*}
+A non-example of an inner product is the map $(f, g) \mapsto f \cdot g$ where
+$f,g \in C(X, \kk R)$ for some topological space $X$.
+However this is only a non-example because it takes values in $C(X, \kk R)$
+instead of $\kk R$; it satisfies the other requirements.
+
+Write $R = C(X, \kk R)$. 
+Then $R$ is a commutative ring that contains $\kk R$ as a subfield via the
+injection $c \mapsto (x \mapsto c)$.
+The ring $R$ has a partial order defined by $f \preceq g$ if $f(x) \leq g(x)$
+for all $x$:
+\begin{itemize}
+\item
+We have $f \preceq f$ for all $f$.
+
+\item
+If $f \preceq g$ and $g \preceq f$ then $f = g$.
+
+\item
+If $f \preceq g$ and $g \preceq h$ then $f \preceq h$.
+\end{itemize}
+This really amounts to there being a family of ring homomorphism $(e_x)_{x \in
+X} : R \to \kk R$ that satisfy that if $e_x(f) = 0$ for all $x$ then $f = 0$
+(and possibly some other conditions?) and us using those to define the partial
+order.
+
+Now let $M$ be a module over $R$.
+An inner module product on $M$ is a linear map $q \in M \otimes_R M \to R$ such
+that
+\begin{align*}
+	0 &\preceq q(s, s),
+	\\
+	q(t, s) &= q(s, t),
+	\\
+	q(s, s) &= 0 \text{ if and only if $s = 0$}.
+\end{align*}
+We denote the associated module norm by $n(s) = \sqrt{q(s, s)}$, which is
+an element of $R$.
+If $f \in R$ we have $n(fs) = |f| \, n(s)$.
+The usual proof of Cauchy--Schwarz works out in this case, so we get all the
+basics.
+
+
+\section{22. November 2023}
+
+\subsection*{Does the sup norm come from an inner product?}
+
+I'm sure this is a stupid question, but if $X$ is a compact metric space
+and $C(X)$ is the Banach space of continuous real-valued functions on $X$
+with the sup norm, then why is it not a Hilbert space with
+\[
+\< f, g \> = \sup_{x \in X} f(x) g(x) ?
+\]
+This would also work for $\ell^\infty$ where we would have
+\[
+\< x, y \> = \sup_n x_n y_n
+\]
+for $x = (x_n)$ and $y = (y_n)$.
+
+A norm comes from an inner product if and only if it satisfies
+\[
+2(\|x\|^2 + \|y\|^2) = \|x+y\|^2 + \|x-y\|^2
+\]
+for all $x,y$.
+Let $x = (1,1,0,\ldots)$ and $y = (1,-1,0,\ldots)$, so $\|x\| = \|y\| = 1$.
+Then the LHS is $2 \cdot (1 + 1) = 4$ while the RHS is
+$2^2 + 2^2 = 8$, so on $\ell^\infty$ this doesn't work.
+
+We have
+\[
+\<\lambda x, y\>
+= \sup_n (\lambda x_n) y_n
+= \lambda \sup_n x_n y_n
+= \lambda \<x, y\>
+\]
+and $\<x, y\> = \<y, x\>$.
+Also $\<x, x\> = \sup_n x_n^2 = (\sup_n x_n)^2 = \| x \|^2 \geq 0$.
+So far so good.
+However
+\begin{align*}
+\<x + y, z\>
+= \sup_n (x_n + y_n) z_n
+&= \sup_n (x_n z_n + y_n z_n)
+\\
+&\leq \sup_n x_n z_n + \sup_n y_n z_n
+= \< x, z \> + \< y, z \>
+\end{align*}
+and equality does not hold in general.
+
+
+\section{14. July 2023}
+
+\subsection*{Curvature tensor decomposition}
+
+Let
+$$
+R = \begin{pmatrix}
+x & a & a & c
+\\
+\bar a & z & z & b
+\\
+\bar a & z & z & b
+\\
+\bar c & \bar b & \bar b & y
+\end{pmatrix}
+$$
+be an algebraic K\"ahler curvature tensor on a surface.
+Let's calculate its $R = S + P + W$ decomposition.
+Here $S = \<R, h \odot h \> / |h \odot h|^2 h \odot h$ is the orthogonal
+projection onto the line of tensors of constant HSC.
+We then project $R - S$ onto the subspace of tensors of the form $\tau \odot h$
+to get $P$, and then have $W = R - S - P$.
+Is it obvious from this that $r(W) = 0$?
+
+The scalar curvature is $s = x + 2z + y$ and the Ricci tensor is
+$$
+r = \begin{pmatrix}
+x + z & a + b
+\\
+\bar a + \bar b & z + y
+\end{pmatrix}.
+$$
+We have
+$$
+S = \frac{s}{6}(\<\alpha, \ov \beta\> \<\gamma, \ov \delta\>
++ \<\alpha, \ov \delta\> \<\gamma, \ov \beta\>)
+= \frac{s}{6}
+\begin{pmatrix}
+2 & 0 & 0 & 0
+\\
+0 & 1 & 1 & 0
+\\
+0 & 1 & 1 & 0
+\\
+0 & 0 & 0 & 2
+\end{pmatrix}.
+$$
+The traceless Ricci tensor is
+$$
+\hat r
+= r(\alpha, \ov\beta) - \frac{s}{2} \<\alpha, \ov\beta\>
+= \begin{pmatrix}
+\frac12 x - \frac12 y & a + b
+\\
+\bar a + \bar b & \frac12 y - \frac12 x
+\end{pmatrix}
+$$
+so
+$$
+P = \frac12
+\begin{pmatrix}
+x-y & a+b & a+b & 0
+\\
+\bar a + \bar b & 0 & 0 & a+b
+\\
+\bar a + \bar b & 0 & 0 & a+b
+\\
+0 & \bar a+\bar b & \bar a+\bar b & y-x
+\end{pmatrix}.
+$$
+Then the Weyl tensor is
+$$
+W\! = R - S - P
+= \frac16 \! \begin{pmatrix}
+x + y - 4z & 3(a - b) & 3(a - b) & 6c
+\\
+3(\bar a - \bar b) & 4z - x - y & 4z - x - y & 3(b - a)
+\\
+3(\bar a - \bar b) & 4z - x - y & 4z - x - y & 3(b - a)
+\\
+6 \bar c & 3(\bar b - \bar a) & 3(\bar b - \bar a) & x + y - 4z
+\end{pmatrix}
+$$
+and its Ricci tensor is $r(W) = 0$.
+
+We have $H(S) = s$ by construction, and
+$$
+H(P)(\alpha)
+= \hat r(\alpha, \ov\alpha) / |\alpha|^2
+= \frac{r(\alpha, \ov\alpha)}{|\alpha|^2} - \frac{s}{n}.
+$$
+Because $s(P) = 0$ this is not positive.
+We then have
+$$
+H(W)(\alpha)
+= H(R)(\alpha)
+- \frac{r(\alpha, \ov\alpha)}{|\alpha|^2}
+- \frac{n-1}{n} s.
+$$
+
+
+\section{13. July 2023}
+
+\subsection*{Bounds on HSC}
+
+Zhang defines
+$$
+\mu(\alpha)
+= \inf \Bigl\{ \sup_X H_\omega \mid \omega \in \alpha \Bigr\}
+$$
+for a K\"ahler class $\alpha$ on a compact K\"ahler manifold $X$.
+We can also define
+$$
+\nu(\alpha)
+= \sup \Bigl\{ \inf_X H_\omega \mid \omega \in \alpha \Bigr\}.
+$$
+Both of these are well-defined:
+
+Clearly $\mu(\alpha) < +\infty$ and $-\infty < \nu(\alpha)$ by picking
+any K\"ahler metric in $\alpha$.
+Recall that
+$$
+\frac{s}{\binom{n+1}{2}} = \int_{S^{2n-1}} H(x) \, d\sigma(x),
+$$
+where $d\sigma$ is the Lebesgue measure on the sphere of unit volume
+and thus
+$$
+\inf_X H_\omega
+\leq \frac{s}{\binom{n+1}{2}}
+\leq \sup_X H_\omega.
+$$
+We also have
+$$
+\int_X s \, \omega\^n
+= c_1(X) \cup \alpha\^{n-1}
+$$
+and so
+$$
+\inf_X H_\omega
+\leq \frac{1}{\binom{n+1}{2}} \frac{c_1(X) \cup \alpha\^{n-1}}{\alpha\^n}
+\leq \sup_X H_\omega
+$$
+which implies
+$$
+\nu(\alpha)
+\leq \frac{1}{\binom{n+1}{2}} \frac{c_1(X) \cup \alpha\^{n-1}}{\alpha\^n}
+\leq \mu(\alpha).
+$$
+
+If there exists a metric of positive HSC in $\alpha$ we have $0 < \nu(\alpha)$.
+Similarly if there exists a metric of negative HSC in $\alpha$ we have
+$\mu(\alpha) < 0$.
+
+
+\subsection*{New proof that HSC dominates scalar curvature}
+
+Let $R$ be the curvature tensor of a K\"ahler metric at the center
+of a normal coordinate frame.
+Recall that we call such a tensor an algebraic K\"ahler curvature tensor.
+Let $(e_1,\ldots,e_n)$ be the associated orthonormal basis at the origin.
+We write $H(R)$ and $s(R)$ for the holomorphic sectional and scalar
+curvatures of $R$ if we need to specify the tensor.
+For $\theta_1, \ldots, \theta_n \in \kk R$ we let
+$$
+\phi(z)
+:= \phi(\theta_1, \ldots, \theta_n, z)
+= (e^{i\theta_1} z_1, \ldots, e^{i\theta_n} z_n)
+$$
+and we set
+$$
+\widehat R(x, \bar y, z, \bar w)
+= \frac{1}{(2\pi)^n} \int_{(S^1)^n}
+\phi^* R(x, \bar y, z, \bar w) \, \d\theta_1 \cdots \d\theta_n.
+$$
+
+\begin{prop}
+\begin{enumerate}
+\item
+We have
+$$
+\widehat R_{jklm} =
+\begin{cases}
+R_{jklm} & \text{if $j=k$ and $l=m$ or $j=m$ and $k=l$},
+\\
+0 & \text{otherwise.}
+\end{cases}
+$$
+
+\item
+$\widehat R$ is an algebraic K\"ahler curvature tensor.
+
+\item
+$\widehat{\widehat R} = \widehat R$.
+
+\item
+$s(\widehat{R}) = s(R)$.
+
+\item
+If $H(R) > 0$ then $H(\widehat R) > 0$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+For vectors $x=\sum_j x_j e_j$, $y = \sum_k y_k e_k$, $z = \sum_l z_l e_l$,
+$w = \sum_m w_m e_m$ we have
+$$
+\phi^*R(x, \bar y, z, \bar w)
+= \sum_{jklm} e^{i(\theta_j-\theta_k+\theta_l-\theta_m)}
+x_j \bar y_k z_l \bar w_m R_{jklm}
+$$
+and so by integrating we see that
+$\widehat R_{jklm} = R_{jklm}$ if $j=k$ and $l=m$ or $j=m$ and $k=l$ and
+$\widehat R_{jklm} = 0$ otherwise.
+This proves point 1.
+
+Points 2, 3 and 4 are direct consequences of point 1.
+
+If $H(R) > 0$ we have
+$$
+\phi^*R(x, \bar x, x, \bar x)
+= R(\phi^* x, \ov{\phi^* x}, \phi^* x, \ov{\phi^* x}) > 0
+$$
+so the integrands that define $\widehat R$ are positive, so $\widehat R(x, \bar
+x, x, \bar x) > 0$.
+\end{proof}
+
+If we denote by $\cc H$ the set of K\"ahler curvature tensors that have positive
+holomorphic sectional curvature it is clear that $\cc H$ is an open connected
+cone in the space of K\"ahler curvature tensors.
+The projection map $R \mapsto \widehat R$ maps this cone to itself in a way
+that preserves the scalar curvature.
+The map does not necessarily preserve the Ricci tensor $r(R)$, as we can verify
+by checking the case $n = 2$ by hand.
+We have $|\widehat R| \leq |R|$ and $|r(\widehat R)| \leq |r(R)|$.
+
+
+\begin{prop}
+Suppose $H(R) > 0$. Then $s(R) > 0$.
+\end{prop}
+
+\begin{proof}
+By the above we may replace $R$ with $\widehat R$.
+Set $v = \sum_{j=1}^n e_j$. Then
+\begin{align*}
+0 < R(v, \bar v, v, \bar v)
+&= \sum_{jklm} R_{jklm}
+\\
+&=
+\sum_j R_{jjjj}
++ \sum_{j\not=l} R_{jjll} + R_{jllj} + R_{ljjl} + R_{lljj}
+\\
+&=
+\sum_j R_{jjjj}
++ 4 \sum_{j\not=l} R_{jjll}
+\end{align*}
+by the K\"ahler curvature tensor symmetries
+and thus
+\[
+0 < R(v, \bar v, v, \bar v) + \sum_j R_{jjjj}
+= 2 \sum_{jk} R_{jjkk}
+= 2s.
+\qedhere
+\]
+\end{proof}
+
+The projection map also preserves negative holomorphic sectional curvature.
+We thus get that $H < 0$ implies $s < 0$ in the same way as above.
+
+
+\section{12. July 2023}
+
+Zhen says that
+\begin{align*}
+c_1^2 \wedge \omega\^{n-2} &= \frac{1}{\pi^2} ( s^2 - |r|^2 ) \omega\^n,
+\\
+c_2 \wedge \omega\^{n-2} &= \frac{1}{2 \pi^2} (s^2 - 2 |r|^2 + |R|^2) \omega\^n
+\end{align*}
+modulo that his $s$ seems to be our $2s$.
+Is his $r$ our $r$?
+This gives
+$$
+(c_1^2 - 2 c_2) \wedge \omega\^{n-2}
+= \frac{1}{\pi^2} (|r|^2 - |R|^2) \omega\^n,
+$$
+which is what we got back in the day when proving Kobayashi--L\"ubke.
+
+For a metric on a surface with $a = b = 0$ we have $|r|^2 = (x+z)^2 + (y+z)^2
+= x^2 + 2z^2 + y^2 + 2xz + 2yz$
+and $|R|^2 = x^2 + 4z^2 + y^2 + 2|c|^2$.
+Then
+$$
+c_1^2 - 2 c_2
+= 2(xz + yz - z^2 - |c|^2).
+$$
+If $z < 0$ this is all negative.
+If anything we might be able to prove the opposite of what we want as
+$$
+2 c_2 - c_1^2
+= 2(|c|^2 + (z - x - y)z).
+$$
+I'm not sure this will be positive for all configurations.
+We can take $c = 0$, $x = y = 1$ and $z = \epsilon$, then this will be negative.
+
+
+\begin{cexam}
+Changing tacks a bit we have $s_2 = c_1^2 - c_2$.
+Then
+$$
+2 s_2
+= 2 c_1^2 - 2 c_2
+= \frac{1}{\pi^2} (s^2 - |R|^2) \omega\^2,
+$$
+which is actually what we've been trying to prove the positivity of.
+Take $a,b,c = 0$, $x = y = 2$ and $z = -1+\epsilon$. Then
+$$
+H(u,v) = 2 |u|^4 - 4(1-\epsilon) |u|^2|v|^2 + 2|v|^4
+= 2 (|u|^2 - |v|^2)^2 + 4 \epsilon |u|^2|v|^2
+$$
+is positive for any $\epsilon > 0$.
+We have $s = 2 + 2 + 2(\epsilon - 1) = 2(1 + \epsilon)$ and
+$|R|^2 = 8 + 4(1-\epsilon)^2$ so
+\begin{align*}
+s^2 - |R|^2
+= 4 (1 + \epsilon)^2
+- 8 - 4(1 - \epsilon)^2
+&= 4((1 + \epsilon^2) - (1 - \epsilon)^2) - 8
+\\
+&= 8(\epsilon - 1)
+\end{align*}
+which can have any sign.
+Therefore the second Segre form of a surface with $H > 0$ is not necessarily
+positive pointwise.
+\end{cexam}
+
+\begin{cexam}
+Next door is the Miyaoka--Yau inequality which in our context is that
+$$
+0 \leq 3 c_2 - c_1^2
+= \frac{1}{2\pi^2}(s^2 - 4 |r|^2 + 3 |R|^2).
+$$
+This becomes
+$$
+\displaylines{
+(x + 2z + y)^2
+- 4( (x+z)^2 + (y+z)^2 )
++ 3 x^2 + 3 y^2 + 12 z^2 + 6 |c|^2
+\hfill\cr\hfill{}
+=
+2xy
+- 4(x+y)z
++ 8 z^2
++ 6 |c|^2.
+}
+$$
+Write $p(x,y,z) = xy - 2(x+y)z + 4z^2$.
+We have $x,y > 0$ so when $z \leq 0$ the polynomial $p$ is positive.
+The critial point of $p$ as a function of $z$ is when
+$4z = x+y$ where we get
+\begin{align*}
+p(x,y,(x+y)/4)
+= xy - (x+y)^2/2 + (x+y)^2/4
+= xy - (x+y)^2/4.
+\end{align*}
+This can be negative: $xy$ is linear in $x$ but the negative
+part quadratic.
+Thus: Miyaoka--Yau does \emph{not} hold pointwise for a K\"ahler surface with
+$H > 0$ (or even necessarily $B > 0$, where it holds in cohomology because such
+a surface is $\kk P^2$).
+\end{cexam}
+
+
+\section{4. July 2023}
+
+I have a plan:
+Find $c > 0$ so that $c^2 B(u,v)^2 \leq H(u) H(v)$ when $H > 0$.
+Then
+$$
+\displaylines{
+0 \leq ((H(u) H(v))^{1/2} + c B(u,v)) ((H(u) H(v))^{1/2} - c B(u,v))
+\hfill\cr\hfill{}
+= H(u) H(v) - c^2 B(u,v)^2.
+}
+$$
+Integrate over the sphere and clear denominators to get
+$$
+0 \leq 4 s^2 - c^2 |R|^2 - c^2 (n+2)|r|^2.
+$$
+Then $0 < 4 s^2 - c^2 |R|^2$ because we can't have $|r|^2 = 0$.
+
+Before I wrote this down I honestly expected to get more.
+
+In any case, I claim that $c = 1/4$ works when $B(u,v) \leq 0$.
+What about when $B(u,v) > 0$?
+
+We have $\partial_u \bar\partial_v R(w,\bar w, w, \bar w)
+= 4 R(u, \bar v, w, \bar w)$.
+When $B(u,v) > 0$ this gives $\partial_u \bar\partial_u R(v) = 4 B(u, v) > 0$.
+I'm not sure that helps.
+This is used in various places by taking $w$ to be where $H$ attains a minimum.
+The second derivative test then gives the positivity of the Hessian of $H$ at $w$,
+implying the HBS is positive (or negative if we're looking at the maximum) at $w$.
+
+There is a decomposition $R = S + P + W$, where
+\begin{align*}
+S &= \frac{s}{2(n+1)}
+\bigl(h(x, \bar y) h(z, \bar w) + h(x, \bar w) h(z, \bar y)\bigr)
+\\
+P &= \frac{1}{n+2}\bigl(
+h(x, \bar y) \hat r(z, \bar w)
++ h(z, \bar w) \hat r(x, \bar y)
++ h(x, \bar w) \hat r(z, \bar y)
++ h(z, \bar y) \hat r(x, \bar w)
+\bigr)
+\end{align*}
+where $\hat r = r(z, \bar w) - \frac{s}{2n} h(z, \bar w)$
+and $W = R - S - P$.
+
+We have $S(x) = \frac{s}{n+1} |x|^4$, so if $s > 0$ then $S$ has positive HSC.
+Also
+$$
+S(x,y)
+= \frac{s}{2(n+1)} (|x|^2 |y|^2 + |\<x, y\>|^2)
+$$
+so
+$$
+S(x,y)^2
+= \frac{s^2}{4(n+1)^2}(|x|^2 |y|^2 + |\<x, y\>|^2)^2
+\leq \frac{s^2}{(n+1)^2}|x|^4 |y|^4
+= H(x) H(y).
+$$
+Therefore $c = 1$ works for $S$.
+
+Next we'll look at $P$.
+There
+$$
+P(x) =
+\frac{4}{n+2}
+|x|^2 \Bigl(r(x, \bar x) - \frac{s}{2n} |x|^2\Bigr).
+$$
+This may not be positive if $s > 0$. In any case
+$$
+P(x,y) =
+\frac{1}{n+2}\bigl(
+|x|^2 \hat r(y, \bar y)
++ |y|^2 \hat r(x, \bar x)
++ \<x, \bar y\> \hat r(x, \bar y)
++ \<y, \bar x\> \hat r(y, \bar x)
+\bigr)
+$$
+so
+$$
+P(x,y)^2 =
+\frac{16}{(n+2)^2} |\<x, \bar y\>|^2
+\Bigl| r(x, \bar y) - \frac{s}{2n} \<x, \bar y\> \Bigr|^2.
+$$
+We of course have $|\<x, \bar y\>|^2 \leq |x|^2 |y|^2$.
+
+Suppose $B(u,v) > 0$.
+We may assume $u = e_1$ and $|v| = 1$.
+Then
+$
+B(u,v) = R(e_1, \bar e_1, v, \bar v)
+$.
+We also have $B(u,v) > 0$ for any nearby $v$.
+Write $v = \sum_j v_j$ so
+$$
+R(e_1, \bar e_1, v, \bar v)
+= \sum_{jk} v_j \bar v_k R_{11jk}.
+$$
+This defines a Hermitian form $b(v,\bar w) = \sum_{jk} R_{11jk} v_j \bar w_k$.
+We know it is positive-definite for $w$ near $v_0$.
+There's no Cauchy--Schwarz argument becaues that doesn't give us $H(v)$ at the end.
+
+Look at $p(x) = ax^2 + 4bx + c$ with $a,b,c > 0$.
+Have $p'(x) = 2ax + 4b$ which is zero when $x = - 2b / a$.
+There we have
+$p(-2b/a) = 4b^2/a - 8b^2 / 2a + c = c - 4b^2 / a$.
+Applying this blindly to the polynomial we had earlier we get
+$$
+p(-4B(u,v)/H(v))
+= H(u) - 4 B(u,v)^2 / H(v)
+= \frac{H(u)H(v) - 4B(u,v)^2}{H(v)}.
+$$
+
+
+Anyway.
+Yashan Zhang (https://arxiv.org/pdf/1803.06093.pdf) proves things
+about manifolds with almost nonnegative HSC, including a Chern class inequality.
+He uses a calculation of Royden and Yau's solution to construct metrics that
+converge to nice things in cohomology.
+The result from Royden he uses is this:
+
+\begin{prop}[Royden]
+Suppose $h$ is a K\"ahler metric with $0 < H \leq A$.
+For any K\"ahler metric $g$ we have
+$$
+\tr_g R_h \leq A (\tr_g h)^2,
+$$
+where $R_h$ is the curvature tensor of $h$.
+\end{prop}
+
+For the inequality he then notes that
+$$
+(2(n+1)c_2 - n c_1^2) \wedge \omega\^{n-2}
+\geq - \frac{n+2}{4\pi^2} \int_X | r + \omega |^2_\omega \omega\^n
+$$
+by standard Chern--Weil calculations.
+He then constructs a sequence of metrics $\omega_j$ such that
+$$
+[\omega_{j}] \to 2 \pi c_1(X)
+\qandq
+\int_X |r_j + \omega_j|^2_{\omega_j} \omega_j\^n \to 0.
+$$
+This clearly proves Miyaoka--Yau.
+
+We have
+$$
+|r|^2 \omega\^n
+= - c_1^2 \wedge \omega\^n
++ s^2 \omega\^n
+$$
+so $c_1^2 \wedge \omega\^{n-2} = (s^2 - |r|^2) \omega\^n$.
+Generally $s^2 \leq n |r|^2$.
+We'd like to somehow show that the mass of $R$ concentrates around $s$.
+
+
+\section{1. July 2023}
+
+Zheng calculates that
+$$
+s_2(T_X,\omega) \wedge \omega\^{n-2}
+= \frac{1}{\pi^2} \Bigl(
+\frac{s^2}{8} - |R|^2
+\Bigr) \omega\^n.
+$$
+There's also an orthogonal decomposition
+$$
+R = S + P + W,
+$$
+where $S$ is the scalar part of $R$, $P$ is the traceless Ricci part, and
+$W$ is the Weyl tensor.
+Does having postive HSC somehow make $|R|^2$ small?
+
+And what if we calculate
+$$
+(\sqrt{H(u) H(v)} + B(u,v))(\sqrt{H(u) H(v)} - B(u,v))
+?
+$$
+We know $H(u) H(v) + 4 B(u,v) > 0$ if $B(u,v) < 0$.
+We have some bound $H(u) H(v) - b B(u,v) > 0$ if $B(u,v) > 0$.
+Is $b = 1$?
+In any case,
+$$
+\displaylines{
+(H(u) H(v) + x B(u,v)) (H(u) H(v) - y B(u,v))
+\hfill\cr\hfill{}
+= H(u)^2 H(v)^2 + (x - y) H(u) H(v) B(u,v) - xy B(u,v)^2
+}
+$$
+and integrating this over $S^2$ we get (picking $x,y$ so the LHS is $\geq 0$)
+$$
+0 \leq
+\biggl(\frac{|R|^2 + 4|r|^2 + s^2}{\binom{n+1}{2}\binom{n+3}{2}}\biggr)^2
++ (x-y) \frac{s^2}{\binom{n+1}{2}^2} \frac{s}{n^2}
+- xy \frac{|R|^2 + (n+2)|r|^2}{4 \binom{n+1}{2}^2}
+$$
+because $\int_{v \in S} B(u,v) d\sigma(v) = r / n$.
+Multiplying through we get
+$$
+0 \leq
+\frac{(|R|^2 + 4|r|^2 + s^2)^2}{\binom{n+3}{2}^2}
++ (x-y) \frac{s^3}{n^2}
+- xy \frac{|R|^2 + (n+2)|r|^2}{4}
+$$
+
+\section{28. June 2023}
+
+Let $R$ be the curvature tensor of a K\"ahler metric on a surface and let $(e_1,
+\ldots, e_2)$ be a local orthonormal basis of $T_X$.
+Let $v = x_1 e_1 + x_2 e_2$.
+Then
+$$
+\displaylines{
+R(v, \bar v, v, \bar v)
+= \sum_{jklm} x_j \bar x_k x_l \bar x_m R_{jklm}
+\hfill\cr{}
+\phantom{R(v, \bar v, v, \bar v)}
+= |x_1|^4 R_{1111} + |x_2|^4 R_{2222}
+\hfill\cr\hfill{}
++ x_1 \bar x_2 |x_2|^2 (R_{1222} + R_{2212})
++ x_2 \bar x_1 |x_2|^2 (R_{2122} + R_{2221})
+\cr\hfill{}
++ |x_1|^2 |x_2|^2 (R_{1122} + R_{1221} + R_{2112} + R_{2211})
++ x_1^2 \bar x_2^2 R_{1212}
++ x_2^2 \bar x_1^2 R_{2121}
+\cr\hfill{}
++ x_1 \bar x_2 |x_1|^2 (R_{1112} + R_{1211})
++ x_2 \bar x_1 |x_1|^2 (R_{2111} + R_{1121})
+\cr{}
+\phantom{R(v, \bar v, v, \bar v)}
+= |x_1|^4 R_{1111} + |x_2|^4 R_{2222}
++ 4 |x_1|^2 |x_2|^2 R_{1122}
+\hfill\cr\hfill{}
++ 2 x_1 \bar x_2 |x_2|^2 R_{1222}
++ 2 x_2 \bar x_1 |x_2|^2 R_{2122}
+\cr\hfill{}
++ x_1^2 \bar x_2^2 R_{1212}
++ x_2^2 \bar x_1^2 R_{2121}
+\cr\hfill{}
++ x_1 \bar x_2 |x_1|^2 (R_{1112} + R_{1211})
++ x_2 \bar x_1 |x_1|^2 (R_{2111} + R_{1121}).
+}
+$$
+If we write this in $x,y,z,a,b,c$ and $\xi = (u,v)$ we get
+$$
+\displaylines{
+R(\xi, \bar\xi, \xi, \bar\xi)
+= |u|^4 x + 4|u|^2 |v|^2 z + |v|^4 y
++ 2 u \bar v |v|^2 b
++ 2 v \bar u |v|^2 \bar b
+\hfill\cr\hfill{}
++ u^2 \bar v^2 c
++ v^2 \bar u^2 \bar c
++ 2 u \bar v |u|^2 a
++ 2 v \bar u |u|^2 \bar a
+\cr{}
+\phantom{R(\xi, \bar\xi, \xi, \bar\xi)}
+= |u|^4 x + 4|u|^2 |v|^2 z + |v|^4 y
+\hfill\cr\hfill{}
++ 4 |u|^2 \re( u \bar v a)
++ 4 |v|^2 \re( u \bar v b)
++ 2 \re(u^2 \bar v^2 c)
+}
+$$
+We would somehow like to get the second Segre form
+$$
+s_2
+= 2(xy + 2z^2 - 4 \re(a \bar b) + |c|^2).
+$$
+Note that
+$$
+\displaylines{
+R(1,1) + R(1,-1) + R(1,i) + R(1,-i)
+= 4x + 16z + 4y
+}
+$$
+so
+$$
+\frac{R(1,1) + R(1,-1) + R(1,i) + R(1,-i)}{4}
++ R(1,0) + R(0,1)
+= 2 s
+$$
+on a surface.
+
+We also have $4 B(u,v)^2 \leq H(u) H(v)$ if $B(u,v) < 0$.
+Then we get
+\begin{align*}
+s
+= \sum_{jk} B(e_j, e_k)
+&= \sum_{j} H(e_j) + \sum_{j\not=k} B(e_j,e_k)
+\\
+&> \sum_{j} H(e_j) - \sum_{j\not=k} \sqrt{H(e_j) H(e_k)}/2.
+\end{align*}
+If we set $x_j = H(e_j)$ and $x = (x_1, \ldots, x_n)$ this is just
+$$
+s > |x|^2 - (\<x, (1, \ldots, 1)\>^2 - |x|^2)/2
+\geq \frac{(3 - n)|x|^2}{2}
+$$
+so we get positive scalar curvature when $H > 0$ for $n \leq 3$.
+
+
+
+
+\section{27. June 2023}
+
+\begin{question}
+Let $(E,h) \to (X,\omega)$ be a Hermitian vector bundle.
+Suppose $(E,h)$ is (uniformely) RC-positive.
+Is $s_k(E^\vee, h^\vee) \wedge \omega\^{n-k} \geq 0$ for all $k$?
+\end{question}
+
+Recall that $(E,h)$ with curvature tensor $R$ is \emph{RC-positive} at $x$ if
+for any nonzero section $s$ of $E$ there exists a tangent field $\xi$ such that
+$$
+R(\xi, \ov\xi, s, \bar s) > 0.
+$$
+It is uniformely RC-positive if there exists a tangent field $\xi$ such that
+$$
+R(\xi, \ov\xi, s, \bar s) > 0
+$$
+for any nonzero section $s$.
+If $\omega$ has postive HSC then $T_X$ is uniformely RC-positive.
+
+Yang has proved that if $X$ is projective and rationally connected, then
+$\cc O_{T_X^\vee}(-1)$ is uniformely RC-positive.
+
+If $(L,h)$ is a line bundle, then $L$ is RC-positive if and only if $\frac
+i{2\pi} \Theta_{L,h}$ has at least one positive eigenvalue at every point.
+A line bundle is also RC-positive if and only if it is uniformely RC-positive.
+
+Clearly there's no guarantee that $c_1(L,h) \wedge \omega\^{n-1}$ is positive
+if $L$ is RC-positive, because we only know one eigenvalue is positive.
+On page 337 of The Book J-P constructs a different Hermitian metric $\omega_t$
+on $X$ such that the eigenvalues of $\frac{i}{2\pi}\Theta_{L,h}$ with respect
+to $\omega_t$ are $1$ and $-t \leq \gamma_j \leq 1$ for $j
+= 1, \ldots, n-1$. For that metric we have
+$$
+c_1(L,h_t) \wedge \omega_t\^{n-1} \geq (1-(n-1)t) \omega_t\^n
+$$
+which is positive for $t$ small enough.
+
+
+Let $U$ be a chart of $X$ with coordinates $(z_1, \ldots, z_n)$.
+Let $(e_1, \ldots, e_r)$ be a local frame of $E$.
+The curvature form of $\cc O_{E^\vee}(-1)$ is
+$$
+\Theta(\xi \otimes s, \ov{\xi \otimes s})
+= \omega_{FS}(s, \bar s) + \frac{R(\xi, \ov\xi, s, \bar s)}{|s|^2}
+$$
+
+
+\section{26. June 2023}
+
+Let $R$ be the curvature tensor of a K\"ahler metric and let $R_{jklm}$ be
+its components in a normal frame $(e_j)$.
+We have $R(a, \bar b, c, \bar d) = \ov{R(b, \bar a, d, \bar c)}$
+and $R(a, \bar b, c, \bar d) = R(c, \bar b, a, \bar d) = R(a, \bar d, c, \bar b)$.
+
+\begin{prop}
+Suppose $H > 0$. If $B(u,v) < 0$ then
+$$
+4 B(u,v)^2 < H(u) H(v).
+$$
+\end{prop}
+
+\begin{proof}
+We'll write $R(u) := R(u, \bar u, u, \bar u)$.
+Let's inspect $R(u + t v)$ for $t \in \kk C$.
+This equals
+$$
+\displaylines{
+R(u + t v)
+= R(u)
++ |t|^4 R(v)
+\hfill\cr\hfill{}
++ t( R(v, \bar u, u, \bar u) + R(u, \bar u, v, \bar u))
++ \bar t( R(u,\bar u,u,\bar v) + \bar R(u, \bar v, u, \bar u))
+\cr\hfill{}
++ t^2 R(v, \bar u, v, \bar u)
++ \bar t^2 R(u, \bar v, u, \bar v)
+\cr\hfill{}
++ |t|^2 (R(u, \bar u, v, \bar v) + R(u, \bar v, v, \bar u) + R(v, \bar u, u, \bar v) + R(v, \bar v, u, \bar u))
+\cr\hfill{}
++ |t|^2 t (
+R(v, \bar u, v, \bar v) + R(v, \bar v, v, \bar u)
+)
++ |t|^2 \bar t(
+R(u, \bar v, v, \bar v) + R(v, \bar v, u, \bar v)
+)
+\cr{}
+\phantom{R(u + tv)}
+= R(u)
++ t^4 R(v)
++ 4 |t|^2 R(u, \bar u, v, \bar v)
+\hfill\cr\hfill{}
++ 2t R(u, \bar u, v, \bar u)
++ 2 \bar t R(u,\bar u,u,\bar v)
+\cr\hfill{}
++ t^2 R(v, \bar u, v, \bar u)
++ \bar t^2 R(u, \bar v, u, \bar v)
+\cr\hfill{}
++ 2 |t|^2 t R(v, \bar u, v, \bar v)
++ 2 |t|^2 \bar t R(u, \bar v, v, \bar v).
+}
+$$
+Then we get
+$$
+\displaylines{
+R(u + t v) + R(u - t v)
+= 2 R(u) + 2 |t|^4 R(v)
++ 8 |t|^2 R(u, \bar u, v, \bar v)
+\hfill\cr\hfill{}
++ 2 t^2 R(v, \bar u, v, \bar u)
++ 2 \bar t^2 R(u, \bar v, u, \bar v)
+\cr{}
+R(u + t i v) + R(u - t i v)
+= 2 R(u) + 2 |t|^4 R(v)
++ 8 |t|^2 R(u, \bar u, v, \bar v)
+\hfill\cr\hfill{}
+- 2 t^2 R(v, \bar u, v, \bar u)
+- 2 \bar t^2 R(u, \bar v, u, \bar v)
+}
+$$
+so
+$$
+\displaylines{
+R(u + t v) + R(u - t v)
++ R(u + t i v) + R(u - t i v)
+\hfill\cr\hfill{}
+= 4(R(u) + |t|^4 R(v) + 4 |t|^2 R(u, \bar u, v, \bar v)).
+}
+$$
+The RHS is a quadratic polynomial in $|t|^2$.
+Its critical point is where
+$|t|^2 = -2 R(u, \bar u, v, \bar v) / R(v)$. There we find
+\begin{align*}
+0 &<
+R(u)
++ 4 \frac{R(u, \bar u, v, \bar v)^2}{R(v)^2} R(v)
+- 8 \frac{R(u, \bar u, v, \bar v)}{R(v)} R(u, \bar u, v, \bar v)
+\\
+&= \frac{R(u) R(v) - 4 R(u, \bar u, v, \bar v)^2}{R(v)},
+\end{align*}
+or
+$
+4 R(u, \bar u, v, \bar v)^2 < R(u, \bar u, u, \bar u) R(v, \bar v, v, \bar v)
+$.
+Dividing by norms we find
+$$
+4 B(u,v)^2 < H(u) H(v).
+$$
+When $H < 0$ we find the same after some sign checking.
+\end{proof}
+
+Now recall that
+$s = \sum_{jk} R(e_j, \bar e_j, e_k, \bar e_k) = \sum_{jk} B(e_j, e_k)$.
+Then
+$$
+s > \sum_j H(e_j) - \frac12 \sum_{j \not= k} \sqrt{H(e_j) H(e_k)}.
+$$
+Set $x_j = \sqrt{H(e_j)}$.
+Then we have
+\begin{align*}
+\sum_j x_j^2 - \frac12 \sum_{j \not= k} x_j x_k
+&= \sum_j x_j^2 - \biggl(\sum_{jk} x_j x_k - \sum_{j} x_j^2\biggr)
+\\
+&= 2 \sum_j x_j^2 - \biggl(\sum_j x_j \biggr)^2
+= 2 |x|^2 - \<x, (1, \ldots, 1) \>^2.
+\end{align*}
+We only have $\<x, (1, \ldots, 1) \>^2 \leq n |x|^2$, so
+$s > (2-n) |x|^2$.
+
+\section{23. June 2023}
+
+Can we stare at $n = 2$ and see what, if anything, positive hsc gives us?
+Write
+$$
+\frac i2 \Theta
+= \Theta_{11} \frac i2 dz_1 \wedge d\bar z_1
++ \Theta_{12} \frac i2 dz_1 \wedge d\bar z_2
++ \Theta_{21} \frac i2 dz_2 \wedge d\bar z_1
++ \Theta_{22} \frac i2 dz_2 \wedge d\bar z_2,
+$$
+where $\Theta_{jk} \in \End T_X$.
+As $\frac i2 \Theta$ is Hermitian then $\Theta_{11}$ and $\Theta_{22}$ are
+Hermitian and $\Theta_{12}^\dagger = \Theta_{21}$.
+We have:
+\begin{align*}
+\Theta_{11} &=
+\begin{pmatrix}
+R_{1111} & \color{red}{{R_{1112}}}
+\\
+\color{green}{R_{1121}} & \color{blue}{R_{1122}}
+\end{pmatrix}
+= \begin{pmatrix}
+x & a
+\\
+\bar a & z
+\end{pmatrix}
+	    &
+\Theta_{12} &=
+\begin{pmatrix}
+\color{red}{{R_{1211}}} & R_{1212}
+\\
+\color{blue}{R_{1221}} & \color{brown}{R_{1222}}
+\end{pmatrix}
+= \begin{pmatrix}
+a & c
+\\
+z & b
+\end{pmatrix}
+\\
+\Theta_{21} &=
+\begin{pmatrix}
+\color{green}{R_{2111}} & \color{blue}{R_{2112}}
+\\
+R_{2121} & \color{orange}{R_{2122}}
+\end{pmatrix}
+= \begin{pmatrix}
+\bar a & z
+\\
+\bar c & \bar b
+\end{pmatrix}
+	    &
+\Theta_{22} &=
+\begin{pmatrix}
+\color{blue}{R_{2112}} & \color{brown}{R_{2212}}
+\\
+\color{orange}{R_{2221}} & R_{2222}
+\end{pmatrix}
+= \begin{pmatrix}
+z & b
+\\
+\bar b & y
+\end{pmatrix}
+\end{align*}
+where $x,y,z$ are real and $a, b, c$ are complex.
+The metric is K\"ahler, so entries of the same non-black color are the same.
+There are more relations, like ${\color{green} R_{1121}} =
+\ov{\color{red}{R_{1112}}}$,
+${\color{brown} R_{2212}} = \ov{\color{orange} R_{2221}}$
+and $\ov{R_{2121}} = R_{1212}$.
+
+If $(e_1 \odot e_1, \sqrt 2 e_1 \odot e_2, e_2 \odot e_2)$ is an
+orthonormal basis of $\Sym^2 V$ the curvature matrix becomes
+\def\sq{{\sqrt 2}}
+$$
+\displaylines{
+\begin{pmatrix}
+R_{1111} & \frac{\sq}2(R_{1112} + R_{1211}) & \sq R_{1212}
+\\
+\frac{\sq}2(R_{1121} + R_{2111}) &
+\frac12(R_{1122} {+} R_{2112} {+} R_{2211} {+} R_{1221}) &
+\frac{\sq}2(R_{1222} + R_{2212})
+\\
+\sq R_{2121} &
+\frac{\sq}2(R_{2122} + R_{2221}) &
+R_{2222}
+\end{pmatrix}
+\hfill\cr\hfill{}
+= \begin{pmatrix}
+R_{1111} & \sq R_{1112} & \sq R_{1212}
+\\
+\sq R_{1121} &
+2 R_{1122} &
+\sq R_{1222}
+\\
+\sq R_{2121} &
+\sq R_{2122} &
+R_{2222}
+\end{pmatrix}
+\cr\hfill{}
+= \begin{pmatrix}
+x & \sq a & \sq c
+\\
+\sq \bar a &
+2 z &
+\sq b
+\\
+\sq \bar c &
+\sq \bar b &
+y
+\end{pmatrix}.
+}
+$$
+The trace of this is $s$.
+The coefficient of $t^2$ in the characteristic polynomial of this matrix is
+$$
+\displaylines{
+2 (yz - |b|^2)
++ (xy - 2 |c|^2)
++ 2 (xz - |a|^2)
+= xy + 2 xz + 2 yz
+- 2(|a|^2 + |b|^2 + |c|^2).
+}
+$$
+The basis for $V \otimes V$ is $(e_1 \otimes e_1, e_1
+\otimes e_2, e_2 \otimes e_1, e_2 \otimes e_2)$ and the matrix of the curvature
+tensor in that basis is
+$$
+\begin{pmatrix}
+R_{1111} & \lit{red}{R_{1112}} & \lit{red}{R_{1211}} & R_{1212}
+\\
+\lit{green}{R_{1121}} & \lit{blue}{R_{1122}} & \lit{blue}{R_{1221}} & \lit{brown}{R_{1222}}
+\\
+\lit{green}{R_{2111}} & \lit{blue}{R_{2112}} & \lit{blue}{R_{2211}} & \lit{brown}{R_{2212}}
+\\
+R_{2121} & \lit{orange}{R_{2122}} & \lit{orange}{R_{2221}} & R_{2222}
+\end{pmatrix}
+= \left(
+\begin{array}{c|c}
+\Theta_{11} & \Theta_{12} \\\hline
+\Theta_{21} & \Theta_{22}
+\end{array}
+\right)
+$$
+The decomposition into $\Theta_{jk}$ is just by the decomposition of $V \otimes
+V$, a space of dimension $n^2$, into $4 = n^2 = 2 \cdot 2$ pieces.
+In general we have $\Theta_{jk}$ for $j,k = 1, \ldots, n$, so $n^2$ total of those,
+and each one has $n^2$ entries, for a total of $n^4$ matrix entries.
+The curvature tensor operates on a space of dimension $\dim V \times V = n^2$
+and so is a Hermitian matrix of dimension $n^2 \times n^2 = n^4$.
+
+In any case we get
+\begin{align*}
+\biggl(\tr \frac i2 \Theta\biggr)^2
+&= 2\tr \Theta_{11} \tr \Theta_{22} - 2\tr \Theta_{12} \tr \Theta_{21}
+\\
+&= 2(x + z)(z + y) - 2|a + b|^2
+\end{align*}
+and
+\begin{align*}
+\smash{\tr \biggl(\frac i2 \Theta\biggr)^2}
+&= 2 \tr(\Theta_{11} \Theta_{22})
+- 2 \tr(\Theta_{12} \Theta_{21})
+\\
+&= 2(xz + a \bar b + b \bar a + yz) - 2(|a|^2 + |b|^2 + |c|^2 + z^2)
+\\
+&= 2\bigl(
+xz + yz - z^2 - |a - b|^2 - |c|^2
+\bigr)
+\end{align*}
+modulo $(\frac i2)^2 dz_1 \wedge d\bar z_1 \wedge dz_2 \wedge d\bar z_2$.
+Then
+\begin{align*}
+\smash{\tr \biggl(\frac i2 \Theta \!\biggr)^2}
+\!\!\!
+- \biggl(\!\tr \frac i2 \Theta\!\biggr)^2
+\!\!\!
+&= 2\bigl(
+(x {+} z)(z {+} y) {-} |a {+} b|^2
+{-} xz {-} yz {+} z^2 {+} |a {-} b|^2 {+} |c|^2
+\bigr)
+\\
+&=
+ 2\bigl(
+xy + 2z^2 - 4 \re(a \bar b) + |c|^2
+\bigr)
+\end{align*}
+If $\xi = u e_1 + v e_2$ with $|\xi|^2 = 1$ then
+\begin{align*}
+\frac i2 \Theta_{\xi,\ov\xi}
+&= |u|^2 \Theta_{11} + u \bar v \Theta_{12} + v \bar u \Theta_{21} + |v|^2 \Theta_{22}
+\\
+&=
+|u|^2 \begin{pmatrix}
+x & a
+\\
+\bar a & z
+\end{pmatrix}
++ u \bar v
+\begin{pmatrix}
+a & c
+\\
+z & b
+\end{pmatrix}
++ v \bar u
+\begin{pmatrix}
+\bar a & z
+\\
+\bar c & \bar b
+\end{pmatrix}
++ |v|^2
+\begin{pmatrix}
+z & b
+\\
+\bar b & y
+\end{pmatrix}
+\end{align*}
+so
+\def\v{
+\begin{pmatrix}
+u \\ v
+\end{pmatrix}
+}
+\def\bv{
+\begin{pmatrix}
+\bar u & \bar v
+\end{pmatrix}
+}
+$$
+\displaylines{
+H(\xi)
+=
+|u|^2 \bv \begin{pmatrix}
+x & a
+\\
+\bar a & z
+\end{pmatrix} \v
++ u \bar v \bv
+\begin{pmatrix}
+a & c
+\\
+z & b
+\end{pmatrix}
+\v
+\hfill\cr\hfill{}
++ v \bar u
+\bv
+\begin{pmatrix}
+\bar a & z
+\\
+\bar c & \bar b
+\end{pmatrix}
+\v
++ |v|^2
+\bv
+\begin{pmatrix}
+z & b
+\\
+\bar b & y
+\end{pmatrix}
+\v.
+}
+$$
+Suppose $H > 0$.
+Then $H(e_1) = R_{1111} = x > 0$ and $H(e_2) = R_{2222} = y > 0$.
+
+Sympy says the HSC is
+$$
+\displaylines{
+H(u, v)
+=
+a |u|^2 u \bar v
++ a |u|^2 v \bar{u}
++ \bar{a} |u|^2 u \bar{v}
++ \bar{a} |u|^2 v \bar{u}
+\hfill\cr\hfill{}
++ b |v|^2 u \bar{v}
++ b |v|^2 v \bar{u}
++ \bar{b} |v|^2 u \bar{v}
++ \bar{b} |v|^2 v \bar{u}
+\cr\hfill{}
++ c |u|^2 |v|^2
++ \bar{c} |u|^2 |v|^2
++ |u|^4 x
++ u^{2} \bar{v}^{2} z
+\cr\hfill{}
++ 2 |u|^2 |v|^2 z
++ \bar{u}^{2} v^{2} z
++ |v|^4 y
+\cr
+\phantom{H(u,v)}{}
+= 4 |u|^2 \re(u \bar v) \re a
++ 4 |v|^2 \re(u \bar v) \re b
++ 2 |u|^2 |v|^2 \re c
+\hfill\cr\hfill{}
++ |u|^4 x + 2 (|u|^2 |v|^2 + \re(u^2 \bar v^2)) z + |v|^4 z.
+}
+$$
+Recall that $\re(u \bar v) = |u+v|^2 - |u|^2 - |v|^2$.
+
+Challenge: Prove that $\Lambda c_1 = x + 2z + y > 0$ if $H > 0$ without
+integrating over the sphere.
+
+Pick $u, v$ such that $\re(u \bar v) = 0$, which means $v = t i u$ for $t$
+real. Then we get
+$$
+0 < H(1, ti) =
+x
++ 2 t^2 z
++ t^4 y
+$$
+for all $t$.
+The derivative of this is $4tz + 4t^3y = 4t(z + t^2y)$ which is zero at $t = 0$
+and $t^2 = -z/y$, where we get $x$ and $x - z^2/y$, so we need $xy > z^2$ to be positive.
+We should similarly get
+$$
+0 < H(ti, 1) = t^4 x + 2t^2 z + y.
+$$
+Picking $v = tu$ we get
+$$
+0 < H(1, t)
+= 4 t \re a + 4 t^3 \re b + x + 6 t^2 z + t^4 y.
+$$
+We can't solve the derivative of this exactly (at least in a way that's
+useful to us).
+We can say that
+$$
+-4t(\re a + t^2 \re b) < x + 6 t^2 z + t^4 y
+$$
+for all $t$.
+The RHS hs a minimum when $12 tz + 4 t^3 y = 0$, or when
+$t(4z + t^2 y) = 0$, which happens when $t^2 = -y/4z$. Then
+$$
+x + 6 t^2 z + t^4 y
+= x - \frac{y}{2} \Bigl(\frac{y^2}{8z^2} - 3\Bigr)
+$$
+and
+$$
+\frac{y}{z}\Bigl( \re a - \frac{y}{4z} \re b\Bigr).
+$$
+Maybe pick $v = \lambda t u$ such that $\re(u^2 \bar v^2) = 0$, that is,
+so that $\re(\lambda^2) = 0$. Let $\lambda$ be a square root of $i$.
+Then $\re(u \bar v) = t |u|^2 \re(\bar \lambda) = t |u|^2 / \sqrt 2$.
+Also $|v|^2 = t^2 |u|^2$. Get
+$$
+0 < H(1,t \lambda)
+= \frac{4 \re a}{\sqrt 2} t
++ \frac{4 \re b}{\sqrt 2} t^3
++ x
++ 4 t^2 z
++ t^4 y.
+$$
+If $t = -1/\sqrt 2$ we get
+% s_1 = x + 2z + y - 2 re a - 2 re b
+$$
+0 <
+- 2 \re a
+- \re b
++ x
++ 2 z
++ y/2.
+$$
+
+
+
+\section{22. June 2023}
+
+On Math.SE\footnote{https://mathoverflow.net/q/426177/4054}%
+someone asks:
+
+If $E \to X$ is a holomorphic vector bundle over a compact K\"ahler manifold
+then $\kk P(E) \to X$ is K\"ahler.
+Does this also hold if $\pi : Y \to X$ is only a projective bundle?
+
+Jason Starr comments: Yes.
+Consider $\cc R^0 \pi_* K_{Y/X}^{\vee} \to X$.
+This is a holomorphic vector bundle on $X$.
+There is a closed embedding
+$$
+Y \to \kk P(\cc R^0\pi_* K_{Y/X}^{\vee}).
+$$
+Therefore $Y$ is K\"ahler.
+
+That sounds like something that would be fun to fill in the details of.
+The fibers of the bundle (which we'll call $E$) are
+$E_x = H^0(\kk P(T_{X,x}), \cc O(1))$.
+If we just have a vector space $V$ then $\cc O(1) \to \kk P(V)$ is very ample.
+An embedding is given explicitly by
+$$
+\kk P(V) \to \kk P(H^0(\kk P(V), O(1))) = \kk P(V^*),
+\quad
+[v] \mapsto H_v = \{\lambda \in V^* \mid \lambda(v) = 0\}.
+$$
+
+
+
+\subsection*{Some positivity}
+
+Let $(E,h) \to (X,\omega)$ be a Hermitian vector bundle over a
+projective manifold.
+The bundle $E$ is nef if $\cc O(1) \to \kk P(E^\vee)$ is nef.
+It is pseudoeffective if $\cc O(1) \to \kk P(E^\vee)$ is pseudoeffective
+and an additional technical condition holds.
+
+Suppose that $c_1(E,h) \wedge \omega\^{n-1} > 0$.
+Is that enough for $E$ to be nef or $\cc O(1)$ to be psef?
+On a projective manifold the psef cone is dual to the cone of movable curves,
+which consists of $\mu_*(\omega^{n-1})$, where $\mu : \tilde X \to X$ is a
+modification and $\omega$ is a K\"ahler metric on $\tilde X$.
+If we ignore the modification, we end up calculating
+$c_1(\cc O(1)) \wedge \omega_1^{n+r-1}$ for a K\"ahler metric $\omega_1$
+on $\kk P(E^\vee)$.
+These ``should be'' $\omega_1 = x c_1(\cc O(1)) + y \pi^* \omega_2$.
+Applying Newton and pushing everything down we should get
+$$
+\displaylines{
+\int_{\kk P(E^\vee)} c_1(\cc O(1)) \wedge \omega_1^{n+r-2}
+\hfill\cr\hfill{}
+= \sum_{j=0}^{n+r-2} \binom{n+r-1}{j} x^j y^{n+r-2-j}
+\int_{\kk P(E^\vee)} c_1(\cc O(1))^{j+1} \wedge \pi^*\omega_2^{n+r-2-j}
+\cr\hfill{}
+= \sum_{j=r-2}^{n+r-2} \binom{n+r-1}{j} x^j y^{n+r-2-j}
+\int_{X} s_{j+2-r}(E^\vee,h^\vee) \wedge \omega_2^{n+r-2-j}
+\cr\hfill{}
+% k = j - r + 2
+% j = k + r - 2
+= \sum_{k=0}^{n} \binom{n+r-1}{k+r-2} x^{k+r-2} y^{n-k}
+\int_{X} s_{k}(E^\vee,h^\vee) \wedge \omega_2^{n-k}.
+}
+$$
+% j+1 = r-1+k
+% k = j + 2 - r
+% j = r-2 => k = 0
+% j = r-1 => k = 1
+%...
+% j = n+r-2 => k = n
+We want this to be $\geq 0$ for all $x,y$.
+Then we need $\int_X s_k(E^\vee) \wedge \omega^{n-k} \geq 0$ for all $k$ and
+all K\"ahler metrics $\omega$.
+That's only known for Griffiths (semi)positive bundles $(E,h)$.
+We would have to extend something like Fulton--Lazarsfeld to psef bundles
+to get what we want.
+
+For $n = r = 2$ we're asking that $\int_X s_1(E^\vee, h^\vee) \wedge \omega_2
+\geq 0$ and $\int_X s_2(E^\vee) \geq 0$.
+Since $s_1(E^\vee, h^\vee) = c_1(E,h)$ we can get the first part from the
+condition we stated.
+We have $s_2(E^\vee) = c_1(E)^2 - c_2(E)$, which we have to guarantee to be
+positive through other means.
+
+Well. We have said there exists a metric $\omega_1$ such that
+$c_1(T_X,\omega_1) \wedge \omega_1 > 0$.
+Given an arbitrary $\omega_2$, do we necessarily have $c_1(T_X,\omega_1) \wedge
+\omega_2 \geq 0$?
+For the actual surfaces we're looking at, yes, by inspection.
+Also this condition just says we have positive scalar curvature, which
+all the blowups have.
+
+I think the above just says that if $\cc O(1)$ is psef then the Segre classes
+have nonnegative intersection with any K\"ahler class.
+
+
+\section{21. June 2023}
+
+I got a message from Matsumura about my curvature calculation.
+He suspects that a Hirzebruch surface blown up in enough points does not
+have positive HSC.
+He didn't explain exactly why, but reading some of his work I suspect he
+thinks that positive HSC implies pseudoeffective $T_X$, and he and some
+collaborators have found that Hirzebruch surfaces blown up in more than 4 points
+do not have pseudoeffective $T_X$.
+
+\begin{question}
+Let $X$ be a compact K\"ahler manifold with a metric $h$ of positive HSC
+(thus $X$ is actually projective and rationally connected by Yang).
+Is $T_X$ pseudoeffective?
+If $X$ is projective, rationally connected and has pseudoeffective $T_X$,
+then does $X$ have a metric with positive HSC?
+\end{question}
+
+I have no idea.
+
+A projective manifold $X$ is \emph{rationally connected} if for all points
+$p,q \in X$ there is a map $f : \kk P^1 \to X$ such that $p, q \in f(\kk P^1)$.
+
+Let $p \in X$ and $\xi \in T_{X,p}$ be nonzero.
+Let $\gamma : I \to X$ be a curve such that $\gamma(0) = p$ and $\gamma'(0) = \xi$.
+For any $t$ there is a rational curve $C_t \subset X$ such that $p \in C_t$ and $\gamma(t) \in C_t$.
+Is this going in the direction of a Wu-type criterion?
+Or a Kobayashi-type metric?
+
+
+If $X$ is projective and $E \to X$ is a vector bundle then $E$ is psef
+is $\cc O_{\kk P(E)}(1)$ is psef and the union of all curves $C$
+with $\cc O(1) \cdot C < 0$ does not project onto $X$.
+For the tangent bundle, let $U$ be a coordinate neighborhood.
+Then $T_X = \kk C^n \times U$ and $\kk P(T_X) = \kk P(\kk C^n) \times U$.
+The bundle $\cc O(-1)$ is locally generated by the Euler section $\xi$.
+
+If $h$ is a metric with $H \leq c < 0$ and $C \subset X$ is a curve we get
+$$
+2(1-g)
+= \int_C R_{C} dV
+\leq \int_C H dV
+\leq c \Vol C
+$$
+by Codazzi--Griffiths and Gauss--Bonnet.
+There's no similar inequality for $H \geq c > 0$.
+We only get
+$$
+2(1-g)
+= \int_C R_C dV
+\leq \int_C H dV
+= \int_C H(\xi) |\xi|.
+$$
+
+
+
+
+\section{19. June 2023}
+
+I was reading J-P's note on the Kobayashi--L\"ubke inequality and still have no
+idea what he's doing in the calculations for a K\"ahler metric.
+It looks like he calculates that
+\begin{align*}
+2(nc_1(h)^2 - 2(n{+}1) c_2(h)) \omega\^{n-2}
+&= (-s^2 -|r|^2 + (n{+}1)|r|^2 - (n{+}1)|R|^2) \omega\^n
+\\
+&= (n|r|^2 - s^2 - (n+1)|R|^2) \omega\^n
+\end{align*}
+for any K\"ahler metric $\omega$, where $c_j(h)$ are the Chern forms,
+$R$ the curvature tensor, $r$ the Ricci tensor and $s$ the scalar curvature.
+Then if $\omega$ is K\"ahler--Einstein so $r = \lambda \omega$ we get $s =
+\lambda n$ so $n |r|^2 - s^2 = n \lambda^2 n - (\lambda n)^2 = 0$ and
+$$
+2(nc_1(h)^2 - 2(n{+}1) c_2(h)) \omega\^{n-2}
+= -(n+1)|R|^2 \omega\^n \leq 0
+$$
+without doing any of the pages of calculations J-P does.
+
+At some point I calculated that
+$$
+(2c_2(h) -c_1^2(h)) \omega\^{n-2}
+= (|R|^2 - |r_3|^2) \omega\^n
+$$
+for the curvature tensor of a Hermitian metric, where $r_3$ is one of the Ricci
+tensors. For a K\"ahler metric we only have one Ricci tensor.
+I don't think we can get to J-P's result this way.
+The version with the $n$ and $n+1$ factors on the Chern forms does not follow
+from this one, so something must be going on.
+
+\def\fip{\frac{i}{2\pi}}
+\def\tip{\tfrac{i}{2\pi}}
+
+So let
+$\frac{i}{2\pi} \Theta
+= \sum_{l,m} \Theta_{lm} \frac{i}{2\pi} dz_l \wedge d\bar z_m
+= \sum_{j,k,l,m} \Theta_{jklm} \frac{i}{2\pi} dz_l \wedge d\bar z_m$
+be the curvature form of a K\"ahler metric $h$.
+We have $\ov{\Theta_{lm}}^t = \Theta_{ml}$ because the curvature form is real.
+The first Chern form is
+$$
+c_1(T_X,h)
+= \sum_{lm} \tr\Theta_{lm} \fip dz_l \wedge d\bar z_m
+= \sum_{lm} \sum_{j} \Theta_{jjlm} \fip dz_l \wedge d\bar z_m
+$$
+so
+$$
+c_1(T_X,h)^2
+= \sum_{jklm} \tr\Theta_{jk} \tr \Theta_{lm}
+\biggl(\fip\biggr)^2
+dz_j \wedge d\bar z_k \wedge d z_l \wedge d \bar z_m
+$$
+and the second Chern form is
+$$
+c_2(T_X,h)
+=
+\frac12 \sum_{jk} \sum_{lm}
+\tr(\Theta_{jk} \Theta_{lm})
+\biggl(\fip\biggr)^2
+dz_j \wedge d\bar z_k \wedge d z_l \wedge d \bar z_m.
+$$
+If we diagonalize $h$ at a point we then get
+\begin{align*}
+c_1(T_X,h)^2 \wedge \omega\^{n-2}
+&= \sum_{jk} (\tr \Theta_{jj} \tr \Theta_{kk} - \tr \Theta_{jk} \tr \Theta_{kj})
+\omega\^n
+= (s^2 - |r|^2) \omega\^n,
+\\
+c_2(T_X,h) \wedge \omega\^{n-2}
+&= \frac12 \sum_{jk} (\tr(\Theta_{jj} \Theta_{kk}) - \tr(\Theta_{jk}\Theta_{kj}))
+\omega\^n
+\\
+&= \frac12 \sum_{jk} \tr(\Theta_{jj} \Theta_{kk}) \omega\^n - \frac12 |R|^2 \omega\^n.
+\end{align*}
+Now
+$$
+\tr(\Theta_{jj} \Theta_{kk})
+= \tr\biggl(\sum_{m}\Theta_{jjlm} \Theta_{kkmp}\biggr)_{lp}
+= \sum_{lm} \Theta_{jjlm} \Theta_{kkml}
+$$
+so
+$$
+\sum_{jk} \tr(\Theta_{jj} \Theta_{kk})
+= \sum_{jklm} \Theta_{jjlm} \ov{\Theta_{kklm}}
+= \tr \Theta_{lm} \ov{\tr \Theta_{lm}}^t
+= |r|^2
+$$
+and thus
+$$
+c_2(T_X,h) \wedge \omega\^{n-2}
+= \frac12 (|r|^2 - |R|^2)\omega\^n.
+$$
+Together we get
+$$
+(2c_2(T_X,h) - c_1(T_X,h)^2) \omega\^{n-2}
+= (s^2 - |R|^2) \omega\^n.
+$$
+
+
+
+\section{11. May 2023}
+
+I don't think the blowup calculation is quite as simple as below.
+It doesn't feel right that we can pick coordinates on the line
+arbitrarily once we've picked them on the plane.
+We probably have to calculate the curvature at $(0,0,[y_0:y_1])$.
+We have to split into two cases depending on the standard charts.
+
+When $y_1 \not=0$ we look at
+$$
+X = \{(x_1,x_2,x_3) \in \kk C^3 \mid x_1 - x_2x_3 = 0 \}
+$$
+and the point we want is $(0,0,z)$.
+
+When $y_0 \not= 0$ we look at
+$$
+X = \{(x_1,x_2,x_3) \in \kk C^3 \mid x_1x_3 - x_2 = 0 \}
+$$
+and the point we want is $(0,0,z)$.
+
+Can we center coordinates on a point in $E$?
+Such a point is
+$$
+(0,0,Z) \in X
+= \{(x,y,Z) \in \kk C^2 \times \kk P^1 \mid xw - zy = 0 \}.
+$$
+The group $\Aut \kk P^1$ acts on the product by
+$$
+f \cdot (x,y,Z) =
+\Bigl(x,y, \frac{aZ + b}{cZ + d}
+\Bigr)?
+$$
+If $Z = [z:w]$ and $w \not= 0$ this corresponds to
+$$
+\frac{az/w + b}{cz/w + d}
+= \frac{az + bw}{cz + dw}
+$$
+and
+$$
+x(cz + dw) - y(az + bw)
+= cxz + dxw - yaz - byw
+\not= 0
+$$
+I think. Like, $(x,y) = (1,1)$ and $[z:w] = [1:1]$ and $a = 2, b = 0, c = 1, d
+= 0$ gives
+$$
+xz - 2yz = -1.
+$$
+Away from $E$ we have $[z:w] = [x:y]$.
+So we must have
+$$
+f \cdot (x,y,Z) = (ax + yb, cx + yd, f(Z)).
+$$
+Then
+$$
+\displaylines{
+(ax + by)(cx + dy) - (cx+dy)(ax + by)
+\hfill\cr\hfill{}
+= ac x^2 + ad xy + bc xy + bd y^2
+- ac x^2 - bc xy - ad xy - bd y^2
+= 0.
+}
+$$
+So $\Aut \kk P^1$ at least acts on $X \setminus E$
+and sends things not in $E$ to things not in $E$.
+It should act on all of $X$ by the same equation above.
+
+We're really just using $\operatorname{GL}_2(\kk C)$ to act on $\kk C^2$ and
+extending the action to $\kk P^1$, and since $\Aut \kk P^1 =
+\operatorname{PGL}_2(\kk C)$ this works.
+The upshot being: if we're on $E$ we can pick coordinates to center the point
+we're on.
+
+\paragraph{Fewer coordinates}
+Let $V$ be a complex vector space of dimension $n > 1$.
+The blowup of $V$ at the origin is
+$$
+X = \{ (v, [w]) \in V \times \kk P(V) \mid v \in \kk C w \}
+$$
+along with the map $\mu : X \to V$ induced by the projection onto the first
+factor. The exceptional divisor is $E := \mu^{-1}(0)$.
+
+The group $\GL V$ acts on $X$ by $f \cdot (v, \ell) = (f(v), f(\ell))$.
+This action is in fact fixed-point free and transitive and maps $E$ to $E$.
+Therefore there exist coordinates centered on any point in $E$; that is,
+local coordinates $(v,w) \in V \times W$ for $V \times \kk P(V)$ such that any
+point $p \in E$ is $(0,0)$.
+
+Really we should take the coordinates on $V$ such that they are normal at $0$
+and construct coordinates for the projective space from them.
+Then appeal to the above to say that the coordinates we pick can center the
+point we care about.
+(Does that actually work? Does that preserve normalness?
+Maybe? The unitary group acts transitively on the sphere, therefore on the
+projective space, so we should be fine.)
+
+
+
+\section{10. May 2023}
+
+I got a rejection letter yesterday with a referee report that pointed out
+something fun: If $g$ and $h$ are K\"ahler metrics we can consider the dual of
+the sum of their duals: $(g^\dagger + h^\dagger)^\dagger$.
+If the metrics have positive hsc (or positive holomorphic bisectional curvature)
+this will too, basically because of Codazzi--Griffiths.
+However, this metric won't generally be K\"ahler.
+
+The upshot is that Hermitian metrics of positive hsc form a connected cone on a
+manifold, like metrics of negative hsc.
+
+\paragraph{Blowing up the plane}
+
+Let $S$ be a compact K\"ahler surface and $p \in S$,
+and let $\mu : X \to S$ be the blowup of $S$ at $p$.
+We claim that if $h_S$ is a K\"ahler metric of positive hsc on $S$,
+then there exists a K\"ahler metric $h_X$ of positive hsc on~$X$.
+
+Let $E \subset X$ be the exceptional divisor.
+Voisin says there exists a line bundle $L \to X$ such that $L$ is trivial outside
+of $E$ and $L_{|E} = \cc O_E(1)$.
+From this we get that there exists a Hermitian form $b$ on $X$ such that
+$b_{|E}$ is the Fubini--Study metric.
+
+We consider a small ball $B \subset \kk C^2$ around $p$ in $S$,
+and choose its coordinates such that they are normal at the center.
+Over this ball the blowup~is%
+$$
+X = \{ (x_1, x_2, [y_0: y_1]) \in B \times \kk P^1
+\mid x_1 y_1 - x_2 y_0 = 0 \}.
+$$
+We pick the ball small enough that $L = p_2^*\cc O_{\kk P^1}(1)$,
+and then $b = p_2^* h_{FS}$.
+We consider the product metric $e^t p_1^*h_S \oplus b$ on $B \times \kk P^1$
+and let $h_t$ be its restriction to $X$.
+Our claim is that $h_t$ is a K\"ahler metric on $X$ with positive hsc for all
+$t$ large enough.
+
+Outside of $B$ there is no problem:
+The space $X \setminus B$ is compact and we can test positivity of $h_t$ on a
+compact sphere bundle, so it'll be positive for $t \gg 0$.
+We can further show that if $h$ has positive hsc and $b$ is a Hermitian form
+then $e^t h + b$ has positive hsc for $t \gg 0$.
+
+On $B$ we note that $h_t$ is a K\"ahler metric for all $t$, because the direct
+sum is a K\"ahler metric that we restrict to a smooth submanifold.
+
+We also note that it is enough to prove that $h_t$ has positive hsc on $E$,
+because the function $x \mapsto \inf_{T_{X,x}} H_{h_t}$ is continuous
+and so $h_t$ will then have positive hsc on a small neighborhood around $E$.
+By shrinking $B$ we can then conclude.
+
+Let then $q \in X$ be a point on $E$, and pick coordinates $x_3$ on $\kk P^1$
+centered on the corresponding point on the projective line (since $q$ is on $E$
+its $(x_1,x_2)$ coordinates are zero).
+Around this point the blowup is then described by
+$$
+X = \{(x_1,x_2,x_3) \in \kk C^3 \mid x_1 - x_2x_3 = 0 \}
+$$
+(or $x_1x_3 - x_2 = 0$ but that case is the same).
+Its tangent space is
+$$
+T_X = \ker(dx_1 - x_3 dx_2 - x_2 dx_1)
+=: \ker \alpha
+\subset T_{\kk C^3|X}.
+$$
+Let $e_j = \partial / \partial x_j$ be the coordinate tangent fields.
+By assumption they are normal at the center.
+We note that $T_X$ is spanned by
+$$
+u = x_3 e_1 + e_2
+\qandq
+v = x_2 e_1 + e_3.
+$$
+The normal bundle to $X$ at the center is spanned by $e_1$.
+The second fundamental form of $X$ at the center is then
+$$
+\sigma(\xi)\xi
+= \alpha(D_\xi \xi) / |e_1|^2_{h_t}
+= e^{-t} dx_1(D_\xi \xi)
+$$
+and the curvature of $h_t$ is
+$$
+R_{h_t}(\xi, \ov\xi, \xi, \ov\xi)
+= e^{-t} (d\pi_{12}^* R_{g})(\xi, \ov\xi, \xi, \ov\xi)
++ 2 |d\pi_{3} \, \xi|^4
+- e^{-2t} |dx_1(D_\xi \xi)|^2
+$$
+because the metric on the projective line has constant holomorphic sectional
+curvature $2$.
+Here $\pi_{12}: \kk C^3 \to \kk C^3$ is the projection onto the first two factors
+and $\pi_3$ the projection onto the third.
+
+Write $\xi = a u + b v = (x_3a + x_2b) e_1 + a e_2 + b e_3$ for some
+holomorphic functions $a$ and $b$. As we're testing for positivity we may
+assume that $|a|^2 + |b|^2 = 1$ at the origin.
+We're also going to apply $dx$ so we only care about the $e_1$ factors.
+We have
+\begin{align*}
+dx_1(D_{g,\xi}\xi)
+&= (x_3a + x_2b) d_{e_1}(x_3 a + x_2b)
++ a d_{e_2}(x_3 a + x_2b)
+\\
+&= z^2 a d_{e_1}a + a z d_{e_2} a + ab
+\\
+dx_1(D_{h,\xi}\xi)
+&= b D_{h,e_3}((x_3a + x_2b) e_1 + a e_2 + b e_3)
+= ab
+\end{align*}
+at the origin, and so
+$\alpha(D_{\xi} \xi) = 2 ab + az( z d_{e_1}a + d_{e_2} a)$
+there. Then
+$$
+|\sigma(\xi)\xi|^2
+= e^{-2t} |2ab + az( z d_{e_1}a + d_{e_2} a)|^2
+$$
+and I don't think we can control either $z$ or the derivatives of $a$.
+
+
+\section{9. May 2023}
+
+The more I think about blowups the less I understand.
+Like, for example. If we blow up $Y \subset X$ we get $\mu : \widehat X \to X$
+and and exceptional divisor $E = \mu^{-1}(Y)$ that is isomorphic to $\kk
+P(N_{Y/X}) \to Y$.
+It's also a hypersurface in $\widehat X$, so there is one tangent direction out
+of $E$ in $\widehat X$.
+What on earth does that correspond to in $X$, since we should already have the
+directions tangent to $Y$ and every direction out of it?
+
+What even is the tangent bundle of $\widehat X$?
+Apparently there are short exact sequences
+$$
+0 \to \mu^*\Omega^1_X \to \Omega^1_{\widehat X} \to j_* \Omega^1_{E/Y} \to 0
+$$
+and
+$$
+0 \to T_{\widehat X} \to \mu^* T_X \to j_*T_{E/Y}(E) \to 0
+$$
+where $j : E \hookrightarrow \widehat X$ is the inclusion.
+These are sequences of coherent sheaves, but I still can't figure out how their
+rank adds up over $E$.
+All the objects are smooth varieties, so $T_{\widehat X}$ and $\mu^* T_X$ are
+both honest vector bundles over all of $\widehat X$, \emph{of the same rank}.
+
+
+\paragraph{Example}
+
+Let's blow up the origin in $\kk C^2$.
+This is the subspace
+$$
+X = \{(x,y,[z:w]) \in \kk C^2 \times \kk P^1 \mid xw - yz = 0 \}
+$$
+along with the map $\mu : X \to \kk C^2$ induced by the projection.
+Let's also pick the chart $w \not= 0$ of $\kk P^1$, in which this becomes
+$$
+X = \{(x,y,z) \in \kk C^3 \mid x - yz = 0 \}
+$$
+and $\mu(x,y,z) = (x,y)$.
+The tangent space of $X$ is
+$$
+T_X = \ker (dx - z dy - y dz) \subset T_{\kk C^3}
+$$
+and is spanned by the fields $u = (z,1,0)$ and $v = (y,0,1)$ at all points of $X$.
+
+The differential of $\mu$ is
+$$
+\mu_* = \begin{pmatrix}
+1 & 0 & 0
+\\
+0 & 1 & 0
+\end{pmatrix}
+$$
+and maps the basis of $T_X$ to $\mu_* u = (z,1)$ and $\mu_* v = (y,0)$.
+This is an isomorphism when $y \not= 0$, that is, outside of the exceptional
+divisor $E = \{(0,0,z) \mid z \in \kk C \}$ in $X$.
+On $E$ we have $\mu_* v = 0$.
+
+We have a short exact sequence
+$$
+0 \to T_X \to T_{\kk C^3} \to N_{X/\kk C^3} \to 0
+$$
+over $X$.
+The map to the normal bundle (which is trivial) is just $\alpha = dx - zdy - ydz$.
+Let $g$ and $h$ be metrics on $\kk C^2$ and $\kk P^1$ with Chern connections
+$D_g$ and $D_h$.
+The second fundamental form of $X$ is
+$$
+\sigma(\xi, \eta)
+= \alpha((D_g \oplus D_h)_\xi \eta).
+$$
+The matrix of the product metric on $\kk C^3$ is
+$$
+g \oplus h
+= \begin{pmatrix}
+a & b & 0
+\\
+\ov b & c & 0
+\\
+0 & 0 & h
+\end{pmatrix}.
+$$
+The inverse matrix is
+$$
+g \oplus h
+= g^{-1} \oplus 1/h.
+$$
+The norm of $\alpha$ is then
+$$
+|\alpha|^2
+= |(1,-z)|^2_{g^{-1}} + |y|^2/h.
+$$
+
+If $w = (w_1, w_2, w_3)$ is a tangent field we have
+\begin{align*}
+\<w, \ov u \>
+= (\bar z, 1, 0) \cdot g \cdot (w_1, w_2, w_3)
+&= (\bar z, 1, 0) \cdot (a w_1 + b w_2, \bar b w_1 + c w_2, h w_3)
+\\
+&= a w_1 \bar z + b w_2 \bar z + \bar b w_1 + c w_2
+\\
+&= (a \bar z + \bar b) w_1 + (b \bar z + c) w_2
+\end{align*}
+and
+$$
+\< w, \ov v \>
+= (\bar y, 0, 1) \cdot (a w_1 + b w_2, \bar b w_1 + c w_2, h w_3)
+= \bar y a w_1 + \bar y b w_2 + h w_3.
+$$
+So we need $w$ orthogonal to $(a z + b, \bar b z + c, 0)$ and $(y a, y
+\bar b, h)$ in the standard metric. Take the cross product and get
+$$
+w
+= \begin{pmatrix}
+(\bar b z + c)h
+\\
+- (a z + b) h
+\\
+(a z + b)y\bar b - (\bar b z + c)ya
+\end{pmatrix}
+= \begin{pmatrix}
+(\bar b z + c)h
+\\
+- (a z + b) h
+\\
+(|b|^2 - ac)y
+\end{pmatrix}.
+$$
+This is not holomorphic because $a,b,c,h$ are smooth functions of $(x,y,z)$.
+But it does let us calculate the norm on the normal bundle.
+Actually this is just
+$$
+w = (g^{-1} \oplus 1/h)(1, -\bar z, -\bar y),
+$$
+so $w$ is the unique field such that $(g \oplus h)(w, \ov \xi) = \ov{\alpha(\xi)}$ for all $\xi$.
+
+The projection onto $T_X^\perp \subset T_{\kk C^3}$ is then
+$$
+\xi \mapsto \frac{\< \xi, \ov w \>}{|w|^2} w
+$$
+and the norm of the projection is $|\<\xi, \ov w \>|^2/|w|^2$.
+
+And then we can calculate the contribution of the second fundamental form of $X$
+to the holomorphic sectional curvature; it is
+$$
+-\frac{|\< (D_g \oplus D_h)_\xi \xi, \ov w \>_{g \oplus h}|^2}{|w|^2_{g\oplus h}}
+= -\frac{|\alpha((D_g \oplus D_h)_\xi \xi)|^2}{|w|^2_{g\oplus h}}.
+$$
+where $w$ is as above.
+
+We consider the metrics $e^t g \oplus h$.
+We have $|w|^2_{e^tg \oplus h} = |\alpha|^2_{(e^tg \oplus h)^{-1}}$
+and
+$$
+(e^tg \oplus h)^{-1}
+= e^{-t} g^{-1} \oplus 1/h
+\to 0 \oplus 1/h
+$$
+when $t \to \infty$.
+Then we should have
+$$
+|w|^2_{e^tg \oplus h}
+\to |y|^2/h
+$$
+as $t \to \infty$, and then
+$$
+-\frac{|\< (D_g \oplus D_h)_\xi \xi, \ov w \>_{g \oplus h}|^2}{|w|^2_{g\oplus h}}
+\to -h\frac{|\alpha((D_g \oplus D_h)_\xi \xi)|^2}{|y|^2}
+$$
+as $t \to \infty$.
+
+We of course have
+$$
+|\alpha((D_g \oplus D_h)_\xi \xi)|^2
+\leq |\alpha|^2 |(D_g \oplus D_h)_\xi \xi|^2
+$$
+because of inner products.
+Then we get
+$$
+|\sigma(\xi, \xi)|^2
+\leq |(D_g \oplus D_h)_\xi \xi|^2
+$$
+which will head to $\infty$ with $t$.
+
+Let
+\begin{align*}
+\xi = \theta u + \psi v
+&= \theta (z, 1, 0) + \psi (y, 0, 1)
+\\
+&= (z \theta + y \psi, \theta, 0) + (0, 0, \psi)
+=: \xi' + \xi'',
+\end{align*}
+where $\theta$ and $\psi$ are functions on $X$.
+Then
+$$
+(D_g + D_h)_\xi \xi
+= D_{g,\xi'}\xi' + D_{h,\xi''} \xi''.
+$$
+We have
+$$
+D_{h,\xi''} \xi''
+= \psi d_{e_3} \psi + \psi^2 D_{h,e_3} e_3.
+$$
+Just generally, if $\xi$ and $\eta$ are such that $D_\xi \xi = 0$ at a point $x$
+then
+$$
+D_{f \xi} g \eta = f d_\xi g \, \eta + fg D_\xi \eta = f d_\xi g \, \eta
+$$
+at $x$.
+Suppose we pick coordinates $(x_1,x_2,x_3)$ such that $(e_j = \partial
+/ \partial x_j)$ is a normal frame at $0$. Then
+$$
+D_{h,\xi''} \xi''
+= \psi d_{e_3} \psi
+$$
+at the center, and
+\begin{align*}
+D_{\xi'} \xi'
+&= D_{(z\theta + y\psi)e_1 + \theta e_2}((z\theta + y\psi)e_1 + \theta e_2)
+\\
+&= D_{(z\theta + y\psi)e_1 + \theta e_2}(z\theta + y\psi)e_1
++ D_{(z\theta + y\psi)e_1 + \theta e_2}\theta e_2
+\\
+&= \bigl(
+(z\theta + y\psi)d_{e_1}(z\theta + y\psi)
++ \theta d_{e_2}(z\theta + y\psi)
+\bigr) e_1
+\\
+&\qquad
++ \bigl(
+(z\theta + y\psi)d_{e_1}\theta
++ \theta d_{e_2}\theta
+\bigr) e_2
+\\
+&=
+\theta \psi \, e_1
++ \theta d_{e_2}\theta
+\, e_2
+\end{align*}
+at the center.
+Also there we have
+$$
+\alpha((D_{e^t g} \oplus D_h)_\xi \xi)
+= dx(\theta \psi \, e_1
++ \theta d_{e_2}\theta
+\, e_2)
+= \theta(0) \psi(0)
+$$
+and $|w|^2 = |\alpha|^2 = e^{-t}$.
+It looks like we end up with
+\begin{align*}
+R(\xi, \ov\xi, \xi, \ov\xi)
+&= e^t R_g(\xi', \ov{\xi'}, \xi', \ov{\xi'})
++ R_h(\xi'', \ov{\xi''}, \xi'', \ov{\xi''})
+- e^t |\theta(0) \psi(0)|^2
+\\
+&= e^t R_g(\xi', \ov{\xi'}, \xi', \ov{\xi'})
++ 2 |\psi(0)|^4
+- e^t |\theta(0) \psi(0)|^2.
+\end{align*}
+If $\psi(0) = 0$ then $\theta(0) \not= 0$
+so $\xi'' = 0$ and $\xi' = (0, \theta, 0)$ at $0$, so
+$$
+R(\xi, \ov\xi, \xi, \ov\xi)
+= e^t |\theta(0)|^4 R_g(e_2, \ov{e_2}, e_2, \ov{e_2}).
+$$
+We are checking positivity on a compact ball in $T_{X,0}$, so if $\psi(0) = 0$
+there is some minimum $m > 0$ such that $|\theta(0)| \geq m$. Then
+$$
+R(\xi, \ov\xi, \xi, \ov\xi)
+\geq e^{-t} m^4 c > 0,
+$$
+where $c > 0$ is the infimum of $H_g$ over the unit ball.
+
+If $\psi(0) \not= 0$ we get
+\begin{align*}
+R(\xi, \ov\xi, \xi, \ov\xi)
+&= e^t |\theta(0)|^4 R_g(e_2, \ov{e_2}, e_2, \ov{e_2})
++ 2 |\psi(0)|^4
+- e^t |\theta(0) \psi(0)|^2
+\\
+&\geq
+e^{-t} |\theta(0)|^4 c
++ 2 |\psi(0)|^4
+- e^t |\theta(0) \psi(0)|^2.
+\end{align*}
+Since the RHS goes to $\infty$ for any fixed $\theta$ and $\psi$ as $t \to
+-\infty$ and we're checking positivity on a compact set, there is some $t_0$
+so that this is positive for all $\theta$ and $\psi$ at $0$.
+
+That is, at a given point $x \in X$, we can find $t_x$ so that $e^t \mu^* g + h$
+has positive hsc at $x$ for $t \geq t_x$.
+Since the point is arbitrary and $t_x$ varies continuously with $x$ and the
+underlying manifold is compact, we can do this on the whole of the blowup.
+
+
+
+\section{8. May 2023}
+
+We know that if $X$ has positive hsc then $\kk P(E) \to X$ also does.
+Can we find an example of $X$ that doesn't have positive hsc and where $\kk
+P(E) \to X$ also doesn't?
+Should be enough to take $X$ to be a curve of genus $g \geq 1$.
+
+Somewhat related, suppose that $X$ is compact K\"ahler with positive hsc.
+Let $Y \subset X$ be a subvariety that doesn't have positive hsc.
+Can $\widehat X_Y$ then have positive hsc?
+For example, take $X = \kk P^3$ and $Y = C \subset X$ a curve of genus $g \geq 1$.
+
+
+\paragraph{Projective bundle}
+
+If $E \to X$ is a vector bundle of rank $r$, then
+$$
+H^*(\kk P(E))
+= H^*(X)[h] / (h^{r} + c_1 h^{r-1} + \cdots + c_{r} ),
+$$
+where $c_j$ are the Chern classes of $E$ and $h = c_1(\cc O_{\kk P(E)}(1))$.
+
+We have the Euler sequence
+$$
+0
+\to \cc O_{\kk P(E)}
+\to p^*E \otimes \cc O_{\kk P(E)}(1)
+\to T_{\kk P(E)/X}
+\to 0
+$$
+and the sequence
+$$
+0
+\to T_{\kk P(E)/X}
+\to T_{\kk P(E)}
+\to p^* T_X
+\to 0.
+$$
+The total Chern class $c$ satisfies $c(E) = c(S) c(Q)$ for an exact sequence $0
+\to S \to E \to Q \to 0$.
+We get
+$$
+c(T_{\kk P(E)}) = c(T_{\kk P(E)/X}) \cdot p^* c(T_X)
+$$
+and
+$$
+c(p^*E \otimes \cc O_{\kk P(E)}(1))
+= c(T_{\kk P(E)/X}).
+$$
+For the first Chern class this gives
+$$
+c_1(T_{\kk P(E)})
+= c_1(T_{\kk P(E)/X}) + p^* c_1(X)
+$$
+and
+$$
+p^*c_1(E) + h
+= c_1(T_{\kk P(E)/X})
+$$
+so
+$$
+c_1(T_{\kk P(E)})
+= p^*c_1(E) + h + p^* c_1(X).
+$$
+The $(1,1)$-classes on $\kk P(E)$ are $p^* \omega + \lambda h$, where $\omega$
+is a $(1,1)$-class on $X$.
+
+Suppose now that $X$ is a curve of genus $g$. Then we have
+\begin{align*}
+c_1(T_{\kk P(E)}) \cdot (p^* \omega + \lambda h)
+&= (p^*c_1(E) + h + p^* c_1(X))(p^* \omega + \lambda h)
+\\
+&= \lambda c_1(E) + \lambda c_1(X) + \omega
+\\
+&= \lambda c_1(E) + \lambda (1-g) + \omega.
+\end{align*}
+We can pick $\omega$ of volume one, $\lambda = 1$ and $E$ flat.
+Then this equals $-g$ which is negative as soon as $g > 1$.
+Then $\kk P(E) \to X$ doesn't have a metric of positive hsc.
+
+
+
+\paragraph{Thoughts on lifts}
+
+Let $\pi : X \to B$ be a family of compact manifolds.
+We suppose we have a K\"ahler metric $h_B$ on $B$ and a family of K\"ahler
+metrics $h_{X/B}$ on the fibers of $\pi$.
+To get a Hermitian metric $h$ on $X$ we need a splitting $T_X = T_{X/B} \oplus
+\pi^* T_B$.
+
+If the family $h_{X/B}$ extends to a metric $h$ on $X$ we get this splitting in
+the usual way.
+Here it's easy to see when the resulting metric is K\"ahler.
+
+Another way is to fabricate smooth lifts $\beta : \pi^*T_B \to T_X$.
+Then we split a section $\xi$ of $T_X$ as
+$$
+\xi \mapsto (\xi - \beta \pi_* \xi) \oplus \pi_* \xi.
+$$
+When is the metric we get this way K\"ahler?
+Can we calculate its curvature tensor?
+
+In the case we care about we expect to have nonzero holomorphic tangent fields
+on the fibers. That means the lift won't be unique.
+Or even well-defined?
+
+
+\section{7. May 2023}
+
+\'Alvarez--Heier--Zheng mention that it should be true that if $\pi : X \to B$
+is a holomorphic family with $X$ compact, and if the base and fibers have
+metrics with positive hsc, then $X$ should have a metric with positive hsc.
+I assume they mean that $X \to B$ should be locally trivial, and thus have a
+single fiber~$F$?
+(No: Chaturvedi and Heier prove this for an honest family.
+They can't produce a K\"ahler metric on the total space though.)
+
+Suppose we have a locally trivial family $\pi : X \to B$ with fiber $F$ and
+everything compact.
+Let $h_F$ and $h_B$ be K\"ahler metrics on $F$ and $B$.
+Can we use Siu's harmonic lifts to split $T_X$?
+
+In this case the Kodaira--Spencer morphism $\rho = 0$
+so we'd be trying to lift a section $\xi$ of $T_B$ to a section $\hat \xi$ of
+$T_X$ such that $[\partial \hat\xi_{|F}] = 0$
+and so that $\hat \xi_{|F}$ is harmonic with respect to $h_F$.
+
+\section{5. May 2023}
+
+We can use Wu's method to prove that $h_t := e^t h + b$ has positive (negative)
+hsc for $t \gg 0$ at a point if $h$ does so and $b$ is a Hermitian form:
+Pick $f : D \to X$ that realizes the hsc of $h$ at a point, then the
+contributions of $\nabla_\xi \xi$ to $R_{h}$ are zero.
+Use Taylor expansion to show that then
+$$
+R_{h_t}
+\geq R_{h_t} - \| \nabla \xi \|^2
+= - \partial^2 \log \|\xi\|^2
+= e^t R_h + O(1).
+$$
+
+I'm not sure we can use the same to prove that $b + h$ has positive hsc at a
+point if $b = 0$ at that point and $h$ has positive hsc.
+Might need a version of that weird lemma for that.
+Also not sure that is true as written.
+
+
+\begin{prop}
+Let $X$ be a complex manifold.
+Let $h$ be a Hermitian metric on $X$ that has positive holomorphic sectional curvature at a point $x$.
+Let $b$ be a Hermitian form on $X$.
+Then $h_t := e^t h + b$ is a Hermitian metric and has positive holomorphic
+sectional curvature at $x$ for all large $t$.
+\end{prop}
+
+\begin{proof}
+We are going to use Wu's characterization of the holomorphic sectional
+curvature (hsc) of a metric.
+Recall that if $L \subset E$ is a sub-line bundle in a vector bundle with a
+metric $h_E$, then the curvature of the induced metric $h_L$ is
+$$
+R_L = R_{E|L} - \sigma^* h_{E/L},
+$$
+where $h_{E/L}$ is the induced metric on the quotient bundle,
+$\sigma(s, \xi) = q(D_{E,\xi}s)$ is the second fundamental form,
+and $q : E \to E/L$ is the quotient map.
+Wu shows that equality $R_L = R_E$ can be attained at a point for some
+holomorphic embedding $f : D \to T_X$.
+If $\xi = f_*(\partial / \partial z)$ is a nowhere zero local section of $f(T_D)
+\subset T_X$ then the orthogonal projection onto $f(T_D)^\perp$ is
+$$
+\eta \mapsto \eta - \frac{\< \eta, \ov\xi \>}{|\xi|^2} \xi.
+$$
+Equality above is thus attained exactly when
+$D_{E,\xi}\xi = \lambda \xi$ at the point.
+
+First note that $h_t$ is clearly a Hermitian metric at $x$ for all $t$ large
+enough.
+Then let $f : D \to X$ be such that it realizes the hsc of $h$ at $x = f(0)$
+and let $\xi = f_*(\partial / \partial z)$.
+We have
+$$
+\Bigl|
+\frac{\partial}{\partial z}
+\Bigr|_{f^*h_t}^2
+= | \xi |^2_{h_t}
+= e^t | \xi |^2_h + b(\xi, \ov \xi).
+$$
+The curvature of $f^*h_t$ at $0$ is then
+$$
+\displaylines{
+- \frac{\partial^2}{\partial z \partial \bar z}
+\log \Bigl|
+\frac{\partial}{\partial z}
+\Bigr|_{f^*h_t}^2
+= e^t \frac{R_h(\xi, \ov\xi, \xi, \ov\xi)}{|\xi|_h^2}
+- e^t \frac{h(D_\xi \xi, \ov{D_\xi \xi})}{|\xi|_h^2}
+\hfill\cr\hfill{}
++ e^t \frac{h(D_\xi \xi, \ov \xi) h(\xi, \ov{D_\xi \xi})}{|\xi|_h^4}
+- \frac{\partial}{\partial z}
+\frac{\frac{\partial}{\partial \bar z} b(\xi, \ov\xi)}
+{e^t |\xi|^2_h + b(\xi,\ov\xi)}
+\cr{}
+\hphantom{
+- \frac{\partial^2}{\partial z \partial \bar z}
+\log \Bigl|
+\frac{\partial}{\partial z}
+\Bigr|_{f^*h_t}^2
+}
+= e^t \frac{R_h(\xi, \ov\xi, \xi, \ov\xi)}{|\xi|_h^2}
++ O(1)
+\hfill
+}
+$$
+because $D_\xi \xi = \lambda \xi$ at $x = f(0)$.
+By hypothesis $R_h(\xi, \ov\xi, \xi, \ov\xi) > 0$ so the curvature is positive
+at $0$ for $t$ large enough.
+By Wu the hsc of $h_t$ at $x$ is the supremum over all $f : D \to T_X$ as above,
+which is then positive.
+\end{proof}
+
+
+\begin{exam}
+Consider the disc $D$ and $h = e^{a |z|^2}$.
+The curvature of $h$ at $0$ is
+$$
+- \frac{\partial^2}{\partial z \partial \bar z} a |z|^2
+= -a
+$$
+so it is positive if $a < 0$.
+Let $b(z) = t |z|^2$ so $b(0) = 0$ and consider $h + b$.
+For small $|z|$ this is still a metric on $D$ because $h(0) = 1$.
+Its curvature is
+\begin{align*}
+- \frac{\partial^2}{\partial z \partial \bar z}\log ( e^{a |z|^2} + t|z|^2 )
+&= -\frac{\partial}{\partial z} \frac{az e^{a|z|^2} + t z}{ e^{a |z|^2} + t|z|^2 }
+\\
+&= -\frac{a e^{a|z|^2} + a^2 |z|^2 e^{a|z|^2} + t}{ e^{a |z|^2} + t|z|^2 }
++ \frac{|a z e^{a|z|^2} + t z|^2}{(e^{a |z|^2} + t|z|^2)^2}.
+\end{align*}
+At $0$ this is equal to $-a-t$, so if $t > -a$ the curvature of $h + b$ is
+negative at~$0$.%
+\end{exam}
+
+
+Maybe the example suggests we can't use
+Wu to prove that a blowup has positive hsc?
+The old papers estimate $R$ on a direct sum and conclude from there, which
+isn't really something we can do with Wu.
+
+
+\paragraph{Blowing up the plane}
+
+The blowup of the origin in $\kk C^2$ is the submanifold
+$$
+X
+= \{ y z = x w \mid (x, y) \in \kk C^2, \ [z,w] \in \kk P^1 \}
+\subset \kk C^2 \times \kk P^1
+$$
+along with the map $\mu : X \to \kk C^2$ induced by the projection.
+There is a short exact sequence
+$$
+0 \to T_X \to T_{\kk C^2} \oplus T_{\kk P^1} \to Q \to 0,
+$$
+where $Q$ is a line bundle.
+Let $h_1, h_2$ be the metrics on $\kk C^2$ and $\kk P^1$ and $h_t = e^t h_1 + h_2$.
+The norm on $Q$ is
+$$
+\|x\|_Q = \inf_{q v = x} \| v \|_{h_t}.
+$$
+Because $X$ is a hypersurface there is a local holomorphic function $f : \kk
+C^2 \times \kk P^1 \to \kk C$ such that $X = f^{-1}(0)$ ($f = yz - xw$).
+The second fundamental form is
+$$
+\sigma(\xi, \eta)
+= f_*(D_{1,\xi} \eta' + D_{2,\xi} \eta'').
+$$
+The curvature tensor of $h_t = e^t h_1 + h_2$ restricted to $X$ is
+\begin{align*}
+R_{h_t}(\xi)
+&= e^t R_1(\xi) + R_2(\xi) - \|\sigma(\xi, \xi)\|_Q^2
+\\
+&\geq e^t R_1(\xi) + R_2(\xi) - \|D_{1,\xi}\xi + D_{2,\xi} \xi\|_{h_t}^2
+\\
+&= e^t R_1(\xi) + R_2(\xi) -
+e^t \|D_{1,\xi}\xi\|_{h_1}^2 - \| D_{2,\xi} \xi\|_{h_2}^2
+\end{align*}
+
+
+\section{4. May 2023}
+
+Locally we write $h = e^f h_{\text{std}}$ for a metric on a curve (note that
+Demailly writes $e^{-f}$ which flips the curvature sign).
+The curvature of this metric is
+$$
+R = -\frac{1}{e^f} \frac{\partial^2 f}{\partial z \partial \bar z}.
+$$
+The curvature is positive at a point if $-f$ is psh at the point and negative
+if $f$ is psh.
+
+If $f$ and $g$ are psh and $h_f = e^f$ and $h_g = e^g$ then $h_f + h_g = e^f +
+e^g = e^{\log(e^f + e^g)}$.
+One of the things Demailly proves in his book in the chapter on psh functions
+is that $\log(e^f + e^g)$ is psh if $f$ and $g$ are psh.
+This implies Wu's result that the sum of metrics of negative hsc has negative hsc.
+It should also imply that a fibration with a negative hsc base and fibers has
+negative hsc.
+
+If $-f$ and $-g$ are psh we can say that
+$$
+\log(e^{-f} + e^{-g})
+= \log \frac{e^f + e^g}{e^f e^g}
+= \log (e^f + e^g) - f - g
+$$
+is psh.
+This only gives a lower negative bound on the curvature of $h_f + h_g$,
+which makes sense because we know the sum of positive hsc metric is not
+necessarily positive hsc (see
+Section~\ref{sum-of-positive-hsc-is-not-positive-hsc}).
+
+We can split our blowup of a positive hsc manifold into three cases, depending
+on the behavior of $f : D \to \widehat X$ and $\xi := f_*\partial / \partial z$:
+\begin{enumerate}
+\item
+$\mu_* \xi \not= 0$ on $f(D)$
+
+\item
+$\mu_* \xi = 0$ on $f(D)$
+
+\item
+$\mu_* \xi \not= 0$ on $f(D \setminus \{0\})$ but $\mu_* \xi = 0$ at $f(0)$
+\end{enumerate}
+We've already handled case 1.
+In case 2 the only thing we can look at is $b_E$, which we know to be positive there.
+That leaves case 3.
+
+Write $f^*\mu^*h_X = e^g h_{\text{std}}$ on $D$, where $g : D \to \kk R \cup
+\{+\infty\}$.
+Then $-g$ is smooth and psh on $D \setminus \{0\}$, and bounded from above near
+$0$, so $-g$ is psh on $D$.
+Similarly we can write $f^* b_E = e^{\theta} h_{\text{std}}$ for $\theta$
+smooth on $D$ and we may shrink $D$ so that $-\theta$ is psh.
+We don't necessarily want to prove that the sum is psh at $0$, but that we can
+modify $f$ so it sends $(\partial/\partial z, 0)$ to a multiple of $(\xi, x)$ and
+somehow make the pullback by that $f$ psh at $0$.
+
+
+\paragraph{Prior art}
+The papers by Cheung and Chaturvedi (I think?) that prove that fibrations have
+negative or positive hsc use the same technique.
+They both prove:
+
+(a) If $h_1$ has positive (negative) hsc then $e^t h_1 + h_2$ has positive
+(negative) hsc for $t \gg 0$.
+
+(b) If $R$ is a curvature tensor on $V$ and $V = S \oplus Q$ and its hsc is
+positive (negative) on $S$ and $Q$ and we have a standard bound on $|R|$, then
+under some conditions on the min/max of hsc and $|R|$ the tensor has positive
+(negative) hsc on all of $V$.
+
+So going far away enough gives a sign on hsc, and if we can check the sign on a
+splitting we may get lucky.
+This is basically what we came up with too, so we're in good company.
+
+Their proofs are all coordinates and no hope.
+Might be fun to redo in a simpler way.
+
+
+
+\section{3. May 2023}
+
+Wu proved that if $(X,h)$ is a Hermitian manifold, we can define the
+holomorphic sectional curvature of $X$ at a tangent field $\xi \in T_{X,x}$
+$$
+H(\xi) = \sup_{f:D\to X}\frac{i}{2\pi}\Theta_{f^*h}(0),
+$$
+where $f : (D,0) \to (X,x)$ is a holomorphic map such that
+$f_*\frac{\partial}{\partial z} = \xi$.
+
+The proof is pretty direct.
+Because of Codazzi--Griffiths we have $\text{RHS} \leq H(\xi)$.
+Because normal coordinates exist and we can pick (a multiple of) $\xi$ to be
+one of the frame elements we can shove a small disc into $X$ in the right way.
+
+Can we use this to prove that a blow-up of a manifold with positive hsc has
+positive hsc?
+
+The difficulty there (for me) is working with the global structure of the blowup.
+It looks like this should let us only think about the (tangent space of the)
+blowup point by point.
+Handling a metric that's a sum of two other things should be simpler in
+dimension one.
+The strategy would be to prove that $h_t = e^t \mu^* h_X + h_{E}$ is positive
+for all $t \gg 0$ at every point of $\kk P(T_{\widehat X})$, and conclude by
+compactness.
+
+If $h$ is a metric on $D$ we can write $h = e^g \frac i2 dz \wedge d\bar z$.
+Now let $h$ be a metric on $X$ of dimension $n$ and let $f : D \to X$ be an embedding.
+We get a metric $f^*h$ on $D$.
+What is $g$?
+Well,
+$$
+f^*h\Bigl(\frac{\partial}{\partial z},\ov{\frac{\partial}{\partial z}}\Bigr)
+= h\Bigl(f_*\frac{\partial}{\partial z}, \ov{f_*\frac{\partial}{\partial z}}\Bigr)
+$$
+so
+$$
+g = \log \Bigl\|f_*\frac{\partial}{\partial z}\Bigr\|_h^2.
+$$
+In our case we have $h_t = e^t \mu^*h_X + b_E$ and
+$$
+\Bigl\|f_*\frac{\partial}{\partial z}\Bigr\|_{f^*h}^2
+= e^t\|\mu_*\xi\|_{h_X}^2 + \|\xi\|^2_{b_E},
+$$
+where $\xi := f_*\frac{\partial}{\partial z}$.
+Note that the latter term can be zero or negative.
+We get
+$$
+\Theta
+= \frac{e^t\|\mu_*\xi\|_{h_X,z\bar z}^2 + \|\xi\|^2_{b_E,z \bar z} }
+{e^t\|\mu_*\xi\|_{h_X}^2 + \|\xi\|^2_{b_E}}
+- \frac{e^t\|\mu_*\xi\|_{h_X,z}^2 + \|\xi\|^2_{b_E,z} }
+{e^t\|\mu_*\xi\|_{h_X}^2 + \|\xi\|^2_{b_E}}
+\frac{e^t\|\mu_*\xi\|_{h_X,\bar z}^2 + \|\xi\|^2_{b_E, \bar z} }
+{ e^t\|\mu_*\xi\|_{h_X}^2 + \|\xi\|^2_{b_E} }
+.
+$$
+If $\mu_*\xi \not= 0$ we can write
+\begin{align*}
+\frac{1}{ e^t\|\mu_*\xi\|_{h_X}^2 + \|\xi\|^2_{b_E} }
+&= \frac{1}{e^t\|\mu_*\xi\|_{h_X}^2}
+\frac{1}{1 + \|\xi\|^2_{b_E} / e^t\|\mu_*\xi\|_{h_X}^2}
+\\
+&= \frac{1}{e^t\|\mu_*\xi\|_{h_X}^2}
+\sum_{n \geq 0} (-1)^n \bigl(
+\|\xi\|^2_{b_E} / e^t\|\mu_*\xi\|_{h_X}^2
+\bigr)^n
+\end{align*}
+and so
+$$
+\Theta
+= \mu^*R_{h_X}(\xi, \ov \xi, \xi, \ov \xi) + O(e^{-t})
+$$
+which is positive for all $t \gg 0$ because $\mu^*R_{h_X}(\xi, \ov \xi, \xi,
+\ov \xi) > 0$.
+If $\mu_*\xi = 0$ we get
+\begin{align*}
+\Theta
+&= \frac{e^t\|\mu_*\xi\|_{h_X,z\bar z}^2 + \|\xi\|^2_{b_E,z \bar z} }
+{\|\xi\|^2_{b_E}}
+- \frac{e^t\|\mu_*\xi\|_{h_X,z}^2 + \|\xi\|^2_{b_E,z} }{\|\xi\|^2_{b_E}}
+\frac{e^t\|\mu_*\xi\|_{h_X,\bar z}^2 + \|\xi\|^2_{b_E,\bar z} }{\|\xi\|^2_{b_E}}
+\\
+&=\frac{e^t}{\|\xi\|^2_{b_E}}
+(\|\mu_*\xi\|_{h_X,z\bar z}^2 - \|\mu_*\xi\|_{h_X,z}^2 \|\mu_*\xi\|_{h_X,\bar z}^2 )
++
+\frac{\|\xi\|^2_{b_E,z}}{\|\xi\|^2_{b_E}}
+- \frac{\|\xi\|^2_{b_E,z} }{\|\xi\|^2_{b_E}}
+\frac{\|\xi\|^2_{b_E,\bar z} }{\|\xi\|^2_{b_E}}
+\\
+&=
+\frac{e^t}{\|\xi\|^2_{b_E}}\mu^*R_{h_X}(\xi, \ov \xi, \xi, \ov \xi)
++ R_{b_E}(\xi, \ov \xi, \xi, \ov \xi)
+> 0
+\end{align*}
+for all $t$ because $\mu^*R_{h_X} \geq 0$, and $\|\xi\|^2_{b_E} > 0$ and
+$R_{b_E}(\xi, \ov \xi, \xi, \ov \xi) > 0$ because we are
+on the exceptional divisor.
+
+I'm not sure the identification with $\mu^*R_{h_X}(\xi, \ov \xi, \xi, \ov \xi)$
+makes sense.
+We can arrange for $f$ to be such that $\mu_*f_*\partial / \partial z \not= 0$
+when $z \not= 0$ (I'm fairly sure; check Wu's construction).
+Then $f^*\mu^*h_X$ is a singular metric on the line bundle $T_D$ with a
+singularity at $0$ and if we deconstruct $f^*h_t$ we end up trying to assign a
+value to the curvature current at $0$.
+
+\section{2. May 2023}
+
+Let $M = \{ (x,y,z) \in \kk R^3 \mid x, y, z > 0,\ xyz = 1\}$ be a hyperbola.
+Its tangent space is given by $\ker(yz dx + xz dy + xy dz = dx/x + dy/y + dz/z)$.
+
+Let $X = (x_1, x_2, x_3)$ and $Y = (y_1, y_2, y_3)$ be tangent fields at $(x,y,z)$.
+The second fundamental form at $(x,y,z)$ is
+$$
+\alpha(X,Y)
+= (d_X Y)^\perp
+= \< d_X Y, n  \> n / |n|^2,
+$$
+where $n = (1/x,1/y,1/z)$.
+The curvature tensor of $M$ is then
+$$
+R(X,Y,Z,W)
+= \< d_X Z, n \> \<n, d_Y W \> / |n|^2
+- \< d_Y Z, n\> \<n, d_X W \> / |n|^2.
+$$
+We have
+$$
+\displaylines{
+d_X Y
+= (d_X y_1, d_X y_2, d_X y_3)
+\hfill\cr\hfill{}
+= \Bigl(
+x_1 \frac{\partial y_1}{\partial x}
++ x_2 \frac{\partial y_1}{\partial y}
++ x_3 \frac{\partial y_1}{\partial z},
+x_1 \frac{\partial y_2}{\partial x}
++ x_2 \frac{\partial y_2}{\partial y}
++ x_3 \frac{\partial y_2}{\partial z},
+x_1 \frac{\partial y_3}{\partial x}
++ x_2 \frac{\partial y_3}{\partial y}
++ x_3 \frac{\partial y_3}{\partial z}
+\Bigr)
+}
+$$
+so
+$$
+\displaylines{
+\< d_X Y, n \>
+=
+\frac{x_1}{x} \frac{\partial y_1}{\partial x}
++ \frac{x_2}{x} \frac{\partial y_1}{\partial y}
++ \frac{x_3}{x} \frac{\partial y_1}{\partial z}
++ \frac{x_1}{y} \frac{\partial y_2}{\partial x}
++ \frac{x_2}{y} \frac{\partial y_2}{\partial y}
++ \frac{x_3}{y} \frac{\partial y_2}{\partial z}
+\hfill\cr\hfill{}
++ \frac{x_1}{z} \frac{\partial y_3}{\partial x}
++ \frac{x_2}{z} \frac{\partial y_3}{\partial y}
++ \frac{x_3}{z} \frac{\partial y_3}{\partial z}
+}
+$$
+Don't we only have to calculate this for two vectors?
+Two such are $X = (x, 0, -z)$ and $Y = (0, y, -z)$.
+Have
+$$
+\< d_X X, n \> = 0,
+\quad
+\< d_Y Y, n \> = 0,
+\quad
+\< d_X Y, n \> = - 1,
+$$
+so
+$$
+R(X,Y,X,Y)
+= -\frac{1}{|n|^2}
+= -\frac{1}{(x^2y^2 + x^2z^2 + y^2z^2)}.
+$$
+
+
+\section{1. May 2023}
+
+I've wondered for a while whether I can fix my degenerate paper with a density
+argument.
+The connection and curvature constructions work for non-degenerate forms, and
+we get a Codazzi--Griffiths theorem for those.
+Non-degenerate forms are dense in the space of all forms.
+Can we take a limit and conclude what we want?
+
+Uhh... maybe?
+Our goal is to prove a theorem like ``the blow-up of a manifold with positive
+hsc has positive hsc''.
+An approximation argument needs some way of controlling the lower bound on the hsc of the metrics that participate in the limit.
+I don't think we have one.
+
+As we all know, $\int H = s/n(n-1)$, and $\int s = c_1 \omega\^{n-1}$.
+If $m \leq H \leq M$ we then get
+$$
+m \Vol X \leq \frac{c_1 \omega\^{n-1}}{n(n-1)} \leq M \Vol X.
+$$
+This gives an upper bound on $m$ (which is itself only useful if $m \geq 0$,
+which is what we're trying to prove) while we need a lower bound.
+
+We also have
+$$
+\int H^2 \cong |R|^2 + 4|r|^2 + s^2,
+$$
+which doesn't help with getting a lower bound on $H$.
+
+
+
+\paragraph{Something else}
+
+We have something like
+$$
+B(x,y)
+= \tfrac14(R(x + y) + R(x + iy) + R(x - y) + R(x - iy))
+- R(x) - R(y),
+$$
+where $R(x) = R(x, \ov x, x, \ov x)$.
+Suppose $m \leq H \leq M$.
+This doesn't give a useful bound on $B$.
+I think there is one thought? In a paper from Hasset and some other people on negative $T_X$?
+
+
+
+\section{29. April 2023}
+
+Let $X = C \times C$ be the product of a curve with itself.
+The curve has a class $h$ such that $\int_C h = 1$.
+The K\"ahler cone of $X$ is then
+$$
+\cc K
+= \{ (x,y) \mid x, y > 0 \}.
+$$
+The volume of a class $\omega = \omega(x,y) = x h_1 + y h_2$ is $xy$,
+so the volume-one classes form a component of the hyperbola $xy = 1$.
+
+At $\omega$ the primitive classes are multiples of $yh_1 - xh_2$.
+The norm of that class is
+$$
+- (yh_1 - xh_2)^2 = 2xy.
+$$
+I think it follows that the volume form from the Riemannian metric at $\omega$
+is just $2$ times the usual one.
+In particular the set of classes of volume one has infinite volume.
+
+This is maybe not surprising.
+That set is one-dimensional so volume coincides with length,
+and we already know that the Riemannian metric is complete here, so the boundary of the cone is infinitely far away.
+
+\section{27. April 2023}
+
+I'm not sure we can detect non-cscK metrics with the norm of hsc.
+(Or even at all for that matter.)
+If we can do anything at all we should already be able to do that with
+\begin{align*}
+|R|^2 \omega\^{n}
+&= (2c_2 - c_1^2) \omega\^{n-2} + s^2 \omega\^n,
+\\
+|r|^2 \omega\^{n}
+&= -c_1^2 \omega\^{n-2} + s^2 \omega\^n,
+\end{align*}
+the Cauchy--Schwarz type inequalities
+\begin{align*}
+	n^4 s^2 &\leq |R|^2,
+	\\
+	n^2 s^2 &\leq |r|^2,
+\end{align*}
+and the basic estimate
+$$
+(c_1 \omega\^{n-1})^2 \leq
+\Vol X \int_X s^2 \omega\^n.
+$$
+Plugging this into the above we get
+\begin{align*}
+0 &\leq (2c_2 - c_1^2) \omega\^{n-2} + (c_1 \omega\^{n-1})^2 / \Vol X,
+\\
+0 &\leq -c_1^2 \omega\^{n-2} + (c_1 \omega\^{n-1})^2 / \Vol X.
+\end{align*}
+Both of these should hold if there exists a cscK metric in $[\omega]$.
+If we can find $X$ and $\omega$ such that either of these is negative,
+we conclude that there is no cscK metric in $[\omega]$.
+
+The factor $(c_1 \omega\^{n-1})^2 / \Vol X$ is the square of a real number,
+so it's never negative.
+The closer $c_1$ comes to being a multiple of $\omega$ the more negative $-c_1^2\omega\^{n-2}$ is.
+But if $c_1 = t \omega$ then
+$$
+c_1 \omega\^{n-1} = tn \omega\^n
+\qandq
+c_1^2 \omega\^{n-2} = t^2 \tbinom{n}{2} \omega\^n
+$$
+so
+$$
+- c_1^2 \omega\^{n-2} + (c_1\omega\^{n-1})^2 / \Vol X
+= t^2 \bigl(n^2 - \tbinom{n}{2}\bigr)
+= \tfrac12 t^2 n \geq 0.
+$$
+We can always write $c_1 = t\omega + u$, where $u$ is primitive, and reduce to
+this situation (at best; generally we'll get an extra $|u|^2$ term).
+
+If $X$ is a surface then $\int_X c_2 = e(X)$, the Euler number of $X$.
+We then get
+$$
+\int_X (2c_2 - c_1^2) + \Bigl(\int_X c_1\omega\Bigr)^2/\Vol X
+= 2 e(X) + t^2.
+$$
+By scaling $\omega$ we can make $t \to 0$.
+
+Maybe look at $X = \kk P^1 \times C$, where $C$ is a curve of genus $g \gg 0$?
+It'll have Euler characteristic $e(X) = e(\kk P^1) e(C) = 4(1-g)$.
+Let $h = c_1(\mathcal O(1))$ and $k = c_1(L)$, where $L \to C$ is an ample generator.
+K\"ahler classes on $X$ are $\omega = ah + bk$ with $a, b > 0$.
+We have $c_2(X) = -hk$ and $c_1(X) = h - k$.
+\begin{align*}
+\omega\^2 &=\tfrac12 (ah + bk)^2 = ab \, hk,
+\\
+c_1 \omega &= (h-k)(ah + bk) = (b - a) hk = \frac{b-a}{ab} \omega\^2
+\\
+c_1^2 &= (h-k)^2 = -2 hk = \frac{-2}{ab} \omega\^2.
+\end{align*}
+Note that $\int_{\kk P^1} h = 2$ and $\int_{C} k = 2g-2$, so $\Vol X = 4ab(g-1)$.
+Now
+$$
+\int_X(2c_2 - c_1^2) + (c_1 \omega)^2 / \Vol X
+= -8(g-1) + 8(g-1) + \frac{(b-a)^2}{a^2} 4ab(g-1)
+$$
+which is always nonnegative.
+
+
+\section{24. April 2023}
+
+A couple of weeks old by now but no matter.
+We know that
+$$
+\frac{1}{\Vol(S(T_V))} \int_{S(V)} H(\xi)^2 \, d\sigma(\xi)
+= \frac{|R|^2 + 4|r|^2 + s^2}{\binom{n+1}{2}\binom{n+3}{2}}
+$$
+for a K\"ahler curvature tensor $R$ on $V$.
+Then
+\begin{align*}
+0
+\leq \operatorname{Var}(H)
+&=
+\frac{|R|^2 + 4|r|^2 + s^2}{\binom{n+1}{2}\binom{n+3}{2}}
+- \frac{s^2}{\binom{n+1}{2}^2}
+\\
+&= \frac{1}{\binom{n+1}{2}^2\binom{n+3}{2}}
+\left(
+\tbinom{n+1}{2} |R|^2
++ 4\tbinom{n+1}{2} |r|^2
++ \tbinom{n+1}{2} s^2
+- \tbinom{n+3}{2} s^2
+\right).
+\end{align*}
+We have
+$$
+\tbinom{n+1}{2}
+- \tbinom{n+3}{2}
+= -2n - 3
+$$
+so equivalently
+$$
+0 \leq
+\tbinom{n+1}{2} |R|^2
++ 4\tbinom{n+1}{2} |r|^2
+- (2n+3) s^2.
+$$
+We know that
+\begin{align*}
+|R|^2 \omega\^{n}
+&= (2c_2 - c_1^2) \omega\^{n-2} + s^2 \omega\^n,
+\\
+|r|^2 \omega\^{n}
+&= -c_1^2 \omega\^{n-2} + s^2 \omega\^n,
+\end{align*}
+so we get
+$$
+0
+\leq
+\tbinom{n+1}{2} (2c_2 - 5c_1^2) \omega\^{n-2}
++ \tfrac12 (n-1)(5n+6) s^2 \, \omega\^n.
+$$
+If there exists a constant scalar curvature metric in $[\omega]$ its scalar
+curvature is $s = c_1 \omega\^{n-1} / \omega\^n$.
+Then we get the cohomological inequality
+$$
+0
+\leq
+\tbinom{n+1}{2}
+\Vol X
+\int_X (2c_2 - 5c_1^2) \, \omega\^{n-2}
++ \tfrac12 (n-1)(5n+6)
+\left(
+\int_X c_1 \omega\^{n-1}
+\right)^2.
+$$
+Are there any Fano manifolds that don't satisfy this inequality?
+Does it follow obviously from stability?
+
+In $L^2$ we have
+$$
+\int_X s^2 \omega\^n
+= \< s, 1 \>^2 \leq |s|^2 \Vol X^2
+= (c_1 \omega\^{n-1})^2 \Vol X^2
+$$
+with equality iff $s$ is constant.
+We get cohomological upper bounds on the $L^2$ norms of $R$ and $r$.
+
+
+\section{12. April 2023}
+
+The Riemann curvature tensor on a manifold $(M,g)$ is
+$$
+\Rm(u,v) z = \nabla_u \nabla_v z - \nabla_v \nabla_u z - \nabla_{[u,v]} z,
+$$
+where $\nabla$ is the Levi-Civita connection.
+We write
+$$
+R(u,v,z,w) = \< \Rm(u,v)z, w \>
+$$
+for its contraction against the metric.
+The curvature tensor has the algebraic symmetries
+\begin{align*}
+&R(u,v,z,w) = - R(v,u,z,w)
+\\
+&R(u,v,z,w) = - R(u,v,w,z)
+\\
+&R(u,v,z,w) = R(z,w,u,v)
+\\
+&R(u,v,z,w) + R(u,z,w,v) + R(u,w,v,z) = 0.
+\end{align*}
+The first three together say that $R$ is a symmetric bilinear form on
+$\ext{2}{T_M}$.
+The fourth one, the first Bianchi identity, is something else.
+
+The scalar curvature $s$ of $R$ is its trace against the metric $\wedge^2 g$.
+It can also be written as
+$$
+s = C \int_{S(\ext{2}T_M)} R(\alpha, \alpha) \; d\sigma(\alpha),
+$$
+where $\alpha \in S(\ext{2}T_M)$ and $C$ is a constant I don't remember.
+Can we compare this with
+$$
+\int_{S(T_M)} \int_{S(T_M)} R(u,v,u,v) \; d\sigma(u) d\mu(v) ?
+$$
+We have a map $T_M \times T_M \to \ext{1}T_M$ given by $(u,v) \mapsto u \wedge v$.
+It's neither surjective nor injective, so maybe not a big help.
+
+
+\bibliographystyle{alpha}
+\bibliography{main}
+
+
+\end{document}
+
