@@ -1,0 +1,94 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{lmodern}
+\linespread{1.1}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage{textcomp}
+\usepackage{hyperref}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+
+\newtheorem{theo}{Theorem}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{lemm}[theo]{Lemma}
+\newtheorem{coro}[theo]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defi}[theo]{Definition}
+\newtheorem{exam}[theo]{Example}
+
+\newcommand{\kk}[1]{\mathbb{#1}}
+\newcommand{\cc}[1]{\mathcal{#1}}
+
+\def\eps{\varepsilon}
+\def\empty{\varnothing}
+
+\def\ov#1{\overline{#1}}
+
+\def\EE{\mathcal{E}}
+\def\FF{\mathcal{F}}
+\def\NN{\mathbf{N}}
+\def\ZZ{\mathbf{Z}}
+\def\QQ{\mathbf{Q}}
+\def\RR{\mathbf{R}}
+\def\CC{\mathbf{C}}
+
+\author{Gunnar Þór Magnússon}
+\date{\today}
+\title{Notes on complex analysis}
+
+\begin{document}
+
+\begin{abstract}
+Some notes on complex analysis for my own amusement.
+\end{abstract}
+
+\maketitle
+
+
+\section{Holomorphic functions}
+
+We are going to talk about complex-valued functions on the complex plane.
+These are functions $f : \CC \to \CC$.
+
+
+\begin{defi}
+A function $f : U \to \CC$ is \emph{differentiable at $z_0$} if
+\[
+f'(z_0) = \lim_{z \to z_0} \frac{f(z) - f(z_0)}{z - z_0}
+\]
+exists.
+It is \emph{differentiable} if it is differentiable at every point in $U$.
+\end{defi}
+
+
+We should say ``complex differentiable'' here, but won't.
+If $f : U \to \CC$ is differntiable and $\eps > 0$ there exists a $\delta > 0$ such that
+\[
+\biggl|\frac{f(z) - f(z_0)}{z - z_0} - f'(z_0)\biggr|
+< \eps
+\]
+for every $z \in D(z_0, \delta)$.
+Then
+\[
+\bigl|f(z) - f(z_0) - f'(z_0)(z - z_0)\bigr|
+< \eps \delta
+\]
+so $f(z) - f(z_0) - f'(z_0)(z - z_0)$ is continuous at $z_0$.
+But $f(z_0) + f'(z_0)(z - z_0)$ is continuous on $U$, so $f(z)$ is continuous at $z_0$.
+Therefore a differentiable function is continuous.
+
+Sums, differences, and constant multiples of differentiable functions are differentiable.
+So are their products, and the chain rule holds.
+If a differentiable function has no zeros, its reciproque is differentiable.
+Differentiable functions thus form a ring $\cc O(U)$.
+
+
+
+
+
+
+\end{document}

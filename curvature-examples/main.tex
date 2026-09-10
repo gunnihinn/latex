@@ -46,8 +46,6 @@
 \begin{document}
 
 \begin{abstract}
-Let $R$ be the curvature tensor of a K\"ahler metric, and let $H$, $r$ and $s$
-be its holomorphic sectional, Ricci and scalar curvatures.
 A K\"ahler metric has a curvature tensor, which yields the holomorphic sectional
 curvature, the Ricci tensor and the scalar curvature of the metric.
 It is well-known that the positivity of some of these tensors implies the
@@ -103,13 +101,12 @@ bundles over $\kk P^1$) carry metrics with positive holomorphic sectional
 curvature, but carry no metric of positive Ricci curvature as their anticanonical
 bundle is not ample;
 see \cite{hitchin1975curvature,alvarez2018projectivized,yang2019hirzebruch}.
-There are some suggestive results in the negatively curved case, though,
+There are some suggestive results in the negatively curved case though,
 where a compact K\"ahler manifold that carries a metric of negative holomorphic
 sectional curvature also carries a possibly different metric of negative Ricci
 curvature; see \cite{wu2016negative,tosatti2017extension,diverio2019quasi}.
-Could it be the same metric?
-We don't know, but it would be very nice if some easy local calculations said
-it was. In this note we show it is not that easy.
+We don't know if these are the same metric.
+It would be nice if some easy local calculations said they were, but in this note we will see they don't.
 
 It is also folklore that all of the reverse relations in the diagram fail (see
 again \cite{zheng2000complex}). Some do not hold by general considerations; for
@@ -119,9 +116,8 @@ positive Griffiths curvature, for otherwise they would be $\kk P^2$ by
 Siu--Yau's solution of the Frankel conjecture~\cite{siu1980compact} and, lo,
 they are not.
 
-We feel like it would be nice to have some examples that show explicitly what
-doesn't hold here.
-In this note we work out local examples that show that the reverse of any known
+We feel like it would be nice to see explicitly what doesn't hold here.
+In this light reading note we work out local examples that show that the reverse of any known
 positivity implication fails.
 As other people have noted it would be nice to have compact examples of these
 failures but it is fairly difficult to get one's hands on those.
@@ -400,8 +396,7 @@ s &= x + 2z + y,
 \end{align*}
 and the sign of $R(\xi, \ov \xi, \xi, \ov \xi)$ is the same as the sign of the
 holomorphic sectional curvature $H(\xi)$.
-
-For complex numbers we have $|\re z| \leq |z|$, so we have
+For complex numbers we have $|\!\re z| \leq |z|$, so we have
 \begin{align*}
 x |u|^4 + y |v|^4 + 2z |u|^2 |v|^2
 &\leq R(\xi, \ov \xi, \xi, \ov \xi)
@@ -518,7 +513,7 @@ $$
 so the holomorphic sectional curvature is positive, but
 for $\xi = (u,0)$ and $\eta = (0,v)$ we have
 $$
-= R(\xi, \ov \xi, \eta, \ov \eta)
+R(\xi, \ov \xi, \eta, \ov \eta)
 = - (|u|^2 + |v|^2 + u \ov v + v \ov u)
 \leq 0
 $$
@@ -530,7 +525,7 @@ not dominate the Griffiths curvature.
 \subsection*{Known compact examples}
 
 
-\begin{exam}[$H > 0 \not\to r > 0$ or $R > 0$]
+\begin{exam}[$H > 0 \not\Rightarrow r > 0$ or $R > 0$]
 As noted earlier, a Hirzebruch surface carries a K\"ahler metric with positive
 holomorphic sectional curvature. There are such surfaces that do not have ample
 canonical bundle, so they do not carry any K\"ahler metric with positive Ricci
@@ -539,11 +534,11 @@ Those surfaces are also not the projective space, so they do not carry a
 Griffiths-positive metric.
 \end{exam}
 
-We do not know of an example that shows that $H < 0 \not\to r < 0$ \emph{for
+We do not know of an example that shows that $H < 0 \not\Rightarrow r < 0$ \emph{for
 the given metric}.
-By Wu--Yau--Tosatti--Yang it is probably difficult to find one.
+By Wu--Yau~\cite{wu2016negative} and Tosatti--Yang~\cite{tosatti2017extension} it is probably difficult to find one.
 Broder~\cite{broder} has a variety of examples of compact manifolds where $r <
-0 \not\to H<0$.
+0 \not\Rightarrow H<0$.
 
 \bibliographystyle{plainurl}
 \bibliography{main}

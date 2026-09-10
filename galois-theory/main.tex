@@ -1,13 +1,11 @@
-\documentclass[10pt,leqno,a5paper]{book}
+\documentclass[10pt,leqno,a4paper]{book}
 
 \usepackage{lmodern}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 
 \usepackage[
-a5paper
-, top=45pt
-, bottom=45pt
+a4paper
 ]{geometry}
 \usepackage{fancyhdr}
 \fancyhead{}
@@ -512,7 +510,7 @@ a_{21} & a_{22} & \cdots & a_{2n}
 a_{n1} & a_{n2} & \cdots & a_{nn}
 \end{vmatrix}
 \end{equation}
-or by $D(A_1, A_2, \ldots, A_n)$ if we wish to consider it as a function of the column vectors $A_1, A_2, \ldots, A_n$ of \eqref{eq:1F1}.
+or by $D(A_1, A_2, \ldots, A_n)$ if we wish to view it as a function of the column vectors $A_1, A_2, \ldots, A_n$ of \eqref{eq:1F1}.
 If we keep all the columns but $A_k$ constant and consider the determinant as a function of $A_k$, then we write $D_k(A_k)$ and sometimes even only $D$.
 
 \begin{defi*}
@@ -595,7 +593,7 @@ e) Adding a multiple of one column to another does not change the value of the d
 f) Interchanging any two columns changes the sign of $D$.
 
 g) Let $(\nu_1, \nu_2, \ldots, \nu_n)$ be a permutation of $(1,2,\ldots,n)$.
-Rearranging the columns in $D(A_{\nu_1}, A_{\nu_2}, \ldots, A_{\nu_n})$ until they are back in the natural order, we see that
+Rearranging the columns in the expression $D(A_{\nu_1}, A_{\nu_2}, \ldots, A_{\nu_n})$ until they are back in the natural order, we see that
 \[
 D(A_{\nu_1}, A_{\nu_2}, \ldots, A_{\nu_n})
 = \pm D(A_1, A_2, \ldots, A_n).
@@ -831,7 +829,7 @@ We can easily establish the following facts:
 a) $A_1, \ldots, A_n$ are linearly dependent, then $D(A_1, \ldots, A_n) = 0$.
 Indeed one of the vectors, say $A_k$, is then a linear combination of the other columns; subtracting this linear combination from the column $A_k$ reduces it to $0$ and so $D = 0$.
 
-b) If any vector $B$ can be expressed as a linear combination of $A_1, A_2, \ldots, A_n$, then $D(A_1, A_2, \ldots, A_n) \not= 0$.
+b) If any vector $B$ can be expressed as a linear combination of $A_1, A_2, \ldots, A_n$, then we see that $D(A_1, A_2, \ldots, A_n) \not= 0$.
 Returning to \eqref{eq:1F6} and \eqref{eq:1F10} we may select the values for $b_{ik}$ in such a fashion that every $A_i' = U_i$.
 For this choice the left side in \eqref{eq:1F10} is $1$ and hence $D(A_1, A_2, \ldots, A_n)$ on the right side $\not= 0$.
 
@@ -1369,12 +1367,11 @@ Using that $a_i \in F$, hence that $\sigma_1(a_i) = \sigma_j(a_i)$ and also that
 \sigma_1(a_r \omega_r)x_1 + \cdots + \sigma_n(a_r \omega_r)x_n &= 0.
 \end{align*}
 Adding these last equations and using
-\begin{align*}
+\begin{equation*}
 \sigma_i(a_1 \omega_1) + \sigma_i(a_2 \omega_2) + \cdots + \sigma_i(a_r \omega_r)
-&= \sigma_i(a_1 \omega_1 + \cdots + a_r \omega_r)
-\\
-&= \sigma_i(\alpha)
-\end{align*}
+= \sigma_i(a_1 \omega_1 + \cdots + a_r \omega_r)
+= \sigma_i(\alpha)
+\end{equation*}
 we obtain
 \[
 \sigma_1(\alpha)x_1 + \sigma_2(\alpha)x_2 + \cdots + \sigma_n(\alpha)x_n = 0.
@@ -1584,35 +1581,28 @@ There is an automorphism $\sigma_k$ for which $\sigma_k(\alpha_1) \not= a_1$.
 If we use the fact that $\sigma_1, \sigma_2, \ldots, \sigma_n$ form a group, we see $\sigma_k \cdot \sigma_1, \sigma_k \cdot \sigma_2, \ldots, \sigma_k \cdots \sigma_n$ is a permutation of $\sigma_1, \sigma_2, \ldots, \sigma_n$.
 Applying $\sigma_k$ to the expressions in $(*)$ we obtain
 \[
-\displaylines{
 \sigma_k(a_1) \sigma_k \sigma_{j}(\alpha_1) +
 \sigma_k(a_2) \sigma_k \sigma_{j}(\alpha_2)
-\hfill\cr\hfill{}
 +
 \cdots +
 \sigma_k(a_{r-1}) \sigma_k \sigma_{j}(\alpha_{r-1}) +
 \sigma_k \sigma_{j}(\alpha_{r}) = 0
-}
 \]
 for $j=1,2,\ldots,n$, so that from $\sigma_k \sigma_j = \sigma_i$
-\begin{multline}
+\begin{equation}
 \tag{$**$}
 \sigma_k(a_1) \sigma_{i}(\alpha_1) +
 \sigma_k(a_2) \sigma_{i}(\alpha_2)
-\\
 + \cdots +
 \sigma_k(a_{r-1}) \sigma_{i}(\alpha_{r-1}) +
 \sigma_{i}(\alpha_{r}) = 0
-\end{multline}
+\end{equation}
 and if we subtract $(**)$ from $(*)$ we have
 \[
-\displaylines{
 (a_1 - \sigma_k(a_1)) \sigma_{i}(\alpha_1) +
 (a_2 - \sigma_k(a_2)) \sigma_{i}(\alpha_2)
-\hfill\cr\hfill{}
 + \cdots +
 (a_{r-1} - \sigma_k(a_{r-1})) \sigma_{i}(\alpha_{r-1}) = 0
-}
 \]
 which is a non-trivial solution to the system $(')$ having fewer than $r$ elements different from $0$, contrary to the choice of $r$.
 

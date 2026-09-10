@@ -93,7 +93,7 @@
 
 \begin{abstract}
 Let $f : X \to Y$ be a surjective holomorphic map between compact K\"ahler manifolds and let $k = \dim X - \dim Y$.
-If $\omega$ is a K\"ahler class on $X$, we show that $f_\omega^{k+1}$ is a K\"ahler class on $Y$.
+If $\omega$ is a K\"ahler class on $X$, we show that $f_*\omega^{k+1}$ is a K\"ahler class on $Y$.
 \end{abstract}
 
 
@@ -124,7 +124,7 @@ so if $f^*\beta = 0$ we must have $\beta = 0$.
 This may leave the reader wondering about other direct images of K\"ahler metrics on $X$.
 In general $f_*\omega^p$ is a closed positive current on $Y$ but may not be a smooth form.
 The first unknown case is $f_*\omega^{k+1}$, which is at least a K\"ahler current on~$Y$.
-Two special cases are interesting:
+Two special cases are easy to see:
 
 \begin{itemize}
 \item
@@ -250,29 +250,67 @@ It follows that $V := g(U) \subset W_{\text{reg}}$ is open and dense, and $g : U
 
 We can now look at
 \[
-N = 
+B = 
 \bigl\{
 x \in U 
 \bigm| \wedge^{\dim W} dg_x = 0 
 \bigr\},
 \]
-which is the analytic set where $g$ is not a submersion.
-Once again $U \setminus N$ is open and so is $V \setminus g(N)$, and both are dense, and $g : U \setminus N \to V \setminus g(N)$ is a surjective submersion.
+where $B$ stands for the ``bad place'', which is the analytic set where $g$ is not a submersion.
+Once again $U \setminus B$ is open and so is $V \setminus g(B)$, and both are dense, and $g : U \setminus B \to V \setminus g(B)$ is a surjective submersion.
 Then, finally,
 \begin{align*}
 \int_W [f_*\omega^{k+1}]_{|W}^{p+1}
 &= \int_W [g_*(\omega^{k+1})_{|Z}]^{p+1}
 \\
-&= \int_{V \setminus g(N)} [g_*(\omega^{k+1})_{|Z}]^{p+1}
-= \int_{V \setminus g(N)} (g_*\omega^{k+1})^{p+1} > 0
+&= \int_{V \setminus g(B)} [g_*(\omega^{k+1})_{|Z}]^{p+1}
+= \int_{V \setminus g(B)} (g_*\omega^{k+1})^{p+1} > 0
 \end{align*}
-because $g_*\omega^{k+1}$ is a K\"ahler form on $V \setminus g(N)$. 
+because $g_*\omega^{k+1}$ is a K\"ahler form on $V \setminus g(B)$. 
 \end{proof}
 
 
 This still has a problem:
 We need to know that $\omega_{|Z}$ contains a K\"ahler form.
 This also appears to be surmountable.
+
+Also, why is $B \not= U$?
+
+
+\subsubsection*{Real talk}
+
+Let's write
+\[
+B = 
+\bigl\{
+x \in X
+\bigm| \wedge^{\dim Y} df_x = 0 
+\bigr\}
+\]
+for the bad place across all of $X$.
+This is an analytic set that I think should be a proper subset.
+It is made up of the connected components where $df_x$ has rank $0, \ldots, \dim Y -1$, each of which may be made up of further irreducible components.
+Its image $f(B)$ is an analytic set on $Y$, which at least has no more than that number of irreducible components, and I again think is a proper analytic set.
+
+The above discussion should apply to any irreducible analytic set $Z \subset Y$ that is not contained in $f(B)$.
+In particular our K\"ahler current is big.
+If $C \subset Y$ is a curve we also have
+\[
+\int_C f_*\omega^{k+1} = \int_{f^{-1}(C)} \omega^{k+1} > 0
+\]
+so our class is positive on any curve, some of which may be contained in $f(B)$, so it's not hopeless we're positive there also.
+
+
+We could use the push-pull formula to prove this by induction on $\dim X$. 
+But then we'd have to both say what a K\"ahler class on a nonreduced complex space is, and say why there's a Demailly--Paun theorem on such a space.
+We could also try to induct on $0 < p < \dim Y$ in the exponent of the class.
+The induction step would be to try to say that if $Z \subset Y$ has dimension $p$ and we're good for all less exponents, then
+\[
+\int_Z (f_*\omega^{k+1})^p
+= \int_Z f_*\omega^{k+1} \cdot (f_*\omega^{k+1})^{p-1}
+= \int_{f^{-1}(Z)} \omega^{k+1} \cdot (f^*f_*\omega^{k+1})^{p-1}.
+\]
+This would rely on the cup product preserving some kind of posititity property, or at least the Lefschetz operator doing so, and I'm not sure they do.
 
 
 

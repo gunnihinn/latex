@@ -1,13 +1,12 @@
 \documentclass[11pt]{amsart}
 
-\usepackage{tgpagella}
+\usepackage{lmodern}
 \linespread{1.1}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 
-\usepackage[normalem]{ulem}
 \usepackage{textcomp}
-\usepackage{hyperref}
+\usepackage{bookmark}
 
 \usepackage{amsmath}
 \usepackage{amssymb}
@@ -26,21 +25,29 @@
 \newtheorem{exam}[theo]{Example}
 \newtheorem{cexam}[theo]{Counterexample}
 
+\allowdisplaybreaks
+
+\newcounter{para}[section]
+\def\p{%
+\medskip%
+\noindent%
+\stepcounter{para}%
+\textbf{\S\thepara}\quad
+}
+
+
+
 \newcommand{\kk}[1]{\mathbb{#1}}
 \newcommand{\cc}[1]{\mathcal{#1}}
 
 \def\^#1{^{[#1]}}
 \def\qandq{\quad\text{and}\quad}
 \def\ov#1{\overline{#1}}
-\def\rank{\operatorname{rank}}
 
-
-\def\lit#1#2{\bgroup\color{#1} #2\egroup}
-
+\def\empty{\varnothing}
 \def\eps{\varepsilon}
 \def\lra{\longrightarrow}
 
-\def\pd{\operatorname{pd}}
 \def\NN{\mathbf{N}}
 \def\ZZ{\mathbf{Z}}
 \def\QQ{\mathbf{Q}}
@@ -48,12 +55,11 @@
 \def\CC{\mathbf{C}}
 \def\PP{\mathbf{P}}
 
-\DeclareMathOperator{\re}{Re}
-\DeclareMathOperator{\Hess}{Hess}
-\DeclareMathOperator{\pr}{pr}
-\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\td}{td}
+\DeclareMathOperator{\ch}{ch}
 \DeclareMathOperator{\Gr}{Gr}
 \DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\re}{Re}
 \DeclareMathOperator{\im}{Im}
 \DeclareMathOperator{\Vol}{Vol}
 \DeclareMathOperator{\Ker}{Ker}
@@ -64,8 +70,6 @@
 \DeclareMathOperator{\Sym}{Sym}
 \DeclareMathOperator{\id}{id}
 \DeclareMathOperator{\tr}{tr}
-\DeclareMathOperator{\adj}{adj}
-\DeclareMathOperator{\Rm}{Rm}
 \DeclareMathOperator{\sgn}{sgn}
 
 \newcommand{\ext}[1]{\bigwedge{}^{\!\!#1}\,}
@@ -86,31 +90,3716 @@
 \date{\today}
 \title{Journal}
 
+\def\pd#1#2{\frac{\partial{#1}}{\partial{#2}}}
+
 \begin{document}
 
 \maketitle
 
+
+\section{15. September 2025}
+
+\p
+I had some thoughts on this yesterday.
+Let's see if I remember some of them.
+Basically, I think we should try to show that this approach only works if we hit an actual rational or elliptic curve.
+So we want to try to show something like:
+If $S$ is a projective surface $\omega$ is a K\"ahler class, then there exists an $\eps > 0$ such that for any smooth curve $C \subset S$ of genus $g \geq 2$ we have
+\[
+\frac{g}{\deg_\omega C} \geq \eps.
+\]
+We take a smooth curve because we take an arbitrary $S$, which lets us start with a singular curve and blow up its singularities until it's smooth, which is something J-P wanted to do anyway, I think.
+
+If $C \subset S$ is smooth we have
+\[
+2 g(C) - 2 = C^2 + C \cdot K_S
+\]
+so we can calculate the genus as an intersection number.
+We also have $\deg_\omega C = [C] \cup \omega > 0$ for any curve.
+We may assume $C^2 \geq 0$, because otherwise we have an exceptional curve, which is rational and doesn't have the right genus.
+We should then maybe look at the set
+\[
+Z = \{ u \in H^{1,1}(S, \RR) \mid u \omega > 0, u^2 > 0 \}
+\]
+and consider the function $f(u) = (u^2 - u c_1) / u\omega$ on it.
+
+Note that
+\[
+f(t\omega)
+= \frac{t^2 u^2 - t u c_1}{t u\omega}
+= \frac{t u^2 - u c_1}{u\omega}
+= t \frac{u^2}{u\omega} - \frac{u c_1}{u\omega}
+\to - \frac{u c_1}{u\omega}.
+\]
+When $uc_1 > 0$ we can then get negative values for small $t$.
+We're mostly thinking about blowups of surfaces with $c_1 = 0$ so there we can't conclude we have negative values (because the classes $u$ we're looking at are pullbacks of classes on the original surface that should have zero intersection with the exceptional locus).
+We should revise our statement to be about projective surfaces $S$ that are birational to surfaces with trivial canonical bundle.
+There I want to argue that $f > 0$ on $Z$, and since we're interested in its values on the lattice $H^2(S,\ZZ) \cap Z$ and $f \to \infty$ as we move to infinity in the cone $Z$, it actually attains a minimum value $> 0$ on the lattice.
+
+I also wanted to tie some of the above to the inner product in cohomology.
+We have
+\[
+\<u,v\>
+= \Lambda u \Lambda v - uv
+\]
+for $u,v \in H^2(S,\RR)$, and $\Lambda u = \<u, \omega\>$.
+Then
+\begin{align*}
+u^2 - u c_1
+&= \<u, \omega\>^2 -  \|u\|^2
++ \<u, c_1\> - \<u, \omega\>\<c_1, \omega\>
+\\
+&= \<
+\<u, \omega\> \omega - u + c_1 - \<c_1, \omega\> \omega,
+u
+\>
+\\
+&= \<
+\<u - c_1, \omega\> \omega - (u - c_1),
+u
+\>.
+\end{align*}
+Alternatively,
+\[
+u^2 - u c_1
+= u(u - c_1)
+= \<u, \omega\> \<u - c_1, \omega\> - \<u, u - c_1\>
+= \< \<u, \omega\> \omega - u,  u - c_1\>.
+\]
+If $c_1 = 0$ we have
+\[
+u^2 = \<u,\omega\>^2 - \|u\|^2.
+\]
+Cauchy--Schwarz gives $\<u,\omega\>^2 \leq 2 \|u\|^2$ so we can say $u^2 \leq \|u\|^2$ with equality if and only if $u = t \omega$.
+We also know $u^2 \geq 0$ so $\<u,\omega\>^2 \geq \|u\|^2$.
+Write
+\[
+u = \frac12 \<u,\omega\> \omega + u_p
+\]
+so
+\[
+\|u\|^2 = \frac12 \<u,\omega\>^2 + \|u_p\|^2.
+\]
+The upper bound gives nothing.
+From the lower one we get
+\[
+\|u\|^2 \geq \frac12 \|u\|^2 + \|u_p\|^2
+\]
+or $\|u_p\|^2 \leq \frac12 \|u\|^2$.
+
+
+\section{13. September 2025}
+
+\p
+If $C \subset X$ is a curve then it defines a cohomology class $[C]$ in $H^{1,1}(X,\ZZ)$.
+The intersection product for curves satisfies $C \cdot D = [C] \cup [D]$.
+If $\omega$ is a Hodge class associated to $L$ then we have
+\[
+\<[C], [D]\> L\^2
+= \Lambda [C] \Lambda [D] L\^2 - [C] \cdot [D] .
+\]
+Calculating $\|[C]\|^2$ we then get
+\[
+0 \leq (C \cdot L)^2 - C^2.
+\]
+For a smooth curve $C$ on a surface with $K_X = \cc O_X$ we then have
+\[
+\frac{2g(C) - 2}{\deg_L C}
+= \frac{C^2}{L\cdot C}
+\leq L \cdot C.
+\]
+At least it's bounded once we pick $L$ and the numerical class of $C$?
+
+
+\p
+Why don't we do this the other way around?
+Pick a point $p \in X$, blow it up to get $f : Y \to X$.
+Then use Nadel vanishing to fabricate a curve $C \subset Y$ that intersects $E \subset Y$ in the right places (use sections of $n f^*A - E$), and push that down to $X$ to get a singular curve.
+Upstairs we have
+\begin{align*}
+2g(C) - 2
+&= (n f^*A - E)^2 + (n f^*A - E)(f^*K_X + E)
+\\
+&= n^2 A^2 + E^2 + n A\cdot K_X - E^2
+= n(n A^2 + A \cdot K_X).
+\end{align*}
+which is very large?
+We have to compare it to $nA \cdot L$ which is only $O(n)$.
+
+
+\section{11. September 2025}
+
+\p
+Let's play a little with Mickail's old approach to algebraic hyperbolicity.
+He was working on proving that if $X$ is a projective surface with $K_X = 0$ then $X$ is not algebraically hyperbolic.
+We actually know this is true:
+Such an $X$ is either an abelian variety or a K3 surface; the abelian variety is not algebraically hyperbolic since it is a torus that maps nontrivially to itself via the identity map, and the K3 surface contains a rational curve.
+
+If $X$ is a projective surface and $C \subset X$ a curve, then
+\[
+2 g(C) - 2 = C^2 + C \cdot K_X,
+\]
+where the product is the intersection product.
+Our surface is algebraically hyperbolic if there exists a K\"ahler class $\omega$ and $\eps > 0$ such that
+\[
+\eps \int_C \omega
+\leq
+2 g(\tilde C) - 2 
+\]
+for every curve $C \subset X$, where $\tilde C \to C$ is the normalization.
+We always have $g(\tilde C) \leq g(C)$.
+
+Suppose for simplicity that $K_X = \cc O_X$, that $C \subset X$ has one singular point $p$, and that if $f : Y \to X$ is the blow-up of $X$ at $p$ then the proper transform $\tilde C$ of $C$ is smooth.
+In $Y$ we then have
+\[
+2g(\tilde C) - 2
+= \tilde C^2 + \tilde C \cdot K_Y
+= \tilde C^2 + \tilde C \cdot (f^*K_X + E)
+= \tilde C^2 + \tilde C \cdot E.
+\]
+The curve $\tilde C$ does meet $E$, and we should have $\tilde C \cdot E$ equal to the multiplicity of $C$ at $p$.
+What is $\tilde C^2$?
+
+
+
+
+
+\section{13. August 2025}
+
+\p
+Way back when, I was wondering whether we can calculate the curvature tensor of the curvature form of a Nakano positive metric on a bundle $(E,h) \to X$.
+The Hermitian form of the curvature tensor is defined by
+\[
+b(\xi \otimes s, \ov{\eta \otimes t})
+= h(\Theta_{\xi, \ov \eta} s, \ov t).
+\]
+Doing naive things gets one to
+\[
+b(\nabla'_\nu(\xi \otimes s), \ov{\eta \otimes t})
+= h(D'_\nu \Theta_{\xi,\ov\eta} s, \ov t).
+\]
+We do have an equality $D'\Theta = \Theta D'$ of $(2,1)$-forms with values in $\End E$.
+When we write out what that means when evaluated on fields we get
+\[
+D'_\nu \Theta_{\xi,\ov\eta} s - D'_\xi \Theta_{\nu,\ov\eta} s
+= \Theta_{\xi,\ov\eta} D'_\nu s - \Theta_{\nu,\ov\eta} D'_\xi s.
+\]
+Then
+\[
+b(\nabla'_\nu(\xi \otimes s), \ov{\eta \otimes t})
+= b(\xi \otimes D'_\nu s, \ov{\eta \otimes t})
+- b(\nu \otimes D'_\xi s, \ov{\eta \otimes t})
++ h(D'_\xi \Theta_{\nu,\ov\eta} s, \ov t).
+\]
+Does all of this type check?
+We are looking for a $(1,0)$-form with values in $T_X \otimes E$ that satisfies the Leibniz rule, so something like
+\[
+\nabla'_\nu (\xi \otimes s)
+= \alpha(\nu) f(\xi \otimes s)
+\]
+for a $(1,0)$-form $\alpha$ and an endomorphism $f$ of $T_X \otimes E$ that satisfies Leibniz.
+But wait, the left-hand side satisfies
+\[
+\nabla'(g(\xi \otimes s))
+= \partial g \otimes \xi \otimes s + g \nabla'(\xi \otimes s)
+\]
+and $g(\xi \otimes s) = g \xi \otimes s = \xi \otimes g s$, while if we evaluate the right-hand side on $g \xi \otimes s$ it is linear in $g$.
+I don't think this checks out.
+The problem seems to be what I wrote out for $D'\Theta = \Theta D'$.
+
+
+\section{7. August 2025}
+
+\p
+Take a curve $C$ of genus $g \geq 1$ and let $L$ be an ample generator of its Picard group.
+If $\sigma$ is a nontrivial section of $kL$ it has some number $N$ of zeros; always the same counted with multiplicity.
+This defines a holomorphic map
+\[
+f : \PP(H^0(C, kL))
+\longrightarrow
+\operatorname{Sym}^N C
+\]
+to the symmetric power of $C$ (and probably the space of $N$-cycles on $C$).
+Let's try to find out $N$ and the dimension of the projective space.
+
+Riemann--Roch says that
+\[
+h^0(C, kL) - h^1(C, kL)
+= k - g + 1.
+\]
+We have $\deg K_C = 2g - 2$, so $K_C = (2g - 2) L$, and
+\[
+h^1(C, kL)
+= h^0(C, K_C - kL)
+= h^0(C, (2g - 2 - k)L)
+\]
+by Serre duality.
+When $k > 2g - 2$ this last bundle is negative so it has no sections so $h^1(C, kL) = 0$, and $h^0(C, kL) = k - g + 1 > g - 1$.
+For the projective line or an elliptic curve this bundle is always negative, so this only comes up for higher-genus curves.
+In any case the dimension of the projective space is $k - g$ for $k > 2g - 2$.
+
+The current of integration defined by the zeros of $kL$ represents $c_1(kL)$, so we get
+\[
+N = \int_C c_1(kL) = k.
+\]
+
+For $g = 0$ we actually have $\Sym^k \PP^1 = \PP^k$ and the projective space we start with is also $\PP^k$.
+I'm not sure the map we have is the identity, but that may not matter.
+
+
+
+\section{18. June 2025}
+
+\p
+Let's partially order compact complex manifolds.
+If $X$ and $Y$ are compact complex manifolds we write $X \preceq Y$ if there exists a non-constant morphism $Y \to X$.
+
+Because of the identity map we have $X \preceq X$ for all $X$.
+If $X \preceq Y$ and $Y \preceq Z$ we have maps $Y \to X$ and $Z \to Y$ so we get $Z \to Y \to X$ and thus $X \preceq Z$, so we have transitivity.
+But the composite might be constant, right?
+
+We definitely don't have $X \preceq Y$ or $Y \preceq X$ for all $X, Y$.
+Two non-isomorphic elliptic curves generally won't have any map between them, but both will have a map to $\PP^1$.
+
+
+
+\section{28. April 2025}
+
+\p
+Let $\cc D_n$ be the set of Riemannian manifolds of dimension $n$ that satisfy the following property: 
+
+On $M$ there exist $v_0,\ldots,v_n \in M$ such that if $x,y$ satisfy $d(x,v_i) = d(y,v_i)$ for $i = 0,\ldots,n$ then $x = y$.
+
+We could probably enlarge $\cc D_n$ to be metric spaces that have a dimension, but I'm not sure how we define dimension in general metric spaces.
+
+As we noted yesterday, $\cc D_n$ includes $\RR^n$ (and $\QQ^n$ if it has the right dimension), flat tori $T^n$ and the sphere $S^n$.
+
+
+\section{27. April 2025}
+
+\p
+I was close last time.
+Let $V$ be a vector space of dimension $n$ over a field $k$, equipped with the choice of a basis and the standard nondegenerate bilinear form.
+Let $v_0, \ldots, v_n$ be $n+1$ points in $V$ in general position, meaning there is no hyperplane that contains all of them.
+This is equivalent to saying that $(v_1 - v_0, \ldots, v_n - v_0)$ is a basis of $V$.
+We want to find $x \in V$ and $r \in k$ such that $\|v_j -x\|^2 = r^2$ for $j = 0,\ldots,n$.
+
+Assuming $x$ exists we have
+\[
+r^2 = \|x - v_j\|^2
+= \|x\|^2 - 2 \< x, v_j \> + \|v_j\|^2
+\]
+for all $j$.
+Subtracting the equation for $j=0$ from the other $j$ we then get the $n$ linear equations
+\[
+\<x, v_j - v_0\>
+= \frac12\bigl( \|v_j\|^2 - \|v_0\|^2 \bigr),
+\quad
+j = 1, \ldots, n.
+\]
+Since the $(v_j)$ are in general position these $n$ equations in $n$ unknowns have a unique solution $x$.
+If $x$ is that solution then
+\begin{align*}
+\|x - v_0\|^2
+&= \|x\|^2 - 2 \<x, v_0\> + \|v_0\|^2
+\\
+&= \|x\|^2 - 2 \<x, v_j\> + \|v_j\|^2
+= \|x - v_j\|^2
+\end{align*}
+for $j=1,\ldots,n$.
+Letting $r$ be such that $r^2 = \|x - v_j\|^2$ for any $j$ we get our solution.
+
+Adam Coffman points out that in the plane this is Euclid's Proposition~IV.5.
+
+
+\p
+Probably related:
+\@boarders notes that a point in the plane is determined by its distance to three points in general position, and that a point in $\RR^n$ probably determined by its distance to $n+1$ points.
+He asks whether it's known in what generality this holds, that is, on what Riemannian manifolds?
+
+
+First let $x \in \RR^n$ and let $v_0, \ldots, v_n \in \RR^n$ be in general position.
+Write $d_j = \|x - v_j\|$.
+Then
+\[
+d_j^2 = \|x\|^2 - 2\<x, v_j\> + \|v_j\|^2
+\]
+so
+\[
+d_j^2 - d_0^2 = \|v_j\|^2 - \|v_0\|^2 - 2 \<x, v_j - v_0\>.
+\]
+Any point with these distances $d_j$ to the $v_j$ therefore satisfies the $n$ linear equations
+\[
+2\<x, v_j - v_0\> = d_j^2 - d_0^2 - \|v_j\|^2 + \|v_0\|^2
+\]
+and is therefore unique since $v_j-v_0$ form a basis.
+This works in any vector space with a nondegenerate bilinear form.
+
+
+I don't know if this works on general Riemannian manifolds.
+I think it works on the two-sphere by imagining things:
+The set of points a given distance from some point there is a circle given by intersecting the sphere with a plane.
+Intersecting two of those gives two points, and adding a third one should fix any point.
+
+
+
+
+
+
+
+\section{25. April 2025}
+
+\p
+Just for fun:
+Three non-colinear points in the plane determine a circle.
+What's the equation of the circle given the points?
+
+Say the points are $u,v,w$.
+Since they are not on a line $u,v$ form a basis and we can write $w = au + bv$ with $a,b\not= 0$.
+
+We could technically use M\"obius transformations to do this.
+The map
+\[
+f(z) = \frac{w(u-v)z + u(v-w)}{(u-v)z + v-w}
+\]
+satisfies $f(0) = u$, $f(1) = v$, $f(\infty) = w$ so the circle the three points lie on is the image $f(\RR)$.
+I'm not sure how to get the equation of the circle from that description though.
+
+We're looking for a point $c$ and $r > 0$ such that $u,v,w$ all satisfy
+\[
+\| x - c \|^2 = r.
+\]
+We can look at points $x$ that satisfy $\|x - u\|^2 = r$.
+These form a circle.
+So do the points $x$ that satisfy $\|x - v\|^2 = r$.
+Those intersect in two points.
+We have
+\begin{align*}
+r &= \|x - u\|^2 
+= \|x\|^2 - 2 \<x, u\> + \|u\|^2,
+\\
+r &= \|x - v\|^2 
+= \|x\|^2 - 2 \<x, v\> + \|v\|^2,
+\end{align*}
+so
+\[
+\<x, u - v\>
+= \frac{\|u\|^2 - \|v\|^2}{2}. 
+\]
+This describes a line $\ell$ perpendicular to $u-v$.
+Note that
+\[
+0 = \<u+tv, u-v\>
+= \|u\|^2 - \<u,v\> + t\bigl(\<u,v\> - \|v\|^2\bigr)
+\]
+is satisfied when
+\[
+t = \frac{\|u\|^2 - \<u,v\>}{\|v\|^2 - \<u,v\>}
+\]
+and that
+\[
+\<u+v, u-v\>
+= \|u\|^2 - \|v\|^2
+\]
+so $\ell$ is parametrized  by
+\[
+y(s) = \frac12(u+v) + s (u + tv)
+\]
+where $t$ is as above.
+Is this helpful?
+The point $w$ lies on this line but are we any closer to describing the center of the circle or its radius?
+
+
+\section{1. April 2025}
+
+\p
+I have a mental picture of a metric with curvature as being a surface with some dents. 
+This is not quite right; we can take the sphere $S^2 \subset \RR^3$ and put some non-standard metric on it.
+It'll have varying curvature but the sphere itself is perfectly round.
+Is there a way of making this correspondence more accurate?
+
+That is, take $S^2$ with a metric $g$.
+Is there a surface $M \subset \RR^3$ such that $(S^2,g) \cong M$, where $M$ has the induced metric?
+Can we maybe pick $M$ in such a way that the map $f : S^2 \to M$ is of the form $f(x) = \phi(x) x$ for some smooth $\phi : S^2 \to \RR$?
+That is, we just scale $S^2$ locally up or down and get $M$?
+
+We can extend $\phi$ to $\RR^3 \setminus \{0\}$ by scaling, so $\phi(x) = \|x\| \phi(x / \|x\|)$.
+Then 
+\[
+M = \bigl\{x \in \RR^3 \setminus \{0\} \mid \|x\| = \phi(x) \bigr\}.
+\]
+The tangent space of $M$ is then
+\[
+T_x M = \{ v \in \RR^3 \mid \<v, x\> = d_v \phi(x) \}.
+\]
+We should be able to calculate the second fundamental form $\Pi$ of $M$, from which we get the curvature tensor
+\[
+R(X,Y,Z,W) = \<\Pi(X,Z), \Pi(Y,W)\> - \<\Pi(X,W), \Pi(Y,Z)\>.
+\]
+I'm not sure we need that.
+We just need an isometry $S^2 \to M$.
+
+For an $f$ like above we have $df = d\phi \,  x + \phi \id$.
+This gives a map $TS^2 \to TM$.
+At $x \in S^2$ we have $T_xS^2 = \{ v \in \RR^3 \mid \<v,x\> = 0\}$.
+We have $f(x) = \phi(x) x$ and $T_{\phi(x) x} M = \{ v \in \RR^3 \mid \<v, \phi(x) x\> = d_v \phi(\phi(x)x)\}$.
+I think these $\phi(x)$ just cancel out.
+In any case
+\[
+\< df_v(x), x \>
+= \< d_v\phi(x) x + \phi(x) v, x \>
+= d_v\phi(x) + \<v, \phi(x) x\>
+= d_v\phi(x)
+\]
+because $\<v, x\> = 0$ in $TS^2$.
+
+Anyway.
+The pullback of the metric on $M$ under $f$ is
+\[
+\< d_\xi f, d_\eta f \>
+= \< d_\xi d\phi \, x + \phi \xi, d_\eta d\phi \, x + \phi \eta \>
+= d_\xi d_\eta + \phi^2 \< \xi, \eta \>.
+\]
+We want this to be equal to $g$.
+In local matrix notation this means
+\[
+G = \phi^2 I + d\phi^t d\phi.
+\]
+It's not possible to write an arbitrary symmetric positive-definite matrix $G$ in the form $\lambda^2 I + \theta^t \theta$, where $\theta$ is a linear form.
+The eigenvalues of $\theta^t \theta$ are $0$ (multiplicity $n-1$) and $\|\theta\|^2$ (multiplicity 1) so the right-hand side has eigenvalues $\phi^2 + 1$ and $\phi^2 + \|\theta\|^2$ while the left-hand side can have $n$ different eigenvalues.
+
+
+How does the second fundamental form work on $S^n$?
+We have a tangent field $\xi \in T S^n \subset T \RR^{n+1}$ that satisfies $\<\xi(x), x\> = 0$ for all $x$.
+Then
+\[
+0 = \< \nabla_\eta \xi, x \> + \< \xi, \eta \>
+\]
+for all $\eta$.
+The second fundamental form is the projection of $\nabla_\eta \xi$ to the normal bundle of $S^n$.
+This is just given by 
+\[
+\Pi(\xi, \eta) 
+= \< \nabla_\eta \xi, x\> x
+= - \<\xi, \eta \> x.
+\]
+On the manifold $M = \{ x \in \RR^{n+1} \mid  \|x\| = \theta(x) \}$ we take a tangent field $\xi$ that satisfies $\<\xi, x \> = d_\xi \theta(x)$.
+Then
+\[
+\< \nabla_\eta \xi, x \> + \< \xi, \eta \> = d_\eta d_\xi \theta(x).
+\]
+There exists a tangent field $\nu$ such  that $\<\xi, \nu\> = d_\xi\theta(x)$ for all fields $\xi$.
+It spans the normal bundle of $M$.
+But that's just the Euler field $x$ restricted to $M$, so
+\[
+\Pi(\xi,\eta) = \biggl(
+\frac{\partial^2 \phi}{\partial \xi \partial \eta}
+- \<\xi, \eta\>
+\biggr) x/ \phi(x)
+\]
+and
+$$
+\displaylines{
+R(X,Y,Z,W)
+= \biggl(
+\frac{\partial^2 \phi}{\partial X \partial Z}
+- \<X, Z\>
+\biggr) \biggl(
+\frac{\partial^2 \phi}{\partial Y \partial W}
+- \<Y, W\>
+\biggr) 
+\hfill\cr\hfill{}
+- \biggl(
+\frac{\partial^2 \phi}{\partial X \partial W}
+- \<X, W\>
+\biggr) \biggl(
+\frac{\partial^2 \phi}{\partial Y \partial Z}
+- \<Y, Z\>
+\biggr) .
+}
+$$
+We could write $\phi = e^\psi$.
+Then $Z \cdot \phi = Z \cdot \psi e^\psi$ and
+\[
+\frac{\partial^2 \phi}{\partial X \partial Z}
+= 
+\frac{\partial^2 \psi}{\partial X \partial Z} e^\psi
++
+\frac{\partial \psi}{\partial X}
+\frac{\partial \psi}{\partial Z} e^\psi 
+\]
+which doesn't look more fun to deal with.
+I think we probably want $\phi$ to have average $1$ over the sphere.
+Then
+\[
+\Vol M
+= \int_M dV
+= \int_{S^n} \phi^* d\sigma
+= 1.
+\]
+We have
+$$
+\displaylines{
+R(X,Y,X,Y)
+= \biggl(
+\frac{\partial^2 \phi}{\partial X \partial X}
+- \|X\|^2
+\biggr) \biggl(
+\frac{\partial^2 \phi}{\partial Y \partial Y}
+- \|Y\|^2
+\biggr) 
+- \biggl|
+\frac{\partial^2 \phi}{\partial X \partial Y}
+- \<X, Y\>
+\biggr|^2
+}
+$$
+so the scalar curvature of the metric is something like
+\begin{align*}
+s 
+&= (\Delta \phi - n)^2 
+- \sum_{j,k} \biggl| 
+\frac{\partial^2 \phi}{\partial X_j \partial X_k}
+- \delta_{jk}
+\biggr|^2
+\\
+&= (\Delta \phi - n)^2 
+- \|\! \operatorname{Hess} \phi \|^2
++ 2n \Delta \phi
+- n^2
+\\
+&= (\tr \operatorname{Hess} \phi)^2 
+- \|\! \operatorname{Hess} \phi \|^2.
+\end{align*}
+Cauchy--Schwarz gives
+\[
+0 
+\leq (\tr \operatorname{Hess} \phi)^2 
+\leq n \|\! \operatorname{Hess} \phi \|^2.
+\]
+Unfortunately the integral of the scalar curvature over $M$ isn't topological in the Riemannian case.
+For $n = 2$ it is so we get
+\[
+\int_{S^2} \bigl( (\Delta \phi)^2
+- \|\! \operatorname{Hess} \phi\|^2 \bigr) d\sigma
+= 4\pi.
+\]
+If $\phi$ is an eigenvalue of the Laplacian, say $\Delta \phi = \lambda \phi$, and we picked $\phi$ with average of $1$ over the sphere, then
+\[
+4 \pi \lambda^2
+- \int_{S^2} \|\! \operatorname{Hess} \phi\|^2 d\sigma
+= 4\pi
+\]
+or
+\[
+4\pi(\lambda^2 - 1)
+= \int_{S^2} \|\! \operatorname{Hess} \phi\|^2 d\sigma.
+\]
+All this immediately gives is $\lambda^2 \geq 1$, which we probably knew.
+If we write an arbitrary $\phi$ as a sum of eigenfunctions $\phi = \sum_{j} \lambda_j \phi_j$ we get
+\[
+4\pi \biggl( \sum_j \lambda_j^2 - 1 \biggr)
+= \int_{S^2} \|\! \operatorname{Hess} \phi\|^2 d\sigma.
+\]
+This is not quite $\int \phi^2 d\sigma$ because we don't know that $\int \phi_j^2 d\sigma = 1$.
+Cauchy--Schwarz in fact gives $1 = (\int \phi_j)^2 \leq \Vol(S^2) \int \phi_j^2$.
+
+
+
+
+
+\section{28. March 2025}
+
+\p
+I was reading the Riemannian geometry book Thomas gave me and they note that if $x,y$ are two orthogonal unit vectors in $\RR^{n+1}$ then $\gamma(t) = \cos t  x + \sin t y$ is a great circle, and even a geodesic since
+\[
+\gamma'(t) = -\sin t x + \cos t y
+\]
+has norm $1$.
+
+In our lat/lon problem we're given a point $p$ on $S^2$.
+We know where the north pole $n$ is.
+We also have an orientation of $T_pS^2$: $y$ points north and $x$ points\ldots{} the other way.
+We're also not \emph{at} the north pole, so $p \not= n$.
+
+We want to find vectors $u,v \in \RR^3$ that span $T_pS^2$.
+They have to be orthogonal to $p$, and one of them, say $v$, should point to $n$.
+Then we set
+\[
+\hat v 
+= (n - p) - \<n - p, p\> p
+= (n - p) - \<n, p\> p + p
+= n - \<n, p\> p
+\]
+and let $v = \hat v / \| \hat v\|$.
+We want $(u,v)$ to be positively oriented, so $(p,u,v)$ should be a positively oriented basis, so we set $u = v \times p$, because then
+\[
+\det
+\begin{pmatrix}
+p & u & v
+\end{pmatrix}
+= \det
+\begin{pmatrix}
+u & v & p
+\end{pmatrix}
+= \<u, v \times p\>
+= 1.
+\]
+Then the geodesic that starts at a point $p$ and goes in a given direction $\xi = (x,y)$ is
+\[
+\gamma(t)
+= \cos t p + \sin t \bigl( x u + y v \bigr),
+\]
+and the geodesic from $p$ to $q$ is (a reparametrization of?)
+\[
+\gamma(t) = \cos t p + \sin t r,
+\]
+where $\hat r = q - \<q, p\> p$ and $r = \hat r / \|\hat r\|$.
+
+\p
+Suppose $x,y \in S^2$ and $\<x,y\> = 0$.
+Let $\gamma(t) = \cos t x + \sin t y$.
+Then $\gamma(0) = x$, $\gamma(\pi) = -1$, and $\|\gamma'(t)\| = 1$, so the length of $\gamma$ as a path from $x$ to $-x$ is $\pi$, which is also $d(x, -x)$ on $S^2$.
+It's parametrized by arc length.
+
+What I care about is not so much that this is a geodesic, but that I have a way of mapping the norms of vectors in $TS^2$ to norms in $\RR^3$.
+We have a ball of radius $R$ and some tangent vector $\xi \in T_pS^2$.
+We find our unit vectors $u,v$.
+Then we want a path from $p$ in the direction of $\xi = (x,y)$ to
+\[
+\gamma(t) = R\biggl(
+-\sin \frac{t}{R} p + \cos \frac{t}{R} \frac{1}{\sqrt{x^2+y^2}} (ux + yv)
+\biggr).
+\]
+We have to scale this way so $\gamma(t) \in S^2$.
+Then
+\[
+\| \gamma'(t) \|^2
+= 1.
+\]
+We can use $\gamma(c t)$ for some $c > 0$ to get a path that goes at the right speed.
+
+
+
+
+\section{24. March 2025}
+
+\p
+Back to Arnold's proof.
+The space of roots is $X = \Sigma^n \CC^* = (\CC^*)^n / \mathfrak S_n$, which is the same as the Hilbert scheme of $n$ points in $\CC^*$.
+This is a smooth complex manifold of dimension $n$.
+There is a finite \'etale map $(\CC^*)^n \to \Sigma^n \CC^*$.
+
+The space of coefficients is $Y = (\CC^*)^n$.
+There is a finite holomorphic map $f : X \to Y$ given by $[r_1, \ldots, r_n] \mapsto (e_1(r_1,\ldots,r_n), \ldots, e_n(r_1, \ldots,r_n))$, where $e_j$ are the elementary symmetric polynomials in $n$ variables.
+I think this map is onto.
+Should be able to prove that by induction on $n$.
+
+A point $y = (y_0, \ldots, y_{n-1}) \in (\CC^*)^n$ corresponds to the polynomial 
+\[
+p_y(z) = \sum_{j=0}^{n-1} (-1)^{n-j} y_{j} z^j + z^n.
+\]
+This does not give a map to or on $X$.
+
+
+
+\section{20. March 2025}
+
+\p
+What is a great circle in lat-lon coordinates?
+The coordinates are
+\[
+[0,\pi) \times [0,2\pi) \to S^2 \subset \RR^3,
+\quad
+(\phi, \theta)
+\mapsto
+(\sin\phi \cos\theta, \sin\phi \sin\theta, \cos\phi)
+\]
+and
+\[
+df =
+\begin{pmatrix}
+\pd{f_1}{\phi} & \pd{f_1}{\theta}
+\\
+\pd{f_2}{\phi} & \pd{f_2}{\theta}
+\\
+\pd{f_3}{\phi} & \pd{f_3}{\theta}
+\end{pmatrix}
+=
+\begin{pmatrix}
+\cos\phi \cos\theta & -\sin\phi \sin\theta
+\\
+\cos\phi \cos\theta & \sin\phi \cos\theta
+\\
+-\sin\phi & 0
+\end{pmatrix}.
+\]
+We're more asking about local inverses of this map.
+Those are
+\begin{align*}
+\phi &= \arccos z
+\\
+\theta &= \arctan y/x
+\end{align*}
+if $x > 0$, while $\theta = \arctan y/x + \pi$ if $x < 0, y\geq0$ and $\theta = \arctan y/x - \pi$ if $x,y < 0$.
+If $g : S^2 \to [0,\pi) \times [0,2\pi)$ is this map then
+\[
+dg = \begin{pmatrix}
+0 & 0 & -1/\sqrt{x^2 + y^2}
+\\
+-y/(x^2 + y^2) & x/(x^2 + y^2) & 0
+\end{pmatrix}.
+\]
+This is not conformal.
+
+
+
+\section{19. March 2025}
+
+\p
+I tried the azimuthal projection out yesterday and couldn't get the tangent vectors to agree with what I had.
+Isn't this just because the coordinates define a diffeomorphism and I have to apply its differential to my tangent vectors?
+Given
+\begin{align*}
+x(\phi, \lambda) &= k \cos \phi \sin(\lambda - \lambda_0),
+\\
+y(\phi, \lambda) &= k \bigl( \cos \phi_0 \sin \phi - \sin \phi_0 \cos \phi \cos(\lambda - \lambda_0) \bigr)
+\end{align*}
+we first have
+\[
+\pd{x}{\phi}
+= \pd{k}{\phi} \cos \phi \sin(\lambda - \lambda_0)
+- k \sin\phi \sin(\lambda - \lambda_0)
+\]
+and
+\[
+\pd{x}{\lambda}
+= \pd{k}{\lambda} \cos \phi \sin(\lambda - \lambda_0)
++ k \cos\phi \cos(\lambda - \lambda_0).
+\]
+We have
+\[
+\cos \rho(\phi, \lambda)
+= \sin \phi_0 \sin\phi + \cos \phi_0 \cos \phi \cos(\lambda - \lambda_0)
+\]
+so
+\[
+- \pd{\rho}{\phi} \sin \rho
+= \sin\phi_0 \cos\phi - \cos\phi_0 \sin\phi \cos(\lambda - \lambda_0)
+\]
+and therefore
+\[
+\pd{\rho}{\phi} 
+= - \frac{\sin\phi_0 \cos\phi - \cos\phi_0 \sin\phi \cos(\lambda - \lambda_0)}{\sin \rho}.
+\]
+Similarly
+\[
+- \pd{\rho}{\lambda} \sin \rho
+= -\cos\phi_0 \cos\phi \sin(\lambda - \lambda_0)
+\]
+and
+\[
+\pd{\rho}{\lambda}
+= \frac{\cos\phi_0 \cos\phi \sin(\lambda - \lambda_0)}{\sin\rho}.
+\]
+Since $k = \rho / \sin \rho$ we get
+% (1 / sin x)' = - (sin x)' / sin^2 x = - x' \cos x / sin^2 x
+\[
+\pd{k}{\phi}
+= \pd{\rho}{\phi} \frac{1}{\sin \rho}
+-  \pd{\rho}{\phi} \frac{\rho}{\sin^2 \rho}
+= \pd{\rho}{\phi}\biggl(
+ \frac{1}{\sin \rho} - \frac{\rho}{\sin^2 \rho}
+\biggr)
+\]
+and similarly for $\partial k / \partial \lambda$.
+Have to work out the partial derivatives of $y$ as well.
+
+\p
+Suppose we try doing this with 3D rotations instead.
+We have a point in lat/lon coordinates $(\phi, \theta)$ and a tangent vector $v$ in $(x,y)$-coordinates in its tangent plane.
+The plane is oriented so that $y$ points to the North pole and $x$ is orthogonal to that.
+
+We first map the point to $S^2 \subset \RR^3$.
+This is done with $f : [0,\pi) \times [0,2\pi) \to S^2$ given by
+\[
+(\phi, \theta)
+\mapsto
+(\sin\phi \cos\theta, \sin\phi \sin\theta, \cos\phi)
+\]
+where $\phi$ is latitude (up-down: $0 \leq \phi \leq \pi$) and $\theta$ is longitude (left-right: $0 \leq \theta \leq 2\pi$).
+We have
+\[
+df =
+\begin{pmatrix}
+\pd{f_1}{\phi} & \pd{f_1}{\theta}
+\\
+\pd{f_2}{\phi} & \pd{f_2}{\theta}
+\\
+\pd{f_3}{\phi} & \pd{f_3}{\theta}
+\end{pmatrix}
+=
+\begin{pmatrix}
+\cos\phi \cos\theta & -\sin\phi \sin\theta
+\\
+\cos\phi \cos\theta & \sin\phi \cos\theta
+\\
+-\sin\phi & 0
+\end{pmatrix}
+\]
+so our tangent vector $(u,v)$ maps to $q = df(v,u)$ (sic).
+
+We now form the acceleration vector $a = p \times q / \|p \times q\|$.
+Our flight is moving along the geodesic defined by $q$, which means it is being rotated along the axis defined by $a$.
+The rotation matrix defined by $a$ is
+\[
+\begin{pmatrix}
+a_1^2 t + \cos \psi &
+a_1 a_2 t - a_3 \sin \psi &
+a_1 a_3 t + a_2 \sin \psi
+\\
+a_1 a_2 t + a_3 \sin \psi &
+a_2^2 t + \cos\psi &
+a_2 a_3 t - u_1 \sin\psi
+\\
+a_1 a_3 t - a_2 \sin\psi &
+a_2 a_3 t + a_1 \sin\psi &
+a_3^2 t + \cos\psi
+\end{pmatrix}
+\]
+where $t = 1 - \cos \psi$.
+The angle we want to rotate by is then $\|q\| / 2\pi R$, I think.
+This is always going to be basically zero.
+Even for mach 1 we get
+\[
+\psi = \frac{303}{2 \pi \cdot 6.371.000}
+\simeq 7.56 * 10^6
+\]
+so $\cos \psi = 1$ and $\sin \psi = 0$ with an error of the order of $1/10^6$.
+Assuming equality we get
+\[
+R = 
+\begin{pmatrix}
+1 &
+0 &
+0
+\\
+ 0 &
+ 1 &
+ 0
+\\
+0 &
+0 &
+1
+\end{pmatrix}.
+\]
+I guess we have to hope the epsilons matter?
+
+
+\section{18. March 2025}
+
+\p
+The azimuthal equidistant projection is the exponential map on the sphere.
+We pick a point $(\phi_0, \lambda_0)$ in lat-lon coordinates to be the center.
+We then map other points $(\phi, \lambda)$ to polar coordinates $(\rho, \theta)$ and then those coordinates to
+\[
+x = \rho \sin \theta,
+\quad
+y = -\rho \cos \theta.
+\]
+On a sphere of radius $R$ the relationship between $(\phi, \lambda)$ and $(\rho, \theta)$ is
+\begin{align*}
+\cos \frac\rho R &= \sin\phi_0 \sin \phi + \cos \phi_0 \cos \phi \cos(\lambda - \lambda_0)
+\\
+\tan \theta &= \frac{\cos \phi \sin(\lambda - \lambda_0)}{\cos \phi_0 \sin\phi - \sin\phi_0 \cos \phi \cos(\lambda - \lambda_0)}.
+\end{align*}
+Why does this determine $\theta$?
+
+Wolfram gives different equations.
+If $p_0$ is the center let $\rho$ be determined as before,
+\[
+\cos \rho = \sin\phi_0 \sin \phi + \cos \phi_0 \cos \phi \cos(\lambda - \lambda_0).
+\]
+Then set $k = R \rho / \sin \rho$ and put
+\begin{align*}
+x &= k \cos \phi \sin(\lambda - \lambda_0),
+\\
+y &= k \bigl( \cos \phi_0 \sin \phi - \sin \phi_0 \cos \phi \cos(\lambda - \lambda_0) \bigr).
+\end{align*}
+It gives the inverse mapping
+\begin{align*}
+\phi &= \sin^{-1} \biggl( \cos d \sin \phi_0 + \frac{y \sin d \cos \phi_0}{d} \biggr)
+\\
+\lambda &= \lambda_0 + \tan^{-1}\biggl( \frac{x \sin d}{d \cos \phi_0 \cos d - y \sin \phi_0 \sin d} \biggr)
+\end{align*}
+where $d = \sqrt{x^2 + y^2}$.
+These don't make sense when $\rho = 0$ or $d = 0$ though.
+The limit $\rho \to 0$ does make sense, it tends to $1/\sin' 0 = -1$.
+
+
+
+\section{17. March 2025}
+
+\p
+I'm following along to an explanation of Arnold's proof of Abel--Ruffini.\footnote{\url{https://pages.uoregon.edu/koch/Galois.pdf}}
+They set up two spaces; root space and coefficient space.
+For a fixed degree $d$ these are $R$, the space of $d$ distinct points in $\CC^*$, and $C$, the space of $d$ nonzero points in $\CC \setminus \{0\}$ not necessarily distinct.
+So $C = (\CC^*)^d$ while
+\begin{align*}
+R 
+&= \{ (z_1, \ldots, z_n) \in (\CC^*)^d
+\mid
+\text{$z_j \not= z_k$ if $j \not= k$}
+\}
+\\
+&= (\CC^*)^d \setminus \bigcup_{j \not= k} Z_{jk},
+\end{align*}
+where $Z_{jk} = \{ z \in (\CC^*)^d \mid z_j = z_k \}$.
+Each $Z_{jk}$ is a hyperplane so their complements are connected; it should follow that $R$ is connected.
+They are spaces of sets of $d$ points in $\CC^*$.
+There's a map between them $\nu : R \to C$ given by expanding $(z-z_1) \cdots (z - z_d)$.
+That map is continuous and even holomorphic.
+A solution of a general polynomial of degree $d$ is a particular type of map $f : C \to R$ that is a section of $\nu$.
+
+We have $\pi_1(C) = \pi_1(\CC^*)^d = \ZZ^d$.
+I'm much less sure what $\pi_1(R)$ is.
+Apparently what it is is a fairly open research problem.\footnote{\url{https://encyclopediaofmath.org/wiki/Arrangement_of_hyperplanes}}
+
+Since $\sigma \circ f = \id_C$ we get $\id_{\ZZ^d} = \pi_1(\sigma) \circ \pi_1(f)$.
+Therefore $\pi_1(\sigma)$ must be surjective.
+
+The point in the proof is to look at commutators in $\pi_1(R)$.
+We have an action of $\mathfrak S_d$ on $R$ by permutation.
+Let $r \in R$ be some point and let $\gamma$ be a path in $R$ from $r$ to one of its images $r'$ under $\mathfrak S_d$.
+We get a path $\nu \circ \gamma$ in $C$ that is a closed loop.
+
+Going the other way we start with a closed loop $\gamma$ in $C$ and consider $f \circ \gamma$.
+That may not be a loop in $R$ but a path from $r$ to $r'$.
+We prove a first lemma saying that if $f = \sqrt[n]{g}$ for a holomorphic function $g$ then $f([\gamma_1, \gamma_2])$ \emph{is} a closed loop for any loops $\gamma_1, \gamma_2$ in $\pi_1(C)$.
+
+
+\p
+There's a way to describe the exponential map on the sphere.
+We pick a point $p$ to be the center.
+If $q$ is another point the distance from $p$ to $q$ is $d(p,q)$.
+We may assume $p$ is not the north pole.
+Then we can compare the angle $\theta$ of $p,q$ with the north pole and get a point $d(p,q)(\cos \theta, \sin \theta)$ in the $xy$-plane.
+
+Supposing $p,q \in S^2 \subset\RR^3$ we have $\<p,q\> = \cos \theta$ for some $\theta$.
+May as well use that?
+We can't, because it's always positive.
+
+Instead declare the direction to the north pole from $p$ to be $y$-up.
+
+
+
+
+\section{16. March 2025}
+
+\p
+I'm thinking about STCA.
+We have two tracks $p$ and $q$ whose lat/lon coordinates we model as points on $S^2 \subset \RR^3$.
+In coordinates the components of $p$ are the normal to $T_pS^2 \subset T_p \RR^3$, and we are given its velocity $v_p \in T_p S^2$ satisfying $\<p, v_p\> = 0$.
+We can form $a_p = p \times v_p \in T_p S^2$ and get a plane $H_p = a_p^\perp \subset T_p\RR^3$ whose intersection with $S^2$ forms the great circle $C_p$ that $p$ is flying along.
+We do the same with $q$ and want to know when $C_p$ and $C_q$ are less than some distance $d$ apart.
+
+To find out where $p$ and $q$ collide we look at the line $C_p \cap C_q$ through $0 \in \RR^3$ which has two intersections with $S^2$.
+The one which has positive inner product with $v_p$ is in the future.
+
+We can adjust this by deforming $C_p$ so the intersection happens when $p$ and $q$ are distance $d$ apart.
+We'd have to first check the distance between them to see if they are already less than that distance apart.
+If not we find the points $p_1$ and $p_2$ on the great circle that goes through $p$ in the direction of $a_p$.
+Then we have to parallel transport $v_p$ to $p_1$ and $p_2$, and then repeat this whole thing.
+
+Is it time to calculate?
+No!
+Parallel transports are isometries.
+We're transporting $v_p$ along a great circle in the direction of $a_p$.
+The vector $a_p$ gets moved to remain tangent to $S^2$, but $v_p$ remains orthogonal to it.
+Since both must be orthogonal to the target point as well, the parallel transport fixes $v_p$.
+
+Then we have to find $p_1$ and $p_2$ that are distance $d$ from $p$ in the direction of $a_p$.
+In general for points $p,q \in S^2 \subset \RR^3$ we have
+\[
+d(p,q)
+= \arctan \frac{\|p \times q\|}{\<p, q\>}.
+\]
+We set $x(t) = p + a_p t$.
+Then
+\[
+\|x(t)\|^2 
+= \|p\|^2 + 2 t \<p, a_p\> + t^2 \|a_p\|^2
+= 1 + t^2
+\]
+and
+\begin{align*}
+d(p, x(t)/\|x(t)\|)
+&= \arctan \frac{\| p \times (p + t a_p)/\|x(t)\| \|}{\<p, (p + t a_p)/\|x(t)\|\>}
+\\
+&= \arctan \frac{\| t p \times a_p/\|x(t)\| \|}{1/\|x(t)\|}
+\\
+&= \arctan |t| \, \| p \times a_p \|
+= \arctan |t|.
+\end{align*}
+The point 
+\[
+\frac{x(\tan d)}{\sqrt{1 + \tan^2 d}}
+= \cos d \cdot (p + \tan d \, a_p)
+\]
+is then distance $d$ from $p$ for small $d$.
+
+
+
+\section{11. March 2025}
+
+\p
+Yesterday I was thinking about modeling some Riemannian metrics on a 2-torus $T^2$ for fun.
+Because every such metric $g$ is K\"ahler and we can uniformize the torus we can always write $g = e^f g_F$, where $g_F$ is the standard flat metric.
+To fabricate random metrics we then want to fabricate random smooth functions $f : T^2 \to \RR$.
+I'm pretty sure the functions of the form
+\begin{align*}
+f(x,y) 
+&= \sum_{n,m \in \ZZ} a_{nm} \exp(2\pi n i \, x) \exp(2 \pi m i \, y)
+\\
+&= \sum_{n,m \in \ZZ} a_{nm} \exp(2\pi i (n x + m y))
+\end{align*}
+are dense in $\cc C^\infty(T^2, \CC)$.\footnote{We're ignoring the convergence condition on the $a_{nm}$ because we're going to only use finite sums.}
+That would follow from the functions
+\[
+f(x) = \sum_{n \in \ZZ} a_n \exp(2 \pi i n \, x)
+\]
+being dense in $T^1 = S^1$, which I'm pretty sure is true.
+These are complex-valued, but just take real parts to get smooth real functions.
+In any case we get lots of smooth functions on $T^2$ by picking sequences $a_{nm}$ with finite support.
+For the functions above we have
+\begin{align*}
+\re f(x,y)
+&= \sum_{n,m \in \ZZ} \re \bigl( a_{nm} \exp(2\pi (n x + m y)) \bigr)
+\\
+\end{align*}
+and can use
+\[
+\re(zw)
+= \re z \re w - \im z \im w
+\]
+in calculations. 
+
+I'd like to calculate the curvature of $g$ and visualize it with a heat plot.
+I'd also like to pick points and tangent directions on the torus and have the points follow geodesics.
+
+Wikipedia has a handy list of formulas in Riemannian geometry.
+For a conformal metric $\hat g = e^{2 f} g$ and $n = 2$ they give
+\[
+K_{\hat g}
+= e^{-2f} K_g
+- 2 e^{-2f} \Delta f.
+\]
+In our case we get $K_g = -2 e^{-2f} \Delta f$, where $\Delta$ is the standard Laplacian.
+We can get rid of this factor of 2 and just have $K_g = -e^{-f} \Delta f$ for $g = e^f g_F$.
+Discrete approximations for the first and second derivatives of a function $f$ are
+\begin{align*}
+f'(x) &\cong
+\frac{f(x+h) - f(x-h)}{2h},
+\\
+f''(x) &\cong
+\frac{f(x+h) - 2 f(x) + f(x-h)}{h^2}.
+\end{align*}
+
+If $\gamma$ is a geodesic on $(M,g)$ we have $\nabla_{\gamma'(t)} \gamma'(t) = 0$ for all $t$.
+For a conformal metric $\hat g = e^{2f} g$ we have
+\[
+\widehat \nabla_X Y
+= \nabla_X Y + df(X) Y + df(Y) X - g(X,Y) \nabla f.
+\]
+We have $\nabla f = df^\sharp$ under the metric, so $df(X) = g(\nabla f, X)$.
+If $X = \gamma'(t)$ we then want
+\[
+0 = \widehat \nabla_X X
+= \nabla_X X + 2\<\nabla f, X\> X - |X|^2 \nabla f.
+\]
+We have a point $x_0 = \gamma(t)$ and a direction $X_0 = \gamma'(t)$.
+From that we find the next nearest point $x_1$ on $T^2$ to $x_0$ on the line $x_0 + t X_0$, $t > 0$.
+This just means checking the 8 neighbors of $x_0$ and finding $x_1$.
+With $x_0$ and $x_1$ we can calculate $\nabla f$.
+We approximate $\nabla_X X$ by $(X_1 (X_1 - X_{0,1})/h, X_2 (X_2 - X_{0,2})/h)$.
+Then we want to solve
+\begin{align*}
+\frac{X_1(X_1 - X_{0,1})}{h} + 2 (\nabla f_1 X_1 + \nabla f_2 X_2) X_1 - \nabla f_1 (X_1^2 + X_2^2) &= 0,
+\\
+\frac{X_2(X_2 - X_{0,2})}{h} + 2 (\nabla f_1 X_1 + \nabla f_2 X_2) X_2 - \nabla f_2 (X_1^2 + X_2^2) &= 0,
+\end{align*}
+for $X_1, X_2$.
+The first equation becomes
+\[
+\biggl(\frac{1}{h} 
+- \nabla f_1
++ 2 \nabla f_1
+\biggr) X_1^2
++ \biggl( 2 \nabla f_2 X_2
+- \frac{X_{0,1}}{h} 
+\biggr) X_1
+- \nabla f_1 X_2^2
+= 0
+\]
+which we could solve for $X_1$ in terms of $X_2$.
+Renaming the variables for sanity gives
+\begin{align*}
+\frac{x(x - a)}{h} + 2 (u x + v y) x - u (x^2 + y^2) &= 0,
+\\
+\frac{y(y - b)}{h} + 2 (u x + v y) y - v (x^2 + y^2) &= 0,
+\end{align*}
+or
+\begin{align*}
+\biggl(
+u + \frac{1}{h} 
+\biggr) x^2 
+- \frac{ax}{h} 
++ 2 v xy 
+- u y^2 
+&= 0,
+\\
+\biggl(
+v + \frac{1}{h} 
+\biggr) y^2 
+- \frac{by}{h} 
++ 2 u xy 
+- v x^2 
+&= 0.
+\end{align*}
+These are two conic sections in $(x,y)$ coordinates and should intersect in two or four points.
+One of those is $(0,0)$, which we don't like.
+
+
+Wikipedia describes how to solve these.
+First we find symmetric $3 \times 3$ matrices $A$ and $B$ that represent the equations via
+\[
+\begin{pmatrix}
+x & y & 1
+\end{pmatrix}
+A
+\begin{pmatrix}
+x \\ y \\ 1
+\end{pmatrix}
+= 0
+\]
+and similarly for $B$.
+Then we look at the pencil $\lambda A + \mu B$ and solve $\det(\lambda A + \mu B) = 0$ in homogeneous coordinates $[\lambda : \mu]$ to get a degenerate conic $C$.
+Then find the lines that make up $C$ and intersect them with $A$ and $B$ to get the solutions.
+In our case
+\[
+A = 
+\begin{pmatrix}
+u + 1/h & v & -a/2h
+\\
+v & -u & 0
+\\
+-a/2h & 0 & 0
+\end{pmatrix},
+\quad
+B = 
+\begin{pmatrix}
+-v & u & 0
+\\
+u & v + 1/h & -b/2h
+\\
+0 & -b/2h & 0
+\end{pmatrix}
+\]
+so
+\[
+C = 
+\begin{pmatrix}
+\lambda(u + 1/h) - \mu v & \lambda v + \mu u & - \lambda a/2h
+\\
+\lambda v + \mu u & -\lambda u + \mu (v + 1/h) & - \mu b / 2h
+\\
+- \lambda a/2h & - \mu b / 2h & 0
+\end{pmatrix}
+\]
+and
+\[
+\det C
+= \frac{
+2(\lambda v + \mu u)\mu\lambda ab
+- (\lambda^2 a^2 + \mu^2 b^2)(-\lambda u + \mu(v + 1/h))
+}{4h^2}.
+\]
+We're looking for homogeneous solutions.
+If $\lambda = 1,\mu = 0$ we get
+\[
+a^2 u = 0,
+\]
+if $\lambda = 0, \mu = 1$ we get
+\[
+b^2(v + 1/h) = 0,
+\]
+and if $\mu = 1$ and $\lambda$ is arbitrary we have
+\[
+2(\lambda v + u)\lambda ab
+- (\lambda^2 a^2 + b^2)(-\lambda u + v + 1/h) = 0
+\]
+which is a cubic in $\lambda$.
+
+Alternatively we can view the geodesic equation for $g = e^f g_F$ as the ODE
+\[
+\nabla_X X = \frac12 |X|^2 \nabla f - \< \nabla f, X \> X.
+\]
+Assuming we have a solution at $X_n$ we construct the next approximation to it by doing one step of the Euler method to get
+\[
+X_{n+1} = X_n + h( \tfrac12 |X_n|^2 \nabla f - \< \nabla f, X_n \> X_n\>).
+\]
+For the flat metric $f$ is constant so $\nabla f = 0$ and this gives $X_{n} = X_0$ for all $n$ like we expect, so maybe there's something to this.
+
+
+\section{10. March 2025}
+
+\p
+
+\begin{ques}
+Let $X$ be Calabi--Yau and let $C$ be a connected component of the space $\Hom(X, \PP^n)$ that contains finite maps of a fixed degree.
+\begin{enumerate}
+\item
+Is $C$ a projective space?
+
+\item
+If so, is that completely obvious?
+
+\item
+In either case, can we do anything with that?
+\end{enumerate}
+\end{ques}
+
+
+If $f : X \to \PP^n$ is finite we look at $L = f^*\cc O(1)$.
+This is an ample line bundle on $X$.
+We have sections $z_0, \ldots, z_n$ of $\cc O(1)$ so we also get sections $s_j = f^*z_j$ of $L$.
+
+As $f$ varies $L$ also varies.
+Its Chern class $c_1(L)$ remains a constant $c$ in $C$, because that's one of the conditions we use to define $C$.
+We get a map $C \to \operatorname{Pic} X$ that maps $f$ to $f^* \cc O(1)$.
+The exponential sequence
+\[
+\begin{tikzcd}
+0 \ar[r] & 2 \pi i \ZZ \ar[r] & \cc O \ar[r] & \cc O^* \ar[r] & 0
+\end{tikzcd}
+\]
+on $X$ gives
+\[
+\begin{tikzcd}
+0 \ar[r] & H^1(X, \cc O^*) \ar[r,"c_1"] & H^2(X, 2 \pi i \ZZ) \ar[r] & 0
+\end{tikzcd}
+\]
+and $\operatorname{Pic} X = H^1(X, \cc O^*)$.
+Since the $H^2$ is discrete the map to the Picard group is constant on $C$.
+
+Then we get some fixed line ample bundle $L \to X$.
+Any map $f : X \to \PP^n$ in $C$ gives $n+1$ independent sections of $L$.
+If we have $n+1$ independent sections $s_0, \ldots, s_n \in H^0(X, L)$ we get a map
+\[
+X \to \PP^n,
+\quad
+x \mapsto [s_0(x) : \cdots : s_n(x)].
+\]
+So we have
+\[
+C \cong \Gr(n, H^0(X, L)).
+\]
+
+
+\section{9. March 2025}
+
+\p
+If $f : X \to Y$ is holomorphic we get a map of cycle spaces $C_n(X) \to C_m(Y)$ by direct image, and another by pullback (right? at least if $f$ is finite?).
+
+Is the cycle space of a Calabi--Yau manifold ever smooth?
+
+Is the cycle space of a hyperbolic manifold hyperbolic?
+
+
+
+\section{7. March 2025}
+
+\p
+I realized pullbacks in cohomology produce lots of connected components (or at least unions thereof) of $C(X,Y)$.
+Any $f : X \to Y$ induces $H^*(Y,\ZZ) \to H^*(X,\ZZ)$ so we get a continuous family 
+\[
+C(X,Y) \to \Hom_\ZZ(H^*(Y,\ZZ), H^*(X,\ZZ))
+\]
+The right-hand side is discrete, so preimages of points there give disjoint open and closed partitions of $C(X,Y)$.
+The image here actually lands in
+\[
+\bigoplus_{k} \Hom_\ZZ(H^k(Y,\ZZ), H^k(X,\ZZ))
+\]
+and holomorphic maps also preserve more structure; at least the Dolbeault groups, also Hodge decomposition when K\"ahler.
+
+The upshot for us is that for Calabi--Yau manifolds the dimension we've been trying to calculate
+\[
+h^0(X, f^*\cc O(1))
+= \chi(X, f^*\cc O(1))
+= \int_X \ch f^*\cc O (1) \cdot \td X
+\]
+is locally constant on $\Hom(X,\PP^n)$ because $f^* \ch \cc O(1) \in H^*(X,\ZZ)$.
+
+
+\p
+Fix a Riemann surface $C$.
+A divisor $D$ on $C$ is a sum $D = \sum_{x \in C} n_x x$ where $n_x = 0$ for all but finitely many $x$.
+Its degree is $\deg D = \sum_{x \in C} n_x$.
+They correspond to line bundles $\cc O(D)$, whose sections are given by $f \in \cc M(U)$ such that $\operatorname{div} f + D \geq 0$.
+For any $x \in C$ we can write $f(z) = z^n g(z)$ locally around $x$ where $n \in \ZZ$ and $g(0) \not= 0$; then $\operatorname{div} f_x = n$.
+If $f$ has a zero at $x$ the divisor is positive, if it has a pole there it is negative.
+Therefore if $n_x > 0$ in $D$ sections of $\cc O(D)$ have poles at $x$ of order at least $n_x$.
+
+A global section $f \in H^0(C, \cc O(D))$ then corresponds to a map $f : C \to \PP^1$.
+Any map $f : C \to \PP^1$ also gives a divisor $D = \operatorname{div} f$ and $f \in H^0(C, \cc O(-D))$.
+Riemann--Roch says that
+\[
+\chi(C, \cc O(D))
+= \deg D - g + 1.
+\]
+Equivalence classes of nontrivial coverings $C \to \PP^1$ of a given degree then form a projective space $\PP(H^0(C, \cc O(D)))$.
+So it's not weird we keep getting a metric that looks like the Fubini--Study metric.
+
+
+
+\section{6. March 2025}
+
+\p
+Kobayashi has a section on $\Hom(X,Y)$ in his book on complex hyperbolic spaces.
+He points out that if $f : X \to Y$ is surjective then $H^0(Y, E) \to H^0(X, f^*E)$ is injective for any bundle $E \to Y$.
+For a finite surjective $f : X \to \PP^n$ we then get
+\[
+\dim T_f \Hom(X,\PP^n)
+= h^0(X, f^*T\PP^n)
+\geq h^0(\PP^n, T\PP^n).
+\]
+Since
+\[
+\begin{tikzcd}
+0 \ar[r] &
+\cc O \ar[r] &
+\cc O(1)^{n+1} \ar[r] &
+T \PP^n \ar[r] &
+0
+\end{tikzcd}
+\]
+is exact over $\PP^n$ and $h^1(\PP^n, \cc O) = 0$ and $h^0(\PP^n, \cc O(1)) = n+1$ we get
+\[
+h^0(\PP^n, T\PP^n)
+= (n+1) \, h^0(\PP^n, \cc O(1)) - 1
+= n(n+2).
+\]
+We waived hands earlier and claimed that the dimension was $3 \deg f$ when $n = 3$.
+If true we'd have to have $\deg f \geq 5$ for every finite map $X \to \PP^3$.
+If we take a Calabi--Yau hypersurface in $\PP^4$ it's given by the zeros of a fifth degree polynomial, so the induced finite map should have degree 5.
+Maybe this makes sense.
+
+
+\p
+Kobayashi also shows that the subsets of finite maps or surjective maps in $\Hom(X,Y)$ are open and closed.
+In our case these are the same.
+If $f : X \to \PP^n$ is not finite then it has rank $< n$, so $f^* = 0$ on $H^{2n}(\PP^n, \ZZ)$ and $f_*f^* = 0$ there.
+If $f$ is finite we know that $\deg f = \tr f_* f^*$ on $H^{2n}(\PP^n, \ZZ)$, and by the above, if that is $> 0$ then $f$ must be surjective and thus finite.
+Therefore there is a continuous map
+\[
+\delta : \Hom(X, \PP^n) \longrightarrow \NN,
+\quad
+f \mapsto \tr(f_* f^*)_{|H^{2n}(\PP^n,\ZZ)}
+\]
+that takes positive values exactly on the subspace of finite maps.
+But each singleton $\{n\}$ is both open and closed, so $\delta^{-1}(\{n\})$ is also both open and closed for every $n$.
+
+
+\p
+Given a finite map $f : X \to \PP^n$ we have a commutative diagram
+\[
+\begin{tikzcd}
+X \ar[r,"f"] \ar[dr] & \PP^n \ar[d]
+\\
+& *
+\end{tikzcd}
+\]
+so
+\[
+\int_X \operatorname{ch} f^*\cc O(1) \cdot \operatorname{td} X
+= \int_{\PP^n} \bigl( \operatorname{ch} f_* f^* \cc O(1) \bigr) \cdot \operatorname{td} \PP^n
+\]
+by Grothendieck--Riemann--Roch.
+Since $f$ is finite we should have
+\[
+\operatorname{ch} f_* f^* \cc O(1) 
+= \deg f \operatorname{ch} \cc O(1)
+\]
+so
+\begin{align*}
+\int_X \operatorname{ch} f^*\cc O(1) \cdot \operatorname{td} X
+&= \deg f \int_{\PP^n} \operatorname{ch} \cc O(1) \cdot \operatorname{td} \PP^n
+\\
+&= \deg f \binom{n+1}{n}
+= (n+1) \deg f
+\end{align*}
+because
+\[
+\int_{\PP^n} \operatorname{ch} \cc O(m) \cdot \operatorname{td} \PP^n
+= \binom{n+m}{n}
+\]
+according to Vakil's notes on GRR.
+In conclusion, if $f : X \to \PP^n$ is a finite map from a Calabi--Yau manifold we should have
+\begin{align*}
+\dim T_f \Hom(X,\PP^n)
+&= h^0(X, f^*T\PP^n)
+\\
+&= (n+1) \chi(X, f^*\cc O(1)) - 1
+\\
+&= (n+1) \int_X \operatorname{ch} f^*\cc O(1) \cdot \operatorname{td} X - 1
+\\
+&= (n+1)^2 \deg f - 1.
+\end{align*}
+We got the lower bound $n(n+2)$ on the dimension earlier.
+Any finite map has degree $\geq 1$ so we have
+\[
+(n+1)^2 \deg f - 1
+\geq (n+1)^2 - 1
+= n^2 + 2n
+= n(n+2)
+\]
+for all $n > 0$, with equality when $\deg f = 1$, so that is consistent.
+
+I guess this is the dimension if there are any maps at all of the given degree?
+For example there are no degree-one maps $X \to \PP^n$, which is less than the $n(n+2)$ of them the dimension count gives.
+
+
+\p
+Is $f_*f^* \alpha = \deg f \alpha$ true?
+Suppose $f : C \to \PP^1$ is a ramified covering where $C$ has genus $g$.
+Let $L = f^* \cc O(m)$.
+Then
+\[
+\chi(C, L)
+= \int_C \operatorname{ch} f^* \cc O(m) \cdot \operatorname{td} C
+= \int_{\PP^1} \operatorname{ch} f_* f^* \cc O(m) \cdot \operatorname{td} \PP^1
+\]
+while $\chi(C, L) = \deg L - g + 1$.
+We have
+\[
+\deg L
+= \int_C c_1(L)
+= \int_C f^* c_1(\cc O(m))
+= m \deg f,
+\]
+which holds because $f_*f^* = \deg f \id$ in $H^2(\PP^1, \ZZ)$.
+Then we get
+\[
+m \deg f - g + 1
+= \int_{\PP^1} \bigl(1 + c_1(f_*f^* \cc O(1))\bigr)(1 + 2h)
+= 2 + \int_{\PP^1} c_1(f_*f^* \cc O(m))
+\]
+so
+\[
+\int_{\PP^1} c_1(f_*f^* \cc O(m))
+= m \deg f - g - 1
+\not= m \deg f.
+\]
+
+I suppose this explains the mismatch in dimension counts for degree-one maps above.
+The hypothesis for that count are wrong, so the count is wrong.
+I don't think it's critical for what we want to do (which is \ldots).
+We don't really care exactly what the dimension of the space is, and we have the lower bound $\dim H^0(\PP^n, T\PP^n) = n(n+2)$.
+
+What we know is that
+\begin{align*}
+h^0(X, f^*\cc O(1))
+= \chi(X, f^*\cc O(1))
+&= \int_X \operatorname{ch} f^*\cc O(1) \cdot \operatorname{td} X
+\\
+&= \int_X f^* \exp h \cdot \operatorname{td} X
+\end{align*}
+where $h = c_1(\cc O(1))$.
+This is equal to
+\[
+\deg f \int_{\PP^n} \exp h \cdot f_* \operatorname{td} X
+\]
+but we don't really know how to calculate the pushforward.
+We would have to decompose $\operatorname{td} X = \sum c_j f^* h^j$.
+
+
+\p
+Vakil claims these two things hold in his notes on GRR:
+\begin{align*}
+f_*(f^*\alpha \cdot \beta) &= \alpha \cdot f_* \beta
+\\
+\ch(f_*\alpha) \cdot \td Y &= f_*(\ch \alpha \cdot \td X),
+\end{align*}
+for $f : X \to Y$.
+The first is a projection formula, the second GRR.
+Then we should get
+\[
+f_*(\ch f^*\alpha \cdot \td X)
+= \ch(f_*f^*\alpha) \cdot \td Y 
+\]
+and also
+\[
+f_*(\ch f^*\alpha \cdot \td X)
+= f_*(f^*\ch \alpha \cdot \td X)
+= \ch \alpha \cdot f_* \td X
+\]
+so the problem is actually that you can't do math.
+
+
+
+
+\section{5. March 2025}
+
+\p
+If $X$ is a manifold of dimension $n$ and $X \to \PP^n$ is a finite map then $f_* f^* = \deg f \id$ on $H^k(\PP^n, \ZZ)$.
+The association $f \mapsto \tr f_* f^*$ is continuous in $f$, so there is a continuous map
+\[
+\Hom(X,\PP^n) \to \NN,
+\quad
+f \mapsto \tr f_* f^*.
+\]
+If $\tr f_* f^* = d$, is $f$ then finite of degree $d$?
+That is, are the sets of degree-$d$ maps closed in $\Hom(X,\PP^n)$?
+
+
+\p
+For $\Hom(X,\PP^n)$ to be smooth we need $h^0(X, f^*T_{\PP^n})$ to be independent of $f$.
+This is probably only true for maps of the same degree.
+On $\PP^n$ we have the Euler sequence
+\[
+0 \longrightarrow \cc O \longrightarrow \cc O(1)^{n+1} \longrightarrow T_{\PP^n} \longrightarrow 0.
+\]
+Given $f : X \to \PP^n$ we pull it back and set $L = f^*\cc O(1)$.
+This is an ample line bundle.
+Taking the long exact sequence and remembering we're on a Calabi--Yau manifold of dimension $n \geq 3$ we get
+\[
+h^0(X, f^*T_{\PP^n})
+= (n+1) h^0(X, f^*\cc O(1)) - 1.
+\]
+We also have
+\[
+0
+= H^{n,q}(X, L)
+= H^q(X, K_X \otimes L)
+= H^q(X, L)
+\]
+for all $q > 0$ by the Nakano vanishing theorem, so $h^0(X, L) = \chi(X, L)$.
+Riemann--Roch then gives
+\[
+\chi(X, L)
+= \int_X f^* \exp c_1 \cc O(1) \cdot \operatorname{td} X
+= \deg f \int_X \exp c_1 \cc O(1) \cdot f_* \operatorname{td} X.
+\]
+I don't know how to get further with this.
+If $\dim X = 3$ we have $\operatorname{td} X = 1 + c_2 / 12$ and
+\[
+\int_X c_2 \cdot \omega
+= \frac12 \int_X |R_\omega|^2 \omega\^n
+\]
+for a K\"ahler metric $\omega$, and
+\[
+\int_X f^* \exp c_1 \cc O(1) \cdot \operatorname{td} X
+= \int_X f^* h\^3
++ \frac1{24} \int_X |R_\omega|^2 \omega\^3.
+\]
+In most places $f$ is a covering map so $|R_\omega|^2$ should just be the same as the Fubini--Study norm, which is $8n(n-1)$. We would get
+\[
+\int_X f^* h\^3
++ \frac1{24} \int_X |R_\omega|^2 \omega\^3
+= \deg f \biggl(1 + \frac{8\cdot 3 \cdot 2}{24} \biggr)
+= 3 \deg f
+\]
+and therefore $h^0(X, f^*\cc O(1)) = \chi(X, f^*\cc O(1)) = 3 \deg f$.
+I'm not sure this makes sense.
+
+
+\p
+Koll\`ar has a book about these things.
+One of the basic facts is that if $X$ and $Y$ are projective and $H^1(X, f^*T_Y) = 0$ then $\Hom(X,Y)$ is smooth at $f$ and
+\[
+T_{\Hom(X,Y),f} \cong H^0(X, f^*T_Y).
+\]
+We know that $H^1(X, f^*T_{\PP^n}) = 0$ for any finite map $f : X \to \PP^n$.
+
+If $\omega_{FS}$ is the Fubini--Study metric on $\PP^n$ and $\omega$ is a Ricci-flat metric on $X$ we set
+\[
+h_f(s, \bar t)
+= \int_X f^*\omega_{FS}(s, \bar t) \, \omega\^n
+\]
+for $s,t \in H^0(X, f^*T_{\PP^n})$.
+This defines a smooth Hermitian metric on the bundle $\cc R^0 \pi_* ev^* T_{\PP^n}$, where $\pi : X \times \Hom(X, \PP^n) \to \Hom(X, \PP^n)$ is the projection and $ev : X \times \Hom(X, \PP^n) \to \PP^n$ is the evaluation map.
+(This is only a bundle on each set of constant-degree maps; the rank jumps between them. Have to see that those sets are connected components.)
+
+
+
+
+
+
+
+\section{4. March 2025}
+
+\p
+If $X$ is Calabi--Yau and not a torus there are rather few maps from $X$ to anything.
+Since $H^1(X, \cc O) = 0$ the Albanese variety is a point, so any map to a complex torus is constant.
+If $Y$ is another variety and $f : X \to Y$ holomorphic, we can consider the Albanese map $\alpha : Y \to \operatorname{Alb} Y$.
+Then we get a commutative diagram
+\[
+\begin{tikzcd}
+X \ar[r,"f"] \ar[d] & Y \ar[d,"\alpha"]
+\\
+* \ar[r] & \operatorname{Alb} Y
+\end{tikzcd}
+\]
+so $f(X)$ has to be contained in a single fiber of $\alpha$.
+If $Y$ has nef $-K_Y$ I think its Albanese map is a surjective fibration, so if $\operatorname{Alb} Y$ is not a point this is restrictive.
+
+If $Y$ is compact K\"ahler and $f : X \to Y$ is surjective we must also have $H^p(Y, \cc O) = 0$ for $0 < p < n$.
+Therefore there is no map $X \to C$ to a curve unless potentially $C = \PP^1$.
+
+Since $X$ is projective we get a map $X \to \PP^n$:
+Embed $X \subset \PP^N$ for some $N > n$.
+Take $p \in \PP^N \setminus X$ and a hyperplane $H \subset \PP^N$ and define the projection $\PP^N \setminus \{ p \} \to H$.
+We get a map $X \to H \cong \PP^{N-1}$ and continue.
+In fact there should be lots of maps $X \to \PP^n$ since we can make a lot of choices in this process.
+
+
+\p
+Yau's Schwarz lemma uses an inequality of Lu.
+I find Yau's statement of it confusing since he wants to use moving frames and coordinates.
+
+We have a holomorphic map $f : X \to Y$ between Hermitian manifolds with metrics $\omega_X$ and $\omega_Y$.
+We consider the smooth real $(1,1)$-form $f^*\omega_Y$ on $X$ and claim that $f^*\omega_Y \leq \tr_{\omega_X} f^*\omega_Y \, \omega_X$ on $X$.
+In fact, at a point we pick a frame orthonormal at that point that diagonalizes both $\omega_X$ and $f^*\omega_Y$, so
+\[
+\omega_X
+= \begin{pmatrix}
+a_{11} & \cdots & 0
+\\
+\vdots & \ddots & \vdots
+\\
+0 & \cdots & a_{nn}
+\end{pmatrix},
+\quad
+f^*\omega_Y
+= \begin{pmatrix}
+b_{11} & \cdots & 0
+\\
+\vdots & \ddots & \vdots
+\\
+0 & \cdots & b_{nn}
+\end{pmatrix}
+\]
+at the point with $a_{jj} > 0$ and $b_{jj} \geq 0$ for all $j$.
+Then
+\begin{align*}
+f^*\omega_Y(v, \bar v)
+= \sum_{j} b_{jj} |v_j|^2
+& \leq \sum_j \biggl( b_{jj} + \sum_{k \not= j} \frac{b_{kk}}{a_{kk}} a_{jj} \biggr) |v_j|^2
+\\
+& = \biggl( \sum_{k} \frac{b_{kk}}{a_{kk}} \biggr) \sum_j a_{jj} |v_j|^2
+= \tr_{\omega_X}f^*\omega_Y \, \omega_X(v, \bar v)
+\end{align*}
+for any tangent vector $v$.
+
+Because of this Yau investigates the smooth function $u := \tr_{\omega_X} f^* \omega_Y$.
+To relate things to the curvature he takes the Laplacian of $u$, which is where the Chern--Lu inequality comes in, giving a lower bound on $\Delta u$.
+Yau then constructs an ad-hoc function of $u$, does some analysis, applies a maximum principle, and concludes that given negative bounds $K_1$ and $K_2$ on the curvatures of $\omega_X$ and $\omega_Y$ we get
+\[
+0 \leq \sup u \leq \frac{K_1}{K_2},
+\]
+whence his Schwarz lemma.
+
+Yau points out that we could consider other elementary functions of the tensor $f^*\omega_Y$ instead of the trace, cites a paper of Lu for ideas on how to adapt the proof here.
+He does this for the volume forms and gets a similar bound
+\[
+f^* dV_{\omega_Y} \leq \frac{K_1}{K_2} dV_{\omega_X}.
+\]
+
+
+\p
+I've been thinking if $f^*\sigma$ is anything, where $\sigma$ is the holomorphic volume form on a Calabi--Yau manifold.
+It's probably not.
+Look at $f : D \to \CC$ and $\sigma = dz$.
+Then $f^*\sigma = f' dz$ on the disk.
+We can get $|f'|^2 dV$ from that, which is different from the Poincar\'e volume form.
+
+If $\omega_F$ is the flat metric on $\CC$ and $\omega_P$ the Poincar\'e one then
+\[
+f^*\omega_F
+= |f'|^2 \frac i2 dz \wedge d \bar z
+= (\tr_{\omega_P} f^*\omega_F) \, \omega_P
+\]
+because
+\[
+u := \tr_{\omega_P} f^*\omega_F
+= (1-|z|^2)^2 |f'|^2.
+\]
+What is the Poincar\'e Laplacian of this?
+In general have
+\begin{align*}
+\partial \bar\partial(fg)
+&= \partial(g \bar\partial f + f \bar\partial g)
+\\
+&= g \partial \bar\partial f 
++ \partial g \bar\partial f
++ \partial f \bar\partial g
++ f \partial \bar\partial g.
+\end{align*}
+Here
+\begin{align*}
+\partial (1-|z|^2)^2
+&= -2\bar z(1-|z|^2) dz
+\\
+\bar\partial (1-|z|^2)^2
+&= -2 z(1-|z|^2) d\bar z
+\\
+\partial \bar\partial (1-|z|^2)^2
+&= \partial(-2 z(1-|z|^2) d\bar z)
+\\
+&= (-2(1-|z|^2) + 2|z|^2) dz \wedge d\bar z
+= 2(2|z|^2 - 1)  dz \wedge d\bar z
+\end{align*}
+so
+\[
+\partial\bar\partial u
+= 2(2|z|^2 - 1)|f'|^2
+- 2\bar z(1-|z|^2) f'' \bar f'
+- 2 z(1-|z|^2) f' \bar f''
++ (1-|z|^2)^2 |f''|^2
+\]
+and the Poincar\'e Laplacian is that times $(1-|z|^2)^2$.
+Put
+\[
+H = \begin{pmatrix}
+2(2|z|^2-1) & - 2\bar z(1-|z|^2)
+\\
+-2 z (1-|z|^2) & (1-|z|^2)^2
+\end{pmatrix}
+\]
+and $\partial \bar\partial u$ is the ``norm'' of $(f', f'')$ with respect to $H$.
+Have
+\begin{align*}
+\tr H
+&= 2(2|z|^2 - 1) + (1-|z|^2)^2
+\\
+&= 4|z|^2 - 2 + 1 - 2|z|^2 + |z|^4
+= 2|z|^2 - 1  + |z|^4
+\end{align*}
+which can be positive or negative on the disk.
+Have
+\begin{align*}
+\det H
+&= 2(2|z|^2 - 1)(1-|z|^2)^2 - 4|z|^2(1-|z|^2)^4
+\\
+&= 2 \bigl( 2|z|^2 - 1 - 2|z|^2(1-|z|^2)^2 \bigr) (1-|z|^2)^2
+\end{align*}
+which can also be positive or negative, so $H$ has a variety of signatures, which means $\Delta u$ doesn't have a definite sign.
+
+More specifically, we can construct functions $f : D \to \CC$ such that $u$ doesn't have a maximum on the disk.
+For example for $f(z) = 1/(1-z)^n$ we get
+\[
+u(z)
+= n^2 \frac{(1-|z|^2)^2}{|1-z|^{2n+2}}.
+\]
+For real $z = t > 0$ this is
+\[
+u(t) = n^2 \frac{(1-t)^2(1+t)^2}{(1-t)^{2n+2}}
+= n^2 \frac{(1+t)^2}{(1-t)^{2n}}
+\]
+which is not bounded on the disk.
+
+
+
+
+
+
+\section{3. March 2025}
+
+\p
+I'm looking through one of Kobayashi's original survey articles on hyperbolic geometry.
+In it he defines the infinitesimal metric by
+\[
+F_X(v)
+= \inf_f \{ \|u\| \mid u \in T_D, f_*u = v \}
+\]
+for $v \in T_X$ where the norm is the Poincar\'e one on the disk $D$.
+The integrated form of this is the Kobayashi metric $d$ (or $d_X$).
+The pseudometric $F_X$ is upper-semicontinuous on $T_X$ for any $X$.
+
+Any holomorphic map between complex manifolds is distance-decreasing in the Kobayashi metric.
+That is, if $f : X \to Y$ is holomorphic then $f^*d_Y \leq d_X$.
+If $d_X = 0$ and $Y$ is hyperbolic, it follows that any $f : X \to Y$ must be constant.
+
+
+\begin{ques}
+If $X$ is Calabi--Yau, $Y$ hyperbolic, and $f : X \to Y$ holomorphic, can we prove that $f$ is constant?
+What if $Y$ has negative holomorphic sectional curvature?
+\end{ques}
+
+When $Y$ has negative HSC the answer is yes; it's a corollary of Yau's Schwarz lemma.
+
+
+\p
+In the same paper he talks about the pseudovolume form.
+First we look at the volume form
+\[
+\mu = \prod_{j=1}^n \frac{8}{(1-|z_j|^2)^2} \frac i2 dz_j \wedge d\bar z_j
+\]
+on the unit polydisk in $\CC^n$ that is invariant under a lot of automorphisms of the polydisk.
+For a manifold $X$ we set
+\[
+\Psi_X = \inf_f (f^{-1})^* \mu_0,
+\]
+where $\mu_0$ is $\mu$ at $0$ and the inf is taken over all $f : D^n \to X$ such that $f(0) = x$ and $\det df \not= 0$ at $0$.
+
+If $f : X \to Y$ is holomorphic we again get $f^* \Psi_Y \leq \Psi_X$.
+Also if $\Omega_X$ is any pseudovolume form on $X$ such that $f^*\Omega_X \leq \mu$ for all holomorphic $f : D^n \to X$, then $\Omega_X \leq \Psi_X$.
+
+
+\begin{ques}
+When $n = 1$ is $F_x = \Psi_X$?
+\end{ques}
+
+Yes: Unfold the notation.
+
+
+\begin{ques}
+If $X$ is Calabi--Yau, $Y$ has a negatively curved K\"ahler--Einstein metric metric, and $f : X \to Y$ is holomorphic, then is $f$ constant?
+\end{ques}
+
+
+Something like this holds because of Yau's volume version of the Schwarz lemma.
+
+
+
+
+
+\section{2. March 2025}
+
+\p
+If $X$ is a compact Calabi--Yau manifold then $K_X$ is trivial.
+Let $\sigma$ be a section that trivializes $K_X$.
+Can we define the Kobayashi pseudovolume with $\sigma$?
+
+We have the Ricci-flat volume form $dV = i^{n^2} \sigma \wedge \ov\sigma$.
+Is
+\[
+\kappa(x) = \frac{1}{\sup \{ |\sigma(\det df(\Xi))| \mid f : B^n \to X, f(0) = x \}}
+\]
+where $\Xi = \frac{\partial}{\partial z_1} \wedge \cdots \wedge \frac{\partial}{\partial z_n}$ anything?
+
+If $\mu$ is another holomorphic volume form then $\mu = \lambda \sigma$ for some $\lambda \in \CC$, and $\mu(\det df(\Xi)) = \lambda \sigma(\det df(\Xi))$ so
+\[
+\kappa_\mu(x) = \frac{1}{|\lambda|} \kappa_\sigma(x).
+\]
+We can then normalize by taking $\sigma$ such that $X$ has volume $1$ with respect to $dV$.
+
+We get a pseudovolume form $d\mu = \kappa dV$, since $\kappa$ is a nonnegative real-valued function on $X$.
+Want to compare it with the Kobayashi pseudovolume form $\Phi$.
+
+
+
+
+\section{1. March 2025}
+
+\p
+Let $C$ be a compact curve of genus $g \leq 1$ so $C$ admits a K\"ahler metric with nonnegative Ricci curvature.
+We would like to see that the family $\Hom((D,0),(C,x))$ is not normal for any point $x \in C$.
+
+Suppose that $\Hom(D,C)$ were compact, had a complex structure, and that the evaluation map $ev: \Hom(D,C) \times D \to C$ were holomorphic.
+I think none of those actually hold.
+
+The Kobayashi pseudometric is upper semicontinuous so it achieves its lower bound on $\Hom(D,C)$ for any fixed $p \in D$, including $p = 0$.
+Therefore there exists $f \in \Hom(D,C)$ such that $f(0) = x$ and
+\[
+k(\xi) = \|\xi\| / \|f'(0)\|
+\]
+for $\xi \in T_{C,x}$, where we use the given metric on $C$.
+
+Since $\Hom(D,C)$ is a manifold\footnote{Sure, why not.} we have $T_{\Hom(D,C),f} = H^0(D, f^*T_C) \cong \cc O_\CC(D)$ because $H^1(D, f^*T_C) = 0$ since $D$ is Stein.
+Taking the derivatives of $k(\xi)^2$ we get
+\[
+\frac{\partial k(\xi)^2}{\partial g} 
+= - \frac{\<g'(0), \ov{f'(0)}\>}{\|f'(0)\|^4}  \|\xi\|^2
+\]
+and
+% (1/f)' = -f'/f^2, (-f'/f^2)' = -f''/f^2 + 2 (f')^2/f^3
+\[
+\frac{\partial^2 k(\xi)^2}{\partial g \bar\partial \bar h} 
+= - \biggl( \frac{\<g', \bar h'\>}{\|f'\|^4}
+- 2 \frac{\<g', \bar f'\> \<f', \bar h'\>}{\|f'\|^6} 
+\biggr) \|\xi\|^2.
+\]
+Since $k(\xi)$ has a maximum at $f$ its Hessian is negative there so
+\[
+0 \leq H(g',\bar h')
+:= \<g', \bar h'\> - 2 \frac{\<g', \bar f'\>\<f', \bar h'\>}{\|f'\|^2}.
+\]
+This shouldn't hold by Cauchy--Schwarz.
+However we haven't used the curvature condition at all.
+
+
+
+\section{28. February 2025}
+
+\p
+Math Out Loud today is an 2022 AIME contest problem:
+Let
+\begin{align*}
+p(x) &= 2x^2 + ax + b
+\\
+q(x) &= -2x^2 + cx + d
+\end{align*}
+and suppose that $p(16) = q(16) = 54$ and $p(20) = q(20) = 52$.
+What is $p(0) + q(0)$?
+
+We know
+\begin{align*}
+108
+&= p(16) + q(16)
+= 16(a + c) + (b + d),
+\\
+104
+&= p(20) + q(20)
+= 20(a + c) + (b + d).
+\end{align*}
+Setting $u = a+c$ and $v = b+d$ we get two linear equations in two variables and find $u = -1$, $v = 124$, so
+\[
+p(0) + q(0)
+= 0 \cdot u + v
+= 124.
+\]
+
+
+\p
+Suppose $X$ is a projective manifold.
+Given $x \in X$ and a line $L \subset T_{X,x}$, are there curves of arbitrarily high genus in $X$ that are tangent to $L$?
+
+Probably, right?
+Embed $X \to \PP^N$ so assume $x \in \PP^N$ and $L \subset T_{\PP^N,x}$.
+Aren't there infinitely many hypersurfaces $H \subset \PP^N$ that contain $x$ and such that $L \subset T_{H,x}$?
+If so just yoink enough of those together.
+
+We may suppose $x = [1:0:\cdots:0]$.
+A hypersurface $H$ is the zero set of a homogeneous polynomial $p$ of degree $m$.
+
+We take $(n+1)$-tuples $J = (m_0, \ldots, m_n)$ and set $x^J = \prod_{j=0}^n x_j^{m_j}$ and $|J| = \sum_j m_j$, so $p$ can be written as
+\[
+p(x_0, \ldots, x_n)
+= \sum_{|J|=m} a_J x^J.
+\]
+Then $x \in H$ if and only if $a_J = 0$ for $J = (m, 0, \ldots, 0)$.
+There are certainly infinitely many of such polynomials; we get a vector space of dimension $\binom{m+n-1}{m} - 1$, and have to subtract another $1$ for projectivization, so the space of $H$ of degree $m$ that contain $x$ has dimension $\binom{n+m-1}{m} - 2$.
+
+Now
+\[
+d x^J
+= d \prod_{j=0}^m x_j^{m_j}
+= \sum_{j=0}^m  m_j x_j^{m_j-1} \prod_{k\not=j} x_k^{m_k} \, d x_j
+= \sum_{j=0}^m m_j \frac{x_j}{x^J} \, dx_j
+\]
+and
+\[
+dp = \sum_{|J|=m} a_J dx^J.
+\]
+At $x$ the only ones that are nonzero are the ones for $J_0 = (m,0,\ldots,0)$ and $J_k = (m-1,0,\ldots,1,\ldots,0)$, where there's a $1$ in place $k$.
+Then we get
+\begin{align*}
+dp 
+&= \sum_{k=0}^n a_{J_k} dx^{J_k}
+\\
+&= m a_{J_0} x_0^{m-1} dx_0
++ \sum_{k=1}^n a_{J_k} x_0^{m-2} \bigl( (m-1)x_k dx_0 + x_0 dx_k \bigr)
+\\
+&= x_0^{m-2} \sum_{k=1}^n a_{J_k} \bigl( (m-1)x_k dx_0 + x_0 dx_k \bigr)
+\end{align*}
+because $a_{J_0} = 0$.
+At $x$ we find
+\[
+dp_x
+= \sum_{k=1}^n a_{J_k} dx_k
+\]
+no matter whether $m=1$ or $m>1$.
+We have $L \subset T_{H,x}$ if and only if $dp_{x,|L} = 0$, which imposes a single linear equation on the $a_{J_k}$ for $k=1,\ldots,n$.
+This only removes one dimension, so the space of hypersurfaces of degree $m$ whose tangent space contains $L$ has dimension $\binom{n+m-1}{m} - 3$.
+
+The only problem I see is that for $n = 2, m = 1$ this gives dimension $-1$ while we can pass acurve through any given line.
+Maybe we've off by one.
+
+
+
+
+\section{27. February 2025}
+
+\p
+Voisin \cite{voisin2004intrinsic} (also on arXiv) has a paper where she proves that the Kobayashi volume form degenerates for some types of Calabi--Yau manifolds.
+The tool she uses is to construct some $K$-correspondences on such manifolds.
+
+
+\begin{defi}
+Let $X$ and $Y$ be complex manifolds of dimension $n$.
+A $K$-correspondence from $X$ to $Y$ is a reduced $n$-dimensional closed analytic subset $\Sigma \subset X \times Y$, such that on each irreducible component of $\Sigma$, the projections to $X$ and $Y$ are generically of maximal rank, and satisfy:
+\begin{enumerate}
+\item
+The restriction $\pi_{1|\Sigma}$ is proper.
+
+\item
+Let $\tau : \widetilde \Sigma \to \Sigma$ be a desingularization and let
+\[
+f := \pi_1 \circ \tau : \widetilde \Sigma \to X,
+\quad
+g := \pi_2 \circ \tau : \widetilde \Sigma \to Y.
+\]
+Then we have the inequality of ramification divisors $R_f \leq R_g$ on $\widetilde \Sigma$.
+\end{enumerate}
+\end{defi}
+
+
+A holomorphic map $X \to Y$ defines a correspondence via its graph, but correspondences are more general.
+They can be composed.
+Voisin then defines a $K$-isocorrespondence to be a $K$-correspondence $\Sigma$ from $X$ to $Y$ such that $\Sigma^t$ is a $K$-correspondence from $Y$ to $X$, where $\Sigma^t$ means the image under $X \times Y \to Y \times X$.
+Then both projections $\pi_1, \pi_2$ are proper, and for any desingularization we get $R_f = R_g$.
+These generalize isomorphisms, and if $X \to Y$ is proper and \'etale then its graph is a $K$-isocorrespondence.
+
+
+Voisin then specializes to Calabi--Yau manifolds and constructs examples of some that admit $K$-isocorrepondences such that
+\[
+f^*\Omega_X = \lambda g^* \Omega_X
+\]
+for $\lambda > 1$.
+Then she introduces the Kobayashi--Eisenman pseudovolume form $\Psi$ and her own variants $\Phi$ and $\Phi_{an}$ that satisfy
+\[
+\Phi_{an} \leq \Phi \leq \Psi.
+\]
+She proves that $\Phi_{an} > 0$ on a Zariski-dense set if $X$ is projective of general type and conjectures that $\Psi$ is equivalent to $\Phi$.
+Then she proves that $\Phi = 0$ if $X$ is Calabi--Yau that admits a $K$-isocorrespondence like she considered above.
+The argument is simple; most of the work is done by constructing these correspondences by hand in certain cases of manifolds.
+Her examples include Calabi--Yau hypersurfaces in $\PP^n$, or in any Fano manifold (by those being rationally connected), and varieties covered by Abelian varieties.
+
+This does not prove that Kobayashi's pseudovolume is zero in those cases, since we don't know if $\Psi$ and $\Phi$ are equivalent.
+
+
+
+\p
+Back in the day I had lectures on pseudoholomorphic curves.
+Those involved arguments of some kind of blowing up.
+What was that?
+
+After some quick googling it was probably about preventing ``bubbling'' to prove that the moduli space of pseudoholomorphic curves from a Riemann surface into an almost complex symplectic manifold was compact, by showing that the energy of those curves couldn't blow up.
+
+If we have a Calabi--Yau manifold we can pick a Ricci-flat K\"ahler metric and look at its K\"ahler form $\omega$.
+Forgetting the complex structure we still have the symplectic form $\omega$ and can ask for almost complex structures tamed by it.
+Do we get a Kobayashi pseudometric in this setting?
+Let $M$ be symplectic with form $\omega$ and $J$ is almost complex and $\omega$-tame, that is
+\[
+\omega(v, Jv) > 0
+\]
+for all nonzero $v \in T_M$.
+Consider pseudoholomorphic maps $f : D \to M$, that is smooth maps such that
+\[
+\bar\partial_{j,J} f
+= \frac12\bigl(
+df + J \circ df \circ j
+\bigr)
+= 0
+\]
+or equivalently such that
+\[
+df \circ j = J \circ df.
+\]
+For $\partial / \partial z \in T_D$ we have $j \partial / \partial z = i \partial / \partial z$.
+If $f$ is a pseudoholomorphic curve and $\nu = \partial / \partial z$ then
+\[
+J df(\nu) = df(j \nu) = i df(\nu)
+\]
+so $df$ maps $T_D$ into $T_M^{1,0}$.
+For $\xi \in T_M^{1,0}$ we set
+\[
+k_{J,\omega}(\xi) = 1 / \sup\{ \lambda > 0 \mid f : (D,0) \to (M,x), df(\nu) = \lambda \xi \}
+\]
+where $\nu = \partial / \partial z$ and $f$ are pseudoholomorphic and $\omega$-tame.
+Unlike the holomorphic case it's not clear there are any such curves locally and thus that $k_{J,\omega} < \infty$.
+
+
+
+
+\section{26. February 2025}
+
+\p
+Let $f : X \to Y$ be a holomorphic map between K\"ahler manifolds with metrics $g$ and $h$.
+We consider the smooth functions
+\[
+\| df \|^2,
+\quad
+\tr_g f^*h,
+\quad
+\| f^*h \|^2
+\]
+on $X$ and want to calculate the Laplacian of them.
+Could also calculate $\Delta_g f^*\omega_h$.
+Since $f^*\omega_h$ is a real smooth $(1,1)$-form we have
+\[
+\| f^*\omega_h \|^2 \omega_g\^n
+= (\tr_g f^*\omega_h)^2 \omega_g\^n - f^*\omega_h^2 \wedge \omega_g\^{n-2}.
+\]
+Meanwhile $df$ is a holomorphic $(1,0)$-form with values in $f^*T_Y$, or a holomorphic section of $T_X^* \otimes f^*T_Y = \Hom(T_X, f^*T_Y)$.
+We eventually want to specialize to when this bundle has nonnegative curvature, so we expect to be able to construct some sections of it.
+
+If $\Hom(X,Y)$ has a complex structure such that the evaluation map is holomorphic we get a sheaf $\cc H$ over it such that $\cc H_f = H^0(X, \Hom(T_X, f^*T_Y))$ along with a section $\Hom(X,Y) \to \cc H$ that maps $f$ to $df$.
+I don't think we have a complex structure on the space we're interested in.
+We do if we take $X$ to be compact.
+Is it interesting to look at compact hyperbolic $X$?
+Some of those have nonconstant maps into $Y$, like when a torus contains curves of high genus.
+We expect nonconstant maps, in fact we expect a lot of them.
+
+We have the Bochner--Kodaria--Nakano identity
+\[
+\Delta'' = \Delta' + [i \Theta(E), \Lambda]
+\]
+for any holomorphic vector bundle $E \to X$.
+We have both $\< \Delta' u, \bar u\> \geq 0$ and $\< \Delta''u ,\bar u\> \geq 0$ for any section, so for a holomorphic section $u$ we have
+\[
+\<[i\Theta(E), \Lambda]u, \bar u \> \leq 0.
+\]
+Our section $u$ is at most a $(1,0)$-form with values in a bundle so $\Lambda u = 0$ and we have
+\[
+\< \Lambda(i\Theta(T_Y) \wedge u), \bar u \> \leq 0.
+\]
+
+
+
+
+\section{25. February 2025}
+
+\p
+If $X$ is a complex manifold and $dV$ a volume form on it we get a Hermitian metric $h$ on $K_X$ by asking that
+\[
+i^{n^2} s \wedge \bar t
+= h(s, \bar t) \, dV.
+\]
+In local coordinates we write $\mu = (i/2)^{n} \prod dz_j \wedge d\bar z_j$ and $dV = \phi \mu$.
+If $s = f dz_1 \wedge \cdots \wedge dz_n$ and $t = g dz_1 \wedge \cdots \wedge dz_n$ then
+\[
+i^{n^2} s \wedge \bar t
+= f \bar g \, i^{n} d\mu
+= \frac{f \bar g}{\phi} \, dV
+\]
+so $h = 1/\phi$.
+We say the Ricci curvature of the volume form is the curvature form of $h$, or
+\[
+\operatorname{Ric}dV
+= i \partial \bar\partial \log \phi.
+\]
+Alternatively, the volume form defines an isomorphism $A^{2n} \to A^0$ and the metric is the wedge product composed with this isomorphism.
+Generally get a Hermitian metric on any $A^{p,q}$ with $p+q = n$, but those aren't holomorphic unless $q = 0$.
+
+We get the usual interpretation of the Ricci curvature as measuring the local deviation from the volume of flat space.
+Yau has a Schwarz lemma that applies to maps to manifolds with negative Ricci curvature.
+Kobayashi defines an intrinsic volume form by
+\[
+dk(x, \Pi)
+= \inf 1 / \{ \lambda > 0 \mid f : (B^n, 0) \to (X, x), \lambda f_* \Xi = \Pi \}
+\]
+where $\Xi = dz_1 \wedge \cdots \wedge dz_n$.
+This is upper semicontinuous on $X$.
+Get a curvature form at least on some of $X$, curvature current probably on rest.
+
+On a torus $dk = 0$, while the volume form of a Ricci-flat metric is not zero.
+These are different.
+Likewise for the volume form of the Fubini--Study metric on projective space.
+
+
+\begin{ques}
+Let $X$ be a curve with a complete metric $h$ with $r_h \geq 0$ on $X$.
+Is $\Hom((D,0), (X,x))$ not normal for any $x \in X$?
+\end{ques}
+
+We need at least completeness, because we can put the flat or Fubini--Study metric on the disk, where this family is normal by the classical Schwarz lemma.
+We want to ask this question for higher-dimensional manifolds but let's start here.
+Even for curves I don't know how to go from the metric to normality.
+
+
+\p
+Siu~\cite{siu1980complex} considers harmonic maps $f : X \to Y$ between K\"ahler manifolds.
+A main tool is the energy
+\[
+E(f) = \frac12 \int_X \tr_g(f^*h),
+\]
+where $g$ is a metric on $X$ and $h$ a metric on $Y$.
+A map is defined to be harmonic if it satisfies the Euler--Lagrange equation for the energy functional $E$.
+He notes that Eells--Sampson proved that when $X$ and $Y$ are compact and $Y$ has nonpositive sectional curvature, every continuous map $X \to Y$ is homotopic to a harmonic map.
+That doesn't apply in the case we care about because we have nonnegative curvature on $Y$.
+
+Is the energy the same as the integral of $\|df\|^2$?
+Shouldn't be, as $\tr_g f^*h = \<f^*h, g\>$.
+We could also look $\|f^*h\|^2$.
+Want to take the Laplacian of these to involve the curvature.
+
+
+
+\section{24. February 2025}
+
+\p
+The Math Out Loud problem of the day is:
+Let $a,b,c,d$ be real numbers satisfying
+\begin{align*}
+a + b &= -3,
+\\
+ab + bc + ca &= -4,
+\\
+abc + bcd + cda + dab &= 14,
+\\
+abcd &= 30.
+\end{align*}
+There exist relative prime positive integers $m$ and $n$ such that
+\[
+a^2 + b^2 + c^2 + d^2 = m/n.
+\]
+Find $m + n$.
+
+The polynomial $a+b$ is invariant under $S_2$.
+The polynomial $ab + bc + ca$ is invariant under $S_3$:
+Swapping any two is invariant and those generate $S_n$.
+The polynomial $abc + bcd + cda + dab$ is also invariant under any two swaps, thus under $S_4$.
+So is $abcd$.
+If $(a,b,c,d)$ is a solution then so is any permutation.
+
+We have
+\begin{align*}
+-4
+&= ab + bc + ca
+= ab + (a+b)c
+= ab - 3c,
+\\
+14 &= abc + bcd + cda + dab
+\\
+&= abc + (a+b)cd + dab
+\\
+&= abc + (ab - 3c)d
+= abc - 4d.
+\end{align*}
+Then $b = -a-3$,
+\[
+c = \frac{ab + 4}3
+= \frac{a(-3-a)+4}{3}
+= \frac{-a^2 - 3a + 4}{3}
+= \frac{-(a+1)(a-4)}{3}
+\]
+and 
+\begin{align*}
+d = \frac{abc - 14}{4}
+&= \frac{a(a+3)(a^2 + 3a - 4)/3 + 14}{4}
+\\
+&= \frac{a(a+3)(a+1)(a-4) + 42}{12}.
+\end{align*}
+Finally
+\[
+30 = abcd
+= \frac{a(a+3)(a+1)(a-4)\bigl(a(a+3)(a+1)(a-4) + 42\bigr)}{36}
+\]
+so we get solutions by first finding points on the hyperbola $t(t+42) = 30 \cdot 36$ and then solving $a(a+1)(a+3)(a-4) = t$.
+
+The elementary symmetric polyomials appear in the expansion
+\[
+\prod_{j=1}^n (\lambda - X_j)
+= \lambda^n - e_1(X_1,\ldots,X_n) \lambda^{n-1} + \cdots + (-1)^n e_n(X_1,\ldots,X_n).
+\]
+For example for $n = 3$ we have $e_1 = a + b + c$, $e_2 = ab + bc + ca$, $e_3 = abc$.
+Then
+\begin{align*}
+(\lambda - a)(\lambda - b)
+&= \lambda^2 - e_1(a,b) \lambda + e_2(a,b)
+= \lambda^2 + 3 \lambda + ab,
+\\
+(\lambda - a)(\lambda - b)(\lambda - c)
+&= \lambda^3 - e_1(a,b,c) \lambda^2 + e_2(a,b,c) \lambda - e_3(a,b,c)
+\\
+&= \lambda^3 - (a+b+c) \lambda^2 - 4 \lambda - abc,
+\\
+&= \lambda^3 - (c-3) \lambda^2 - 4 \lambda - abc,
+\\
+(\lambda - a)(\lambda - b)(\lambda - c)(\lambda - d)
+&= \lambda^4 - (c+d-3)\lambda^3 
+\\
+&\qquad+ e_2(a,b,c,d) \lambda^2 - 14 \lambda + 30
+\\
+&= \lambda^4 - (c+d-3)\lambda^3 
+\\
+&\qquad+ ((c-3)d - 4) \lambda^2 - 14 \lambda + 30
+\\
+\end{align*}
+since $e_2(a,b,c,d) = ab + ac + ad + bc + bd + cd = ad + bd + cd - 4 = (c-3)d - 4$.
+
+If $p_k(x_1,\ldots,x_n) = \sum_{j=1}^n x_j^k$ then one of Newton's identities is
+\[
+2e_2 = e_1^2 - p_2
+\]
+which means
+\begin{align*}
+a^2 + b^2 + c^2 + d^2
+= e_1^2 - 2e_2
+&= (c + d - 3)^2 - 2((c - 3)d - 4)
+\\
+&= (c-3)^2 + 2(c-3)d + d^2 - 2(c-3)d + 8
+\\
+&= (c-3)^2 + d^2 + 8.
+\end{align*}
+
+We have $abc - 4d = 14$ and $abcd = 30$ so $30 - 4d^2 = 14d$ or $4d^2 + 14d - 30 = 0$.
+This has the solutions
+\[
+d = \frac{-14 \pm \sqrt{14^2 - 4 \cdot 4 \cdot 30}}{8}
+\]
+which are not real.
+
+If $a+b = -3$ then $ac + bc = -3c$.
+Putting this into $ab + bc + ca = -4$ we get $ab - 3c = -4$.
+Also $14 = abc + bcd + cda + dab = abc + (bc + ca + ab)d = abc - 4d$, and $abc - 3c^2 = -4c$ so $14 = 3c^2 - 4c - 4d$ or $d = (3c^2 - 4c - 14)/4$.
+Then
+\[
+30
+= abcd
+= (3c - 4)c(c(3c - 4) - 14)/4
+\]
+which does not look fun to solve.
+We also have
+\[
+3c^2 - 4c - 4d + 14 = 0
+\]
+so
+\[
+c 
+= \frac{4 \pm \sqrt{16 - 4 \cdot 4d \cdot 3}}{6}
+= \frac{2 \pm 2\sqrt{1 - 3d}}{3},
+\]
+which is something.
+Also $ab = -4 + 3c = \pm 2\sqrt{1 - 3d} - 2$.
+
+
+Going backwards we have $d = 30/abc$.
+Next 
+\begin{align*}
+14 
+&= abc + bcd + cda + dab 
+\\
+&= abc + 30(bc + ca + ab)/abc
+\\
+&= abc - 120/abc.
+\end{align*}
+Putting $t = abc \not= 0$ we get $t^2 - 14t - 120 = 0$, which has the solutions
+\[
+abc 
+= \frac{14 \pm \sqrt{14^2 + 480}}{2}
+= 7 \pm 14
+= \begin{cases}
+21,
+\\
+-7.
+\end{cases}
+\]
+Now we have $a + b = -3$ and $ab + bc + ca = -4$, so $ab - 4c = -4$.
+We could have $c = 21/ab$, from which
+\[
+-4 = ab - 84/ab
+\]
+which is equivalent to $ab^2 + 4ab - 84 = 0$, so
+\[
+ab = \frac{-4 \pm \sqrt{16 - 4 \cdot 84}}{2}
+\]
+which has no real solutions.
+We could also have $c = -7/ab$, from which
+\[
+-4 = ab + 28/ab
+\]
+which is equivalent to $(ab)^2 + 4ab - 7 = 0$, so
+\[
+ab 
+= \frac{-4 \pm \sqrt{16 + 4 \cdot 7}}{2}
+= -2 \pm \sqrt{11}.
+\]
+Then $abc = -7$ if we want real solutions, so $d = 30/abc = -30/7$.
+Now $a + b = -3$ so 
+\[
+9 
+= a^2 + 2ab + b^2 
+= a^2 + b^2 + (-2 \pm \sqrt{11})^2 
+= a^2 + b^2 + 15 \pm 4\sqrt{11}.
+\]
+This means
+\[
+a^2 + b^2
+= 4\sqrt{11} - 6
+\]
+since it must be positive, so $ab = \sqrt{11}-2$.
+Then $c = -7 / (\sqrt{11}-2)$ so
+\[
+c^2 = \frac{49}{15 - 4 \sqrt{11}}
+\]
+and
+\[
+a^2 + b^2 + c^2 + d^2
+= 4\sqrt{11} - 6 + \frac{49}{15 - 4 \sqrt{11}} + \frac{900}{49}
+\]
+which is not a rational number.
+
+
+
+\section{21. February 2025}
+
+\p
+I continue to amuse myself with calculations that lead nowhere and are very likely not at all related to the hyperbolic stuff I've been thinking about.
+Let's write down the inner product we're dealing with.
+
+Let $V$ be a finite-dimensional complex vector space with a Hermitian inner product $h$.
+We get an inner product on $\End V$ by following the arrows in
+\[
+\begin{tikzcd}
+V \ar[r,"f"] &
+V \ar[r,"h"] &
+\ov V^* \ar[r,"\bar g^*"] &
+\ov V^* \ar[r,"h^{-1}"] &
+V
+\end{tikzcd}
+\]
+and taking the trace, so
+\[
+\<f, \bar g\>
+= \tr(h^{-1} \bar g^* h f).
+\]
+If $u$ is a real $(1,1)$-form on $V$, or a Hermitian form, it identifies with a map $V \to \ov V^*$ that satisfies $\bar u^* = u$.
+Then $h^{-1}u$ is an element of $\End V$, and
+\[
+\<h^{-1}u, \ov{h^{-1}v}\>
+= \tr\bigl( h^{-1} \ov{(h^{-1}v)^*} h h^{-1} u \bigr)
+= \tr\bigl( h^{-1} v h^{-1} u\bigr).
+\]
+This is the inner product on Hermitian forms.
+That's nice, because it means I didn't make a mistake in my thesis.
+(Well, at least not this one.)
+
+Returning to the mindless calculations, we have
+\[
+H = \begin{pmatrix}
+x & z \\ \bar z & y
+\end{pmatrix}
+\]
+with $x,y > 0$, $\det H = xy - |z|^2 = 1$ and
+\[
+H^{-1} =
+\begin{pmatrix}
+y & -z \\ -\bar z & x
+\end{pmatrix}.
+\]
+We have coordinates $(x,t,\theta)$ where $y = t/x$ and $z = \sqrt{t-1} e^{i\theta}$ and the three tangent fields
+\begin{align*}
+e_1 = \frac{\partial f}{\partial x}
+&= \begin{pmatrix}
+1 & 0
+\\
+0 & -t/x^2
+\end{pmatrix},
+\\
+e_2 = \frac{\partial f}{\partial t}
+&= \begin{pmatrix}
+0 & \frac12 e^{i\theta} / \sqrt{t-1}
+\\
+\frac12 e^{-i\theta} / \sqrt{t-1} & 1/x
+\end{pmatrix}
+= \frac12 \begin{pmatrix}
+0 & 1/\bar z
+\\
+1/z & 1/x
+\end{pmatrix},
+\\
+e_3 = \frac{\partial f}{\partial \theta}
+&= \begin{pmatrix}
+0 & i z
+\\
+-i \bar z & 0
+\end{pmatrix}.
+\end{align*}
+These are all Hermitian matrices.
+We have
+\begin{align*}
+H^{-1}e_1 &=
+\begin{pmatrix}
+y & -z 
+\\
+-\bar z & x
+\end{pmatrix}
+ \begin{pmatrix}
+1 & 0
+\\
+0 & -t/x^2
+\end{pmatrix}
+= \begin{pmatrix}
+y & tz / x^2
+\\
+-\bar z & -t/x
+\end{pmatrix}
+\\
+H^{-1}e_2 &=
+\frac12 
+\begin{pmatrix}
+y & -z 
+\\
+-\bar z & x
+\end{pmatrix}
+\begin{pmatrix}
+0 & 1/\bar z
+\\
+1/z & 1/x
+\end{pmatrix}
+=
+\frac12
+\begin{pmatrix}
+-1 & y/\bar z - z/x
+\\
+x/z & 0
+\end{pmatrix}
+\\
+H^{-1}e_3 &=
+i
+\begin{pmatrix}
+y & -z 
+\\
+-\bar z & x
+\end{pmatrix}
+\begin{pmatrix}
+0 & z
+\\
+-\bar z & 0
+\end{pmatrix}
+= i \begin{pmatrix}
+|z|^2 & yz
+\\
+-x \bar z & -|z|^2
+\end{pmatrix}
+\end{align*}
+and so
+\begin{align*}
+\| e_1 \|^2 &=
+\tr \begin{pmatrix}
+y & tz / x^2
+\\
+-\bar z & -t/x
+\end{pmatrix}
+\begin{pmatrix}
+y & tz / x^2
+\\
+-\bar z & -t/x
+\end{pmatrix}
+\\
+&=
+y^2 - t|z|^2/x^2 + t^2/x^2
+= \frac{x^2y^2 - t|z|^2 + t^2}{x^2}
+= \frac{2t}{x^2}
+\\
+\| e_2 \|^2 &=
+\tr
+\frac14
+\begin{pmatrix}
+-1 & y/\bar z - z/x
+\\
+x/z & 0
+\end{pmatrix}
+\begin{pmatrix}
+-1 & y/\bar z - z/x
+\\
+x/z & 0
+\end{pmatrix}
+\\
+&= \frac14\bigl( 2xy/|z|^2 - 1 \bigr)
+= \frac{2t - |z|^2}{4|z|^2}
+= \frac{t}{4(t-1)}
+\\
+\| e_3 \|^3 &=
+-\tr 
+\begin{pmatrix}
+|z|^2 & yz
+\\
+-x \bar z & -|z|^2
+\end{pmatrix}
+\begin{pmatrix}
+|z|^2 & yz
+\\
+-x \bar z & -|z|^2
+\end{pmatrix}
+\\
+&= 2(xy - |z|^2)|z|^2
+= 2(t-1)
+\\
+\< e_1, e_2 \> &=
+\frac12 \tr 
+\begin{pmatrix}
+y & tz / x^2
+\\
+-\bar z & -t/x
+\end{pmatrix}
+\begin{pmatrix}
+-1 & y/\bar z - z/x
+\\
+x/z & 0
+\end{pmatrix}
+\\
+&=
+\frac12 \bigl(
+-y + t/x - y + |z|^2/x
+\bigr)
+= \frac{|z|^2 - t}{2x}
+= -\frac{1}{2x}
+\\
+\< e_1, e_3 \> &=
+i\tr
+\begin{pmatrix}
+y & tz / x^2
+\\
+-\bar z & -t/x
+\end{pmatrix}
+\begin{pmatrix}
+|z|^2 & yz
+\\
+-x \bar z & -|z|^2
+\end{pmatrix}
+\\
+&= i\bigl( y|z|^2 - t|z|^2/x - y|z|^2 + t|z|^2/x \bigr)
+= 0
+\\
+\< e_2, e_3 \> &=
+\frac i2
+\tr
+\begin{pmatrix}
+-1 & y/\bar z - z/x
+\\
+x/z & 0
+\end{pmatrix}
+\begin{pmatrix}
+|z|^2 & yz
+\\
+-x \bar z & -|z|^2
+\end{pmatrix}
+\\
+&= \frac i2 \bigl( -|z|^2 - xy + |z|^2 + xy \bigr)
+= 0
+\end{align*}
+which means the matrix of the metric in our coordinates is
+\[
+G = \begin{pmatrix}
+\frac{2t}{x^2} & -\frac{1}{2x} & 0
+\\
+-\frac{1}{2x} & \frac{t}{4(t-1)} & 0
+\\
+0 & 0 & 2(t-1)
+\end{pmatrix}.
+\]
+Its determinant is
+\[
+\det G
+= 2(t-1)\biggl(
+\frac{2t^2}{4x^2(t-1)} - \frac{1}{4x^2}
+\biggr)
+= \frac{2(t-1)}{4x^2} \frac{2t^2 - t + 1}{t-1}
+= \frac{2t^2 - t + 1}{2x^2}
+\]
+and so the volume form is
+\[
+dV = \frac{\sqrt{2t^2 - t + 1}}{\sqrt 2 x} dxdtd\theta.
+\]
+The volume of $K_1$ is then
+\[
+\int_0^\infty \!\!\! \int_1^\infty \!\!\! \int_0^{2\pi} \frac{\sqrt{2t^2 - t + 1}}{\sqrt 2 x} dxdtd\theta
+= \sqrt2\pi \int_0^\infty \frac{dx}{x} \int_1^\infty \!\! \sqrt{2t^2 - t + 1} dt
+= \infty
+\]
+because neither integral converges.
+
+I checked my thesis and the volume of the cone of metrics of fixed volume on $\PP^n$ blown up at a point is also infinite.
+
+
+
+\section{20. February 2025}
+
+
+\p
+A thought I had while driving the other day:
+Suppose we have an underdetermined $m \times n$ system of equations
+\begin{align*}
+a_{11} x_1 + \cdots + a_{1n} x_n &= b_1
+\\
+\vdots &
+\\
+a_{m1} x_1 + \cdots + a_{mn} x_n &= b_m
+\end{align*}
+where $m < n$.
+In general this has many solutions, but we can pick $\binom{n}{m}$ $m \times m$ subequations from this that, in general, have a unique solution each.
+This gives $\binom nm$ points $y_1, \ldots, y_{\binom nm}$ that we can do statistics to.
+What is their distribution, mean, standard deviation?
+
+This is all very basis-dependent.
+Geometrically we have a map $f : V \to W$, where $\dim V = n$ and $\dim W = m$, that we suppose is surjective and a vector $w \in W$.
+We're picking subspaces $S \subset V$ of dimension $m$ and looking at the solutions $f_{|S}^{-1}(w)$.
+This defines a partial map
+\[
+\Gr(m, V) \to V,
+\quad
+S \mapsto f_{|S}^{-1}(w)
+\]
+defined on those $S$ where $f : S \to W$ is injective.
+Adding $W$ we get
+\[
+\Gr(m, V) \times W \setminus \{0\} \to V,
+\quad
+(S, w) \mapsto f_{|S}^{-1}(w).
+\]
+I think that really wants to be a map on projective spaces,
+\[
+U \times \PP(W) \to \PP(V),
+\quad
+(S, [w]) \mapsto [f_{|S}^{-1}(w)],
+\]
+where $U \subset \Gr(m, V)$ is the open set of $S$ such that $f : S \to W$ is injective.
+
+
+
+\p
+I'm starting to get a fuzzy picture of the basics of hyperbolicity.
+There is a strong connection between hyperbolicity and normality of families of maps into a manifold.
+If a family of such maps is not normal, the Bloch--Brody--Zaclman tools construct an entire curve lying in the manifold.
+On the other hand, having a metric with negative curvature gives the Schwarz--Pick--Yau lemma, which implies hyperbolicity.
+The implications
+\[
+\text{negative curvature}
+\Rightarrow
+\text{hyperbolic}
+\Leftrightarrow
+\text{normal families}
+\]
+are only minimally incorrect.
+Logically we get the implication 
+\[
+\text{there is a not normal family} \Rightarrow \text{no metric of negative curvature}
+\]
+but we want to fabricate something like
+\[
+\text{metric of nonpositive curvature}
+\Rightarrow
+\text{there is a not normal family}.
+\]
+There's no contraction, as integrating curvatures gives cohomological invariants that are consistent with the implications, but it's still not at all clear what to do.
+
+Also note that on a Calabi--Yau manifold we have a metric with zero Ricci and scalar curvatures.
+Its holomorphic sectional curvature does not have a sign.
+Why should we expect to be able to do anything with its holomorphic sectional curvature?
+
+Take a manifold with a metric with negative holomorphic sectional curvature.
+We can surely find a different metric on the manifold whose HSC does not have a sign.
+Just having such a metric does not let us fabricate an entire curve.
+We need some condition that takes into account all metrics.
+
+Suppose we take a compact manifold $X$ and consider $M_v = \{ \text{$\omega$ metric} \mid \Vol(X,\omega) = v\}$.
+Say we look at
+\[
+\| \xi \| = \inf_{\omega \in M_1} \| \xi \|_{\omega}
+\]
+for $\xi \in T_X$.
+Is this positive when $\xi \not= 0$?
+Under some curvature condition?
+
+Take a torus $X = \CC^n/\Lambda$.
+The Hermitian metrics on $X$ identify with smooth maps from $X$ into the Hermitian matrices on $\CC^n$.
+We're looking at such matrices $H$ with determinant $1$.
+We can actually look only at constant such maps, corresponding to flat metrics.
+For $n = 2$ these are
+\[
+H = \begin{pmatrix}
+x & z
+\\
+\bar z & y
+\end{pmatrix}
+\]
+with $x,y > 0$ and $xy - |z|^2 = 1$.
+The norm of $(a,b)$ with respect to this is
+\[
+\|(a,b)\|^2_H
+= (\bar a \ \bar b)
+\begin{pmatrix}
+x & z
+\\
+\bar z & y
+\end{pmatrix}
+\begin{pmatrix}
+a \\ b
+\end{pmatrix}
+= (\bar a \ \bar b)
+\begin{pmatrix}
+ax + bz
+\\
+a \bar z + b y
+\end{pmatrix}
+= |a|^2 x + 2 \re(\bar a b z) + |b|^2 y,
+\]
+so the norm of $(1,0)$ is $x$.
+Take $z = 0$ and $y = 1/x$, then
+\[
+\inf_{H \in M_1} \|(1,0)\|^2_H = 0.
+\]
+
+We know there is a Riemannian metric $g$ on the manifold $K_1$ of Ricci-flat metrics that have volume one.
+Is $\Vol(K_1,g) < \infty$?
+Is
+\[
+\|\xi\| = \frac{1}{\Vol(K_1,g)} \int_{K_1} \|\xi\|_\omega \, dV_g
+\]
+anything?
+Looking at a two-dimensional torus like above, we have
+\[
+T_{K_1,H} = \{ \text{$M$ hermitian} \mid \tr \ov H^{-1}M = 0 \}
+\]
+and
+\[
+g_H(A,B)
+= \tr(\ov H^{-1} B \ov H^{-1} A)
+% H^{-1} : \ov V^* \to V
+% A : V \to \ov V^*
+% H^{-1}A : V \to V
+% H^{-1}B : V \to V
+% (H^{-1}B)^t = B^t \ov H^{-1}
+% <f,g> = tr(g^t f)
+% \tr(B^t \ov H^{-1} H^{-1} A)
+\]
+What's the volume form of this thing?
+
+If $M$ is a Hermitian matrix in the tangent space of $K_1$ at $H$ we have
+\[
+0
+= \tr \ov H^{-1}M
+= \tr
+\begin{pmatrix}
+y & -\bar z
+\\
+-z & x
+\end{pmatrix}
+\begin{pmatrix}
+a & c
+\\
+\bar c & b
+\end{pmatrix}
+= 
+ay + bx - \bar c z  - c \bar z.
+\]
+
+
+Can we parametrize the space $K_1$?
+We need $x,y > 0$ because if either is zero then $\det H = - |z|^2 \leq 0$.
+Then $\tr H > 0$ is satisfied.
+For any fixed $x,y > 0$ we get $|z|^2 = xy - 1$, so we must also have $xy \geq 1$.
+If so, then we parametrize $z$ by $z = \sqrt{xy - 1} e^{i\theta}$.
+It makes sense to introduce $t = xy \geq 1$.
+Given any $x > 0$ we then get $y = t/x$ and $z = \sqrt{t-1} e^{i\theta}$.
+Then we get a smooth map
+\[
+f : 
+\RR_+ \times \{ t \in \RR \mid t \geq 1 \} \times [0,2\pi)
+\lra
+K_1,
+\quad
+(x, t, \theta) \mapsto
+\begin{pmatrix}
+x & z(t,\theta)
+\\
+\bar z(t,\theta) & t/x
+\end{pmatrix},
+\]
+where $z(t,\theta) = \sqrt{t-1} e^{i\theta}$.
+The map is surjective but maps $\{x\} \times \{1\} \times [0,2\pi)$ to a point.
+That's just a measure zero set though, so doesn't matter for the volume.
+
+We have
+\begin{align*}
+e_1 = \frac{\partial f}{\partial x}
+&= \begin{pmatrix}
+1 & 0
+\\
+0 & -t/x^2
+\end{pmatrix},
+\\
+e_2 = \frac{\partial f}{\partial t}
+&= \begin{pmatrix}
+0 & \frac12 e^{i\theta} / \sqrt{t-1}
+\\
+\frac12 e^{-i\theta} / \sqrt{t-1} & 1/x
+\end{pmatrix}
+= \begin{pmatrix}
+0 & \frac1{2\bar z(t,\theta)}
+\\
+\frac1{2 z(t,\theta)} & 1/x
+\end{pmatrix},
+\\
+e_3 = \frac{\partial f}{\partial \theta}
+&= \begin{pmatrix}
+0 & i z(t,\theta)
+\\
+-i \bar z(t,\theta) & 0
+\end{pmatrix}.
+\end{align*}
+The first of these is in the tangent space of $K_1$ by inspection.
+For the second we have
+\[
+\tr \begin{pmatrix}
+t/x & -\bar z(t,\theta)
+\\
+- z(t,\theta) & x
+\end{pmatrix}
+\begin{pmatrix}
+0 & \frac1{2\bar z(t,\theta)}
+\\
+\frac1{2 z(t,\theta)} & 1/x
+\end{pmatrix}
+= 1 - \frac12 - \frac12 = 0
+\]
+and the third is in the tangent space by inspection.
+
+Now at $(x,t,\theta)$ we have
+\begin{align*}
+\|e_1\|^2
+&= \tr 
+\left(
+\begin{pmatrix}
+1 & 0
+\\
+0 & -t/x^2
+\end{pmatrix}
+\begin{pmatrix}
+t/x & -\bar z(t,\theta)
+\\
+- z(t,\theta) & x
+\end{pmatrix}
+\right)^2
+\\
+&=
+\tr
+\begin{pmatrix}
+t/x & t z(t,\theta)/x^2
+\\
+- \bar z(t,\theta) & -t/x
+\end{pmatrix}
+\begin{pmatrix}
+t/x & - \bar z(t,\theta)
+\\
+t z(t,\theta)/x^2 & -t/x
+\end{pmatrix}
+\\
+&=
+2\frac tx - 2 \frac{t(t-1)}{x^2}
+= 2 \frac{t(x - t + 1)}{x^2}
+\end{align*}
+which can be negative, so it's wrong.
+Let's try again:
+\begin{align*}
+\|e_1\|^2
+&= 
+\biggl\|
+\begin{pmatrix}
+t/x & - z
+\\
+- \bar z & x
+\end{pmatrix}
+\begin{pmatrix}
+1 & 0
+\\
+0 & -t/x^2
+\end{pmatrix}
+\biggr\|^2
+\\
+&= \biggl\|
+\begin{pmatrix}
+t/x & tz/x^2
+\\
+-\bar z & -t/x
+\end{pmatrix}
+\biggr\|^2
+= 2 \frac{t^2}{x^2} + |z|^2 + \frac{t^2|z|^2}{x^4}
+\end{align*}
+and
+\begin{align*}
+\|e_2\|^2
+&= \biggl\|
+\begin{pmatrix}
+t/x & - z
+\\
+- \bar z & x
+\end{pmatrix}
+\begin{pmatrix}
+0 & \frac1{2\bar z}
+\\
+\frac1{2 z} & 1/x
+\end{pmatrix}
+\biggr\|^2
+\\
+&=
+\biggl\|
+\begin{pmatrix}
+-1/2 & t/2x\bar z
+\\
+x/2z & 1/2
+\end{pmatrix}
+\biggr\|^2
+= \frac12 + \frac{x^2}{4|z|^2} + \frac{t^2}{4x^2 |z|^2}
+\end{align*}
+and
+\begin{align*}
+\|e_3\|^2
+&= \biggl\|
+\begin{pmatrix}
+t/x & - z
+\\
+- \bar z & x
+\end{pmatrix}
+\begin{pmatrix}
+0 & i z
+\\
+-i \bar z & 0
+\end{pmatrix}
+\biggr\|^2
+\\
+&= \biggl\|
+\begin{pmatrix}
+-i|z|^2 & itz/x
+\\
+ix\bar z & -i|z|^2
+\end{pmatrix}
+\biggr\|^2
+= 2 |z|^4 + x^2 |z|^2 + \frac{t^2 |z|^2}{x^2}
+\end{align*}
+and
+\begin{align*}
+\<e_1, e_2\>
+&= \biggl\<
+\begin{pmatrix}
+t/x & tz/x^2
+\\
+-\bar z & -t/x
+\end{pmatrix},
+\begin{pmatrix}
+-1/2 & t/2x\bar z
+\\
+x/2z & 1/2
+\end{pmatrix}
+\biggr\>
+\\
+&= \frac12\biggl(
+-2\frac{t}{x} 
+- t
++ \frac{t^2}{x^3}
+\biggr)
+\end{align*}
+and
+\begin{align*}
+\<e_1, e_3\>
+&= \biggl\<
+\begin{pmatrix}
+t/x & tz/x^2
+\\
+-\bar z & -t/x
+\end{pmatrix},
+\begin{pmatrix}
+-i|z|^2 & itz/x
+\\
+ix\bar z & -i|z|^2
+\end{pmatrix}
+\biggr\>
+\\
+&=
+i \biggl(
+\frac{t^2 |z|^2}{x^3}
+- x |z|^2
+\biggr)
+\end{align*}
+and
+\begin{align*}
+\<e_2, e_3\>
+&= \biggl\<
+\begin{pmatrix}
+-1/2 & t/2x\bar z
+\\
+x/2z & 1/2
+\end{pmatrix}
+,
+\begin{pmatrix}
+-i|z|^2 & itz/x
+\\
+ix\bar z & -i|z|^2
+\end{pmatrix}
+\biggr\>
+\\
+&=
+\frac{i}{2}\biggl(
+x^2 + t^2 |z|^2
+\biggr)
+\end{align*}
+
+This looks sketchy.
+For one these are supposed to be real numbers.
+Also the volume of $K_1$ probably has infinite volume because otherwise we get a special Hermitian inner product on an abstract vector space.
+
+
+
+
+
+\section{19. February 2025}
+
+
+\p
+Thai--Trang--Huong \cite{thai2003families} extend Zalcman's lemma to manifold targets.
+These are some notes on their paper.
+
+They start by delightfully pointing out that Steven Krantz sucks.
+Nothing wrong with that.
+Then they move into some definitions.
+
+
+\begin{defi}
+A family $\cc F \subset \Hom(X,Y)$ of maps between complex spaces is \emph{normal} if $\cc F$ is relatively compact in $\Hom(X,Y)$ with the compact-open topology.
+\end{defi}
+
+
+\begin{defi}
+Let $X,Y$ be complex spaces and $\cc F \subset \Hom(X,Y)$.
+\begin{enumerate}
+\item
+A sequence $(f_j) \subset \cc F$ is \emph{compactly divergent} if for every compact set $K \subset X$ and compact set $L \subset Y$ there is a number $j_0 = j(K,L)$ such that $f_j(K) \cap L = \varnothing$ for all $j \geq j_0$.
+
+\item
+The family $\cc F$ is \emph{not compactly divergent} if $\cc F$ contains no compactly divergent subsequences.
+\end{enumerate}
+\end{defi}
+
+
+So a sequence is compactly divergent if the image of any compact set under it escapes to infinity.
+If $Y$ is compact then no sequence of functions with values in $Y$ is compactly divergent; no family is compactly divergent.
+
+They define a length function $E$ to be what looks like a continuous Finsler norm on $T_X$.
+These give a distance $d_E$ on $X$ that generates the topology on $X$.
+Their first big result is:
+
+
+\begin{theo}
+Let $\Omega \subset \CC^m$ and let $M$ be a complete complex Hermitian space.
+Let $\cc F \subset \Hom(\Omega, M)$.
+The family $\cc F$ is not normal if and only if there exist sequences $(p_j) \subset \Omega$ with $p_j \to p_0 \in \Omega$, $(f_j) \subset \cc F$, $(\rho_j) \subset \RR$ with $\rho_j > 0$ and $\rho_j \to 0$ such that
+\[
+g_j(\xi) = f_j(p_j + \rho_j \xi),
+\quad
+\xi \in \CC^m
+\]
+satisfies either:
+\begin{enumerate}
+\item
+The sequence $(g_j)$ is compactly divergent on $\CC^m$.
+
+\item
+The sequence $(g_j)$ converges uniformly on compact subsets to a nonconstant holomorphic map $g : \CC^m \to M$.
+\end{enumerate}
+\end{theo}
+
+I suppose each $g_j$ is only defined on some subset of $\CC^m$ that maps to $\Omega$ under an affine isomorphism.
+From where I'm sitting this theorem produces entire curves from nonnormal families.
+Maybe the converse is interesting as well.
+They prove a Marty criterion for the proof:
+
+
+\begin{lemm}
+Let $\Omega \subset \CC^m$ and $M$ be a complex space, and $\cc F \subset \Hom(\Omega, M)$.
+\begin{enumerate}
+\item
+If $\cc F$ is normal then for every length function $E$ on $M$ and each compact $K \subset \Omega$ there is a constant $C_K > 0$ such that
+\[
+E(f'(\xi)) \leq C_K \|\xi\|
+\]
+for every $z \in K$, $\xi \in T_{\CC^m,x}$ and $f \in \cc F$.
+
+\item
+If $M$ is a complete Hermitian space, $\cc F$ is not compactly divergent, and the above holds then $\cc F$ is normal.
+\end{enumerate}
+\end{lemm}
+
+
+If $M$ is compact and hyperbolic then does the condition on any length function hold?
+Does it hold for the Kobayashi metric?
+If $M$ is compact and hyperbolic then is $\Hom(D,M)$ normal?
+Yes: If it weren't we'd get an entire curve mapping into $M$.
+If $\Hom(D,M)$ is normal, then is $M$ hyperbolic?
+I think so; see Abate~\cite{abate1993characterization}, but you have to go back and not compactify already compact manifolds everywhere.
+
+They move on to prove some results linking hyperbolicity and normal families that seem difficult to use.
+They say things like a manifold $X$ is hyperbolic if and only if there exists a complex space $Y$ and a (uniformly) normal family $\cc F \subset \Hom(X,Y)$ that separates $X$ (such that each Brody limit for $\cc F$ is constant).
+
+I'm not entirely sure what these conditions mean, but if we're trying to prove that a given manifold is not hyperbolic these are tough to use directly.
+Given $X$ we'd have to consider every possible $Y$ and every family $\cc F \subset \Hom(X,Y)$.
+We could argue by contradiction and give ourselves $Y$ and $\cc F$, but what do we do with those?
+
+The upshot of the results above is that we don't necessarily have to use the Kobayashi metric to prove a manifold is not hyperbolic.
+If we can find a nonnormal family $\cc F \subset \Hom(D,X)$ then we get an entire curve into the manifold, and to prove nonnormality we can consider some convenient Finsler metric different from the Kobayashi one.
+
+
+
+
+\section{18. February 2025}
+
+
+\p
+The argument that $f : \CC \to X$ where $X$ is hyperbolic is constant goes like this:
+Such an $f$ defines a map $f_r : D \to X$ by $f_r(z) = f(rz)$ for any $r > 0$.
+By the Schwarz lemma we have
+\[
+\| \xi \|_{f_r^*h} \leq \| \xi \|_\omega
+\]
+on $D$, where $\xi = \partial / \partial t$.
+But $\| \xi \|_{f_r^*h} = r \| \xi \|_{f^*h}$ so this is only possible if $f^*h = 0$, which means $f$ is constant.
+
+Set 
+\[
+L(X,h,c)
+= \{ \xi \in T_X \mid H_h(\xi) \leq c \}
+\]
+and suppose $f : \CC \to X$ is holomorphic.
+For $c > 0$ we get an open set 
+\[
+U_c = \{ z \in D \mid \|f_*\xi\|_{h(z)} < c \}.
+\]
+These are indexed by $\RR$ and are increasing; if $c < c'$ then $U_c \subset U_{c'}$.
+We've assumed $X$ compact, so there are lower and upper bounds $m$ and $M$ in $\RR$ with $U_m = \varnothing$ and $U_M = D$.
+Set $f_r = f(zr)$ on $D$.
+Can't we apply the Schwarz lemma on any $U_c$ with $c < 0$ and conclude that $f$ must be constant on it?
+Then any potentially nonconstant $f : \CC \to X$ must take values in the part of $T_X$ where $h$ has nonnegative holomorphic sectional curvature.
+
+
+\p
+Pick $\xi \in T_{X,x}$ and look at
+\[
+A(\xi) = \biggl\{
+f \in \Hom(D,X) 
+\biggm|
+f(0) = x, f_*\frac{\partial}{\partial t} \in \CC \xi 
+\biggr\}.
+\]
+This is not empty because we can embed a very small multiple of $\xi$ in a chart around $x$.
+We have
+\[
+k(\xi) = \frac{\|\xi\|_h}{\displaystyle\sup_{f \in A(\xi)} \biggl\| f_*\frac{\partial}{\partial t} \biggr\|_h}.
+\]
+The set $A$ is really a subset of the set of maps $(\PP(T_D),\partial / \partial t) \to (\PP(T_{X}), \xi)$.
+I don't know if that matters.
+
+Pick some $c > 0$ and set $A(\xi,c) = \{ f \in A \mid \|f_*\eta\| \leq c \}$, where $\eta = \partial / \partial t$.
+We may assume there is $f \in A(\xi, c)$ such that $\|f_*\eta\| = c$.
+We would like $A(\xi,c)$ not be closed, that is, we would like there to be a sequence $(f_n)$ in $A(\xi,c)$ that tends to $f$ in $A(\xi)$ such that $f \not\in A(\xi,c)$.
+
+Since $X$ is compact then any subset $H \subset A(\xi)$ or $H \subset A(\xi,c)$ satisfies one of the conditions in Ascoli--\'Arzela: If $z \in D$ then the closure of $\{ f(z) \mid f \in H \}$ is closed in $X$, and therefore compact.
+
+
+\p
+If $h$ is any metric then the curvature of $ch$ is $1/c$ the one of $h$.
+In the proof of the Schwarz lemma we consider
+\[
+g(z) = \frac{\|f_*\eta\|_h^2}{\|\eta\|_{\omega/c}^2},
+\]
+which is a positive continuous function on $D$ that tends to $0$ as $|z| \to 1$.
+Its Laplacian at a point $z$ where $g(z) \not= 0$ is
+\[
+\Delta g(z)
+= H(f_*\eta) \, \|f_*\eta\|^4_h + c \, \|\eta\|^4_\omega.
+\]
+When $H(f_*\eta) \geq 0$ on $D$ this is then subharmonic on $D$ for any $c > 0$.
+But a subharmonic function obeys the maximum principle, so $g = 0$, which means $f_*$ is constant.
+That's not quite right, because we can definitely map some disks into $\PP^n$.
+
+In fact, consider the inclusion $f : D \to \CC$ with the flat metric.
+Then $\|f_*\eta\|^2_h = 1$ on $D$, while
+\[
+\|\eta\|^2_{\omega} = \frac{1}{(1-|z|^2)^2}
+\]
+so $g(z) = (1 - |z|^2)^2$.
+This is positive on $D$ and tends to $0$ as $|z| \to 1$ but is superharmonic, so there's no problem because the minima are achieved on the boundary.
+I think I just have a sign error above and $g$ should be superharmonic.
+
+
+\p
+The Zalcman lemma depends on Marty's criterion:
+
+
+\begin{theo}
+A family of functions $\cc F$ on $U \subset \CC$ is normal if and only if for each compact $K \subset U$ there exists a constant $M(K) > 0$ such that
+\[
+\|f'\|_{\omega_{\textrm{FS}}} \leq M(K)
+\]
+on $K$ for all $f \in \cc F$.
+\end{theo}
+
+They don't say the Fubini--Study metric, but that is what it is.
+There is also a version for functions on $U \subset \CC^n$ but the connection to the Fubini--Study metric is less clear.
+
+
+
+\begin{proof}
+Suppose first the condition is satisfied.
+We will show $\cc F$ is normal around any given point, which implies the family is normal.
+Fix $z_0 \in U$ and let $r > 0$ be such that
+\[
+K := \{ z \in \CC \mid |z - z_0| \leq r \} \subset U.
+\]
+Let $\gamma : [0,1] \to K$ be the path $\gamma(t) = z + t(w-z)$ from $z$ to $w$.
+Then
+\[
+d_{\textrm{FS}}(f(z), f(w))
+\leq \int_{\gamma} \|f'(\gamma(t))\|_{\omega_{\mathrm{FS}}} dt
+\leq M(K) \, |z-w|,
+\]
+so the family is equicontinuous on $K$.
+By \'Arzela--Ascoli the family is normal.
+
+Suppose now that the family is normal.
+...
+\end{proof}
+
+
+Can we get directly to hyperbolicity from normal families from a bound on the holomorphic sectional curvature?
+The Schwarz lemma says that if the HSC is bounded away from $0$ then $\|f_*\eta\|_h \leq \|\eta\|_{\omega} = 1$ at $0$, so
+\[
+k(\xi)
+=
+\frac{\|\xi\|_h}{\displaystyle\sup_{f \in A(\xi)} \| f_*\eta \|_h}
+\geq \|\xi\|_h
+> 0
+\]
+when $\xi \not= 0$.
+So does normality of $A(\xi)$ imply hyperbolicity?
+
+
+
+\section{17. February 2025}
+
+
+\p
+Let's prove the Schwarz lemma:
+
+\begin{theo}
+Let $f : D \to D$ be a holomorphic map with $f(0) = 0$.
+Then $f'(0) \leq 1$ with equality if and only if $f$ is linear.
+\end{theo}
+
+\begin{proof}
+Define
+\[
+g(z) = \begin{cases}
+f(z)/z & z \not= 0,
+\\
+f'(0) & z = 0.
+\end{cases}
+\]
+This is a holomorphic function on $D$.
+If $0 < r < 1$ then $|g(z)| = |f(z)| / |z| \leq 1/r$ on $|z| = r$.
+Since $g$ is holomorphic we must have $|g(z)| \leq 1/r \to 1$ by the maximum principle, so $f'(0) = g(0) \leq 1$.
+If we have equality then $g$ is constant, so $f$ is linear.
+Conversely, the result is clear if $f$ is linear.
+\end{proof}
+
+
+The Schwarz--Pick lemma follows by composing with M\"obius transformations and considering the Poincar\'e metric.
+
+
+
+
+\p
+Let's prove Ahlfors' version of the Schwarz lemma:
+
+
+\begin{theo}
+Let $f : D \to X$ be a holomorphic map from the unit disk to a Riemann surface.
+If $S$ admits a Hermitian metric with curvature $R \leq -c < 0$, then
+\[
+f^*h \leq \frac{2}{c} \omega,
+\]
+where $\omega$ is the Poincar\'e metric on $D$.
+\end{theo}
+
+\begin{proof}
+Let $0 < r < 1$ and let $\omega_r = (2/c) \omega(z/r)$, so $\omega_r$ is a metric of constant curvature $-c$ on $D(0,r)$.
+Set
+\[
+g : D(0,r) \to \RR,
+\quad
+z \mapsto \frac{f^*h(z)}{\omega_r(z)}.
+\]
+Then $g$ is continuous and positive.
+Since $D(0,r) \subset D$ is relatively compact then $f^*h(z)$ is bounded from above on $D(0,r)$ while $\omega_r(z) \to \infty$ as $r \to 1$, so $g \to 0$ as $|z| \to 1$.
+Therefore $g$ attains a maximum at a point $z_0 \in D$.
+
+If $g(z_0) = 0$ we are done, so suppose $g(z_0) > 0$.
+At $z_0$ we then have
+\[
+0 \leq 
+i\partial\bar\partial \log g
+= f^*R \, h(z_0)^2 + c \, \omega(z_0)^2
+\leq c\bigl( \omega(z_0)^2 - h(z_0)^2 \bigr)
+\]
+which gives what we wanted.
+\end{proof}
+
+This needs to be rewritten to be less confusing.
+It's not helpful to consider metrics on a curve to be positive functions.
+
+
+\p
+Let's prove a baby version of Yau's Schwarz lemma:
+
+
+\begin{prop}
+Let $f : D \to X$ be a holomorphic function.
+Suppose $X$ has a metric $h$ such that $H(f_*\frac{\partial}{\partial t}) \leq -c < 0$ on $D$.
+Then
+\[
+f^*h \leq \frac{2}{c} \omega,
+\]
+where $\omega$ is the Poincar\'e metric on $D$.
+\end{prop}
+
+\begin{proof}
+Set $\xi = \frac{\partial}{\partial t}$ and 
+\[
+g : D \to \RR,
+\quad
+z \mapsto \frac{f^*h_z(\xi,\ov\xi)}{\omega_z(\xi,\ov\xi)},
+\]
+where $\omega$ is the Poincar\'e metric on $D$.
+If $g$ attains a maximum at $z_0$, then taking the Laplacian we get
+\[
+0 \geq \Delta \log g
+= - f^*H(\xi) \, \|\xi\|_h^4 + 2 \|\xi\|_\omega^4
+\geq 2 \|\xi\|_\omega^4 - c \|\xi\|_h^4 
+\]
+so $\|\xi\|_h \leq \frac{2}{c} \|\xi\|_\omega$.
+
+However, the maximum may not be reached anywhere, and could be $\infty$.
+Yau's generalized maximum principle says that on a complete Riemannian manifold with Ricci curvature bounded from below, and a smooth function $v$ bounded from below, then for any $\eps > 0$ there exists $x$ such that
+\[
+|\nabla v|^2 < \eps,
+\quad
+\Delta v > - \eps,
+\quad
+v < \inf v - \eps
+\]
+at the point $x$.
+This applies to $D$ and $g$.
+Let's apply this to $v = F(g) = (g + a)^{-1/2}$, where $a$ is a constant (so $F(z) = (z + a)^{-1/2}$.
+Then
+\[
+F' = -\frac12 (z+a)^{-3/2}
+= -\frac12 F^3,
+\quad
+F'' = -\frac12 3 (F') F^2
+= \frac34 F^5
+\]
+and
+\[
+\Delta v
+= F' \Delta u + F'' |\nabla u|^2
+\]
+\end{proof}
+
+If we write
+\[
+L(X,h,c)
+= \{ \xi \in T_X \mid H_h(\xi) \leq c \}
+\]
+then this says that the conclusion of the Schwarz lemma holds on any $L(X,h,-c) \subset T_X$.
+We can then argue as before and conclude that any holomorphic map $f : \CC \to X$ such that $f_* T_\CC \subset L(X,h,-c)$ is constant.
+
+
+
+Without having $H(\xi) \leq -c < 0$ we can argue as before but only get
+\[
+0 \leq f^*H(\xi) \, \|\xi\|_h^4 + |c| \, \|\xi\|_\omega^4.
+\]
+If $f^*H(\xi) \geq 0$ this doesn't give any information, it's just true.
+
+
+
+
+
 \section{13. February 2025}
 
 
+\p
 If $X$ is a compact complex manifold with a Hermitian metric $\omega$ and $f : D \to X$ is a holomorphic function we set
 \[
-n(f) = \int_{D} \frac{\|f'(z)\|^2}{(1-|z|^2)^2} d\lambda(z).
+n(f) = \int_{D} \frac{\|f'(z)\|^2_\omega}{(1-|z|^2)^2} d\lambda(z).
 \]
 We then define
 \[
 A = \biggl\{
 f : D \to X
 \Bigm|
-\int_{D} \frac{\|f'(z)\|^2}{(1-|z|^2)^2} d\lambda(z) < \infty
+\int_{D} \frac{\|f'(z)\|^2_\omega}{(1-|z|^2)^2} d\lambda(z) < \infty
 \biggr\}.
 \]
+Is this a subspace of $\Hom(D,X)$ that's modeled on a Banach space?
+What if we take a general complete hyperbolic manifold $Y$ and consider the equivalent subspace of functions $Y \to X$?
+
+The upshot of taking $X$ compact is that the compact-open topology becomes metrizable, at least if $Y$ has an exhaustion by compact sets (like $D$ does).
+I'm hoping that $\Hom(D,X)$ or $A$ becomes an infinite-dimensional manifold with nice properties, that is, that the evaluation map
+\[
+D \times \Hom(D,X) \to X
+\]
+is holomorphic and the tangent space at $f$ is $H^0(D, f^*T_X)$ (at least for $\Hom(D,X)$, we would probably have a subspace of that for $A$).
+
+
+If $U \subset X$ then $\Hom(D,U) \subset \Hom(D,X)$.
+We could look at
+\[
+A(K,U)
+= \{ f \in A \mid f(K) \subset U \}
+\]
+for compact $K \subset D$ and open $U \subset X$.
+Could take $K = \ov{D(t,r)}$ for $t \in D$ and $r > 0$ and $U$ charts?
+Those are at least subsets of $\Hom(\ov{D(t,r)}, \CC^n)$.
+Not subspaces, though, since $\lambda f(K) \not\subset U$ for $\lambda$ large enough.
+But then again they're not supposed to be, they're just supposed to be open subsets.
+
+
+
+
+
+\p
+I think we can use deformation arguments to prove that the Kobayashi distance degenerates on K3 surfaces (and the hyperk\"ahler manifolds constructed from them via Beauville).
+In the Santa Cruz lectures Demailly proves defines the infinitesimal Kobayashi metric for a directed manifold $(X,V)$ and proves:
+
+
+\begin{prop}
+The infinitesimal Kobayashi metric is upper semicontinuous on the total space of $V$ on a directed manifold $(X,V)$.
+\end{prop}
+
+Being upper semicontinuous means that $\lim_{t \to t_0} f(t)$ can jump down.
+In particular, an upper bound on $f$ holds in the limit.
+One immediate corollary is that if the Kobayashi metric degenerates on a dense set of $X$ then it degenerates on all of $X$.
+Another is:
+
+\begin{coro}
+Let $\pi : X \to S$ be a family of complex manifolds.
+If there is a sequence $X_\nu \to X_0$ such that the Kobayashi metric degenerates on $X_\nu$ for all $\nu$, then it degenerates on $X_0$.
+\end{coro}
+
+
+
+\begin{prop}
+The infinitesimal Kobayashi metric is degenerate on a K3 surface.
+\end{prop}
+
+\begin{proof}
+The metric degenerates on any complex torus $X$, since there are holomorphic maps $f : \CC \to X$ such that $f'(0) = \xi$ for any $\xi \in T_{X,x}$.
+Let $S$ be a Kummer surface constructed from a torus $X$, so there is a diagram
+\[
+\begin{tikzcd}
+& S \ar[d,"\nu"]
+\\
+X \ar[r,"q"] & X / \ZZ_2
+\end{tikzcd}
+\]
+where $\nu : S \to X/\ZZ_2$ is the blowup of the 16 singular points.
+
+If $x \in S$ is on one of the 16 exceptional divisors there is clearly a holomorphic map $f : \CC \to S$ such that $f'(0) = \xi \in T_{S,x}$ for any given tangent vector.
+If $x \in S$ is not in any of the exceptional divisors then there is a neighborhood $U$ of one of the points in $q^{-1}(\nu(x))$ and a neighborhood $x \in V \subset S$ such that $g := \nu^{-1}q : U \to V$ is biholomorphic.
+Given a $\xi \in T_{S,x}$ we can find a holomorphic map $f : \CC \to X$ such that $g_* f'(0) = \xi$.
+The induced holomorphic map $qf : \CC \to X/\ZZ_2$ then lifts to a map $\hat f : \CC \to S$ that satisfies ${\hat f}'(0) = \xi$.
+
+Therefore the Kobayashi metric is degenerate on any Kummer surface.
+But those are dense in the coarse moduli space of K3 surfaces, so the Kobayashi metric is degenerate on any K3 surface.
+\end{proof}
+
+I have to check that $f : \CC \to X/\ZZ_2$ really lifts to $S$, but I think that is true.
+Similar arguments should then show that Beauville's hyperk\"ahler manifolds have degenerate Kobayashi metric.
+
+
+
+\begin{prop}
+Let $U \subset \CC$ be open, $X$ be a complex manifold, and $f : U \to X$ a holomorphic map.
+Write $f(0) = x$ and let $\nu : \widehat X \to X$ be the blowup of $X$ at $x$.
+If $f'(x) \not= 0$ for all $x \in f^{-1}(0)$ then $f$ extends to a holomorphic map $U \to \widehat X$.
+\end{prop}
+
+\begin{proof}
+We can reduce to the local problem where $X = V \subset \CC^n$ is a neighborhood of $0$, $x = 0$ and $f(0) = 0$.
+The blowup of $V$ at $0$ is the space
+\[
+\{ (x, [y]) \in V \times \PP^{n-1}
+\mid x \in \CC y
+\}.
+\]
+By hypothesis $f'(0) = \xi \not= 0$, so we define $h : U \to \widehat X$ by $h(z) = f(z)$ if $z \not= 0$ and $h(0) = (0, [\xi])$.
+This is holomorphic outside of $0$.
+Let $\xi = (v_1, \ldots, v_n)$.
+A local chart for $\PP^{n-1}$ is $V_j = \{ \xi \in \CC^{n-1} \mid \xi_j \not= 0 \}$ which maps to $W_j = \{(\xi_1, \ldots, \hat \xi_{j}, \ldots, \xi_n)\} = \CC^{n-1}$.
+The blowup is locally
+\[
+\{ 
+(x,\xi) \in V \times V_j
+\mid
+x_l \xi_k = x_k \xi_l
+\}.
+\]
+If $v_j \not= 0$ then $\xi \in V_j$.
+The map $f$ can be written as $f = (f_1, \ldots, f_n)$, where $f_j'(0) \not=0$.
+We define
+\[
+g: U \to V \times V_j,
+\quad
+x \mapsto (f(x) ; f_1'/f_j'(x), \ldots, \hat f_j'/f_j'(x), \ldots, f_n'/f_j'(x)).
+\]
+Have to map $t \in U$ to $(f(t), [f(t)])$ when $t \not= 0$.
+\end{proof}
+
+I'm struggling a bit with this but it should follow from Lemma~31.32.3 in the Stacks Project\footnote{\href{https://stacks.math.columbia.edu/tag/0805}{Stack.}} because the blowup of $U$ at $f^{-1}(0)$ is just $U$ because it has dimension one.
+
+We can probably avoid this blowup argument.
+If $y \in S$ is outside of the exceptional divisors we look at $x \in \CC^2$ that maps to it.
+The set $q^{-1}(Z)$ of the preimages of the singular points of $X/\ZZ_2$ is discrete, so the set of $\xi \in T_{\CC^2,x}$ that lie on a line that includes one of those points is countable.
+For any other $\xi$ we can define a map $f : \CC \to \CC^2$ such that $f'(0) = \xi$ that will not hit any of these points, and will then define a map $g : \CC \to S$.
+The images of the tangent vectors in $T_{S,y}$ we can get this way will be dense, so we conclude.
+
+Even so it's probably good to have the blowup argument for Beauville's manifolds.
+
+
+
+\p
+What happens on Calabi--Yau manifolds?
+Suppose $X$ is Calabi--Yau and $f : \CC \to X$ is nontrivial.
+If $\sigma$ is a holomorphic volume form on $X$ then $f' \cup \sigma$ is a holomorphic $(n-1)$-form on the image of $f$.
+But that doesn't really tell us anything.
+
+
+
+\p
+If $f : D(0,r) \to X$ is a map then $g : D \to X$ defined by $g(z) = f(rz)$ is a map and $g'(z) = r f'(z)$.
+Embedding a large disk is the same as embedding a large multiple of a tangent vector at a point.
+Royden proves that given $f : D \to X$ there exists $g \in \Hom(D,X)$ with
+\[
+\sup_{z \in D} |g'(z)|_\omega (1 - |z|^2) = |f'(0)|_\omega.
+\]
+He says that the subset of $\Hom(D,X)$ of functions $g$ that satisfy
+\[
+\sup_{z \in D} |g'(z)|_\omega (1 - |z|^2) < \infty 
+\]
+is easier to work with than all of $\Hom(D,X)$; in particular for extracting normal families of maps.
+He shows this subset (with smooth functions) is relatively compact in $\cc C^\infty(D,X)$ with the compact-open topology.
+I think we could take holomorphic functions as well, his argument should work fine.
+
 
 
 
 \section{12. February 2025}
 
 
+\p
 I'm not sure $\Hom(D,X)$ is a manifold.
 Take $X = \PP^1$ for example.
 We have $\CC \subset \PP^1$ so $\cc O_{\CC}(D) = \Hom(D,\CC) \subset \Hom(D,\PP^1)$.
@@ -185,6 +3874,7 @@ We of course have the flat metric on $D$, and no large curve there.
 
 \section{11. February 2025}
 
+\p
 Demailly defined algebraic hyperbolicity once:
 
 A projective variety $X$ is \emph{algebraically hyperbolic} if there exists an ample bundle $L \to X$ and $\eps > 0$ such that for every curve $C$ and nonconstant $f : C \to X$ we have
@@ -392,6 +4082,7 @@ I don't think that's a Banach space, just a Montel space.
 
 \section{8. February 2025}
 
+\p
 Justifying some stuff from the other day:
 
 Let $U = U_1$ be the open set $y \not= 0$ in $\PP^1$.
@@ -446,6 +4137,7 @@ What are $d_2^{0,1} : E_2^{0,1} \to E_2^{2,0}$ and $d_2^{0,2} : E_2^{0,2} \to E_
 
 \section{6. February 2025}
 
+\p
 Can we calculate the cohomology of the Hopf surface with the Leray--Serre spectral sequence?
 
 The Hopf surface is a compact complex surface with a holomorphic submersion $f : S \to \PP^1$ whose fibers are an elliptic curve $E$.
@@ -653,6 +4345,7 @@ S \ar[r,"f"] &
 \section{11. January 2025}
 
 
+\p
 Somewhere way below, or somewhere in my notes, I said I thought someone suspected that positive holomorphic sectional curvature implied pseudoeffective tangent bundle.
 Why do the obvious things to do not work?
 
@@ -668,6 +4361,7 @@ Locally we have $T_{X|U} \cong U \times \kk C^n$ so $\kk P(T_{X|U}) \cong U \tim
 
 \section{3. January 2025}
 
+\p
 Reynir told me about a problem I remember as this (may be remembering this wrong):
 
 Define a binary operation $\cdot$ on the nonnegative reals by letting $x \cdot y$ be the nonnegative real such that $x, y, x \cdot y$ are the side lengths of a right-angled triangle.
@@ -714,8 +4408,8 @@ for most $x,y,z$ so we don't get a ring with this as multiplication.
 We do have $x \cdot 0 = x$, so there is a neutral element.
 Since the operation is commutative we should actually treat it as addition, not multiplication.
 
+
 \bibliographystyle{alpha}
 \bibliography{main}
-
 
 \end{document}

@@ -1,0 +1,1215 @@
+\documentclass[10pt,leqno]{amsart}
+
+\title{Speedrunning the insolvability of the quintic}
+\author{Gunnar \TH\'or Magn\'usson}
+
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage{bookmark}
+\usepackage[capitalize,noabbrev]{cleveref}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{tikz-cd}
+
+\newtheorem{theo}{Theorem}
+\newtheorem*{thab}{Abel's theorem}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{lemm}[theo]{Lemma}
+\newtheorem{coro}[theo]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defi}[theo]{Definition}
+\newtheorem{exam}[theo]{Example}
+
+\newcounter{para}
+\def\p{%
+\medskip%
+\noindent%
+\stepcounter{para}%
+\textbf{\S\thepara}\quad
+}
+
+\def\NN{\mathbf{N}}
+\def\ZZ{\mathbf{Z}}
+\def\QQ{\mathbf{Q}}
+\def\RR{\mathbf{R}}
+\def\CC{\mathbf{C}}
+\def\PP{\mathbf{P}}
+\def\cc#1{\mathcal{#1}}
+
+\DeclareMathOperator{\ev}{ev}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Fix}{Fix}
+
+\def\ext#1#2{{#2}/{#1}}
+\def\dg#1#2{[{#2}:{#1}]}
+
+\begin{document}
+
+
+\begin{abstract}
+Abel and Ruffini proved that there is no formula for the roots of the general polynomial equation in terms of its coefficients.
+This is known as the insolvability of the quintic, in contrast to the solvability of the linear, quadric, cubic and quartic equations.
+In this note we develop the minimum amount of Galois theory needed to follow Galois' proof of this result.
+\end{abstract}
+
+
+\maketitle
+
+
+
+
+\section{Field theory}
+
+\p
+In this note we will work with fields of characteristic zero.
+The classical question of the solvability of equations refers to equations defined over the field of rational numbers $\QQ$, so we are nobly sticking to the field's roots.
+Less nobly, this will let us avoid some technical points on separability that only come up for fields of finite characteristic.
+We will almost always have in mind a \emph{number field} $F$, which is a finite extension $\QQ \subset F \subset \CC$ of the rational numbers.
+This setting would also let us speak of function fields, like finite extensions $F / \CC(X)$, but to do them justice we would have to bring in analysis, complex geometry, and topology that are a bit of a distraction to our goal.
+The interested reader could have a look at Arnold's classic and its descendents.
+There are many, many books on Galois theory over arbitrary fields (most of the books, in fact), but Artin's old monograph is short and still largely relevant.
+
+\p
+The subject of this note are equations defined over a given field $F$.
+By this we mean an equation like $p(X) = 0$ where $p$ is a polynomial with coefficients in the given field.
+Each polynomial $p \in F[X]$ defines a function on the field by evaluation; if $p(X) = \sum_{j=0}^n a_j X^j$ is our polynomial and $x \in F$ we denote by $p(x)$ the element $\sum_{j=0}^n a_j x^j$.
+We are looking for elements $r$ of the field such that $p(r) = 0$, called the \emph{roots} of the equation.
+As it turns out it is quite easy to show that such elements always exist, if we're willing to make our field a little bigger.
+But we want more: We would also like there to be some way of constructing the roots from the polynomial.
+
+\p
+A first classification of equations is by their degree, which is defined as the degree of the corresponding polynomial.
+An equation of degree one is then of the form $ax + b = 0$, where $a,b$ are in the field $F$ and $a\not= 0$.
+This is solvable over any field and we find the root $x = -b/a$.
+
+Next up are equations of degree two.
+These look like $ax^2 + bx + c = 0$, where $a \not= 0$.
+First factor out $a$ to get $a(x^2 + b/a x + c/a) = 0$.
+This shows we can assume our equation is monic, that is, looks like $x^2 + ax + b = 0$.
+We can get rid of the $ax$ term by completing the square; we have
+\[
+(x + \tfrac12 a)^2 + b - \tfrac14 a^2
+= x^2 + ax + b
+\]
+so the equation can be solved if and only if the element $b - a^2/4$ has a square root in $F$.
+If it does we get the two solutions
+\[
+\tfrac12 a + \sqrt{b - \tfrac14 a^2}
+\quad\text{and}\quad
+\tfrac12 a - \sqrt{b - \tfrac14 a^2}.
+\]
+This may or may not happen; as the reader remembers we can solve the equation $x^2 - 1$ over $\QQ$ but not the equation $x^2 + 1 = 0$, which we can only solve over $\QQ(i)$.
+
+Equations of degrees three and four can also be solved in similar ways, assuming the right elements in the field have the right roots.
+Solving cubic equations was a highly competitive endeavour in the 1500s; solving quartic equations was a more academic exercise in the 1700s.
+Finding similar solutions to quintic equations went so poorly that people began to suspect it was impossible, which Abel and Ruffini finally confirmed in the early 1800s, and Galois explained in general somewhat later.
+
+\p
+As the example $x^2 + 1 = 0$ shows we can't hope that every equation has a solution in our field.
+Our approach to the problem will then be to split it in two:
+First find a bigger field where the equation has a solution, and second see when those solutions can be expressed in terms of the coefficients of the original equation.
+The first of these is thankfully rather easy.
+
+
+
+\begin{defi}
+Let $p$ be a polynomial over a field $F$.
+We say $p$ \emph{splits} if $p$ can be written as a product of linear polynomials with coefficients in $F$.
+\end{defi}
+
+
+Not every polynomial over a field splits; consider once more $p(X) = X^2 + 1$ over $\QQ$.
+As we noted above, it does however split over the slightly larger field $\QQ(i)$ as $X^2 + 1 = (X + i)(X - i)$.
+Because of the fundamental theorem of algebra, any polynomial with coefficients in $\CC$ (or one of its subfields) splits over $\CC$.
+One problem with this is that $\CC$ is a rather large extension of $\QQ$, and a given polynomial splits over an infinity of subfields of $\CC$.
+We'd like to be a little more precise than that.
+
+
+
+\begin{defi}
+A \emph{splitting field} of a polynomial $p$ is a field extension $\ext F E$ such that $p$ splits over $E$ and there is no intermediate field $F \subset K \subset E$ such that $p$ splits over $K$.
+\end{defi}
+
+
+So $\QQ$ is a splitting field for $X^2 - 5X + 6$ but not for $X^2 + 1$.
+But $\CC$ is also not a splitting field for $X^2 + 1$; that would be $\QQ(i)$.
+
+
+\begin{prop}
+Let $p$ be a polynomial defined over $F$.
+Then there exists a splitting field $\ext F E$ of $p$.
+\end{prop}
+
+\begin{proof}
+We will prove the existence of a splitting field by induction on the degree of $p$.
+If $p$ has degree one it can be written as $a_1X + a_0$, and this has the root $-a_0/a_1$ in $F$ itself, which is then a splitting field of $p$.
+
+Suppose that every polynomial of degree less than $n$ has a splitting field over $F$.
+Factor the polynomial $p = \prod_{j=1}^n p_j$ into irreducible components $p_j$.
+Since $p_1$ is irreducible the quotient $F_1 := F[X] / (p_1)$ is a finite extension of $F$, and in it we have $p_1([X]) = 0$.
+We can therefore write $p(X) = (X - \alpha)q(X)$ over $F_1$, where $q$ is defined over $F_1$ and $\deg q = n-1$.
+By hypothesis there exists a splitting field $\ext F E_1$ of $q$, but then $p$ splits over $E$ as well.
+
+Suppose $F \subset K \subset E$ is some intermediate field.
+If $F_1 \subset K$ then $q$ does not split over $K$ by hypothesis.
+Otherwise $p$ cannot split over $K$ because $\alpha$ is not in $K$.
+Either way $p$ does not split over $K$, so $E$ is a splitting field for $p$.
+\end{proof}
+
+
+The above construction involved some choices; we had to order the irreducible factors to construct our tower of fields.
+Different choices will generally result in different field extensions and thus different splitting fields.
+However splitting fields are as good as unique as they are always isomorphic to each other.
+
+
+\begin{prop}
+Let $p$ be a polynomial over $F$ and $E$ and $E'$ two splitting fields of $p$.
+Then there is an isomorphism $E \to E'$ that fixes the field $F$.
+\end{prop}
+
+\begin{proof}
+Let $\alpha_1,\ldots,\alpha_n$ be the roots of $p$ in $E$.
+Then $p$ splits over the subfield $F(\alpha_1,\ldots,\alpha_n) \subset E$, so the two must be equal.
+If $\beta_1,\ldots,\beta_n$ are the roots of $p$ in $E'$ we similarly see that $F(\beta_1,\ldots,\beta_n) = E'$.
+We then define a morphism $E \to E'$ by $\alpha_j \mapsto \beta_j$.
+It fixes $F$, is a field morphism, and clearly has an inverse.
+\end{proof}
+
+
+
+\p
+Suppose $z_1,\ldots,z_n \in \CC$ and $F := \QQ(z_1, \ldots, z_n)$ is a finite extension of $\QQ$.
+Then we can generate up to $n!$ automorphisms of $F/\QQ$ by letting $\sigma \in S_n$ act by $\sigma \cdot z_j = z_{\sigma(j)}$.
+If $F$ is the splitting field of a polynomial $p$ and the $z_j$ are its roots, then these automorphisms do not change the polynomial.
+These automorphisms form a subgroup of all automorphisms of $E$ and we are going to investigate it, how it depends on the fields, and the polynomial when we have one.
+
+
+\begin{defi}
+If $\ext F E$ is a field extension then $\Aut \ext F E$ is the group of automorphisms $E \to E$ that fix the subfield $F$.
+\end{defi}
+
+It's clear this is actually a group and always contains the identity map, so it is nonempty.
+
+\begin{prop}
+If $\ext F E$ is a finite extension then $|\!\Aut \ext F E| \leq [E:F]$.
+\end{prop}
+
+\begin{proof}
+Let $x_1, \ldots, x_n$ be a basis of $E$ over $F$.
+If $\sigma \in \Aut \ext F E$ then $\sigma$ is determined by its values on $x_j$.
+\end{proof}
+
+
+Suppose we have a tower $F \subset K \subset E$ of extensions.
+Then we have three extensions $\ext F E$, $K/F$ and $E/K$ and three groups $\Aut \ext F E$, $\Aut K/F$ and $\Aut E/K$.
+Are they at all related to each other?
+
+Suppose also we have a subgroup $H \subset \Aut \ext F E$.
+Then we get a subfield
+\[
+F \subset E^H 
+:= \{ x \in E \mid \text{$\sigma(x) = x$ for all $\sigma \in H$} \}
+\subset E.
+\]
+Here $E^H$ certainly contains $F$ and is indeed a field:
+The set of fixed points of a linear automorphism is a subspace, and if $x \in E^H$ then $1 = \sigma(1) = \sigma(xx^{-1}) = \sigma(x) \sigma(x^{-1}) = x \sigma(x^{-1})$, so $\sigma(x^{-1}) = x^{-1}$.
+
+
+\begin{prop}
+If $H \subset \Aut \ext F E$ is finite then
+\[
+[E : E^H] \leq |H|.
+\]
+\end{prop}
+
+\begin{proof}
+Let $\alpha_1, \ldots, \alpha_n$ be a basis of $E$ over $E^H$.
+Also let $H = \{\sigma_1, \ldots, \sigma_m\}$.
+We can then define a $E$-linear morphism
+\[
+f : E^n \longrightarrow E^m,
+\quad
+(x_1,\ldots,x_n) \mapsto \biggl(
+\sum_{j=1}^n x_j \sigma_1(\alpha_j),
+\ldots,
+\sum_{j=1}^n x_j \sigma_m(\alpha_j)
+\biggr).
+\]
+Any $\sigma \in H$ acts componentwise on $E^n$ and $E^m$.
+Then
+\begin{align*}
+f(\sigma(x))
+&= \biggl(
+\sum_{j=1}^n \sigma(x_j) \sigma_1(\alpha_j),
+\ldots,
+\sum_{j=1}^n \sigma(x_j) \sigma_m(\alpha_j)
+\biggr)
+\\
+&= \sigma \biggl(
+\sum_{j=1}^n x_j \sigma^{-1}\sigma_1(\alpha_j),
+\ldots,
+\sum_{j=1}^n x_j \sigma^{-1}\sigma_m(\alpha_j)
+\biggr)
+= \sigma(\tau(f(x))),
+\end{align*}
+where $\tau$ is a permutation of $(1, \ldots, m)$ acting on $E^m$.
+If $x \in \Ker f$ we then see that $\sigma(x) \in \Ker f$.
+
+If $n > m$ then there is an $x\not=0$ in $\Ker f$.
+Let $x$ be such an element that has the fewest possible nonzero elements.
+If $x_j \not= 0$ we may divide by it and assume that $x_j = 1 \in E^H$.
+Suppose now that $x_k \not\in E^H$.
+Then there is a $\sigma \in H$ such that $\sigma(x_{k}) \not= x_{k}$.
+Then $x - \sigma(x) \in \Ker f$ is nonzero because $x_k - \sigma(x_k) \not= 0$, but has fewer nonzero elements than $x$ because $\sigma(1) = 1$.
+This is a contradiction, so $x_k \in E^H$ for all $k$.
+If $\sigma_j$ is the identity element of $H$ we then see that
+\[
+\sum_{j=1}^n x_j \alpha_j = 0
+\]
+is a nontrivial linear dependence between the $\alpha_j$, which contradicts them forming a basis.
+Therefore $n \leq m$.
+\end{proof}
+
+
+If we work in characteristic zero we can finish the proof in a different way:
+If $n > m$ there is an $x\not= 0$ in $\Ker f$.
+If $x_j \not= 0$ then $x / x_j \in \Ker f$ has $1$ in the $j$-th position.
+By the above $\sigma(x) \in \Ker f$ for any $\sigma \in H$ so $\sum_{\sigma \in H} \sigma(x) \in \Ker f$.
+But that sum is fixed by $H$ so it is in $E^H$, and is not zero because its $j$-th element is~$|H|$.%
+
+This fails in positive characteristic because $|H|$ could be a multiple of the characteristic.
+
+
+\begin{coro}
+If $G$ is a finite group of automorphisms of a field $E$, then $G = \Aut E/E^G$.
+\end{coro}
+
+\begin{proof}
+Certainly $G \subset \Aut E/E^G$ so
+\[
+[E : E^G]
+\leq |G|
+\leq |\!\Aut E/E^G|
+\leq [E : E^G].
+\qedhere
+\]
+\end{proof}
+
+
+
+\begin{prop}
+If $F \subset K \subset E$ then $\Aut E/K \subset \Aut \ext F E$.
+\end{prop}
+
+\begin{proof}
+If $\sigma$ is an automorphism of $E$ that fixes $K$, then it also fixes $F \subset K$.
+\end{proof}
+
+
+If $F \subset K \subset E$ then $\Aut E/K \subset \Aut \ext F E$ and we can look at the field $E^{\Aut E/K}$.
+Where does it fit into our tower of fields?
+If $x \in K$ and $\sigma \in \Aut E/K$ then $\sigma(x) = x$, so certainly $K \subset E^{\Aut E/K}$.
+
+
+\begin{defi}
+An extension $\ext F E$ is \emph{normal} if $F = E^{\Aut \ext F E}$.
+\end{defi}
+
+
+\begin{prop}
+If $F \subset K \subset E$ and $\ext F E$ is normal, then $E/K$ is normal.
+\end{prop}
+
+
+
+Question: When does $K = E^{\Aut E/K}$?
+
+Suppose that $K \not\subset E^{\Aut E/K}$.
+Then there exists $x \in E \setminus K$ such that $\sigma(x) = x$ for all $\sigma \in \Aut E/K$.
+
+
+Question: When is $\Aut E/K \subset \Aut \ext F E$ normal?
+
+
+Since $\Aut E/K \subset \Aut \ext F E$ it makes sense to ask when this is a normal subgroup.
+Let $\sigma \in \Aut E/K$ and $\tau \in \Aut \ext F E$ and consider $\tau^{-1}\sigma\tau$, which is a priori only in $\Aut \ext F E$.
+Suppose it is in $\Aut E/K$.
+For $x \in K$ we have
+\(
+\tau^{-1}\sigma\tau(x) = x
+\)
+if and only if $\sigma\tau(x) = \tau(x)$, so we must have $\tau(K) \subset E_\sigma$, where $E_\sigma := \{ x \in E \mid \sigma(x) = x \}$ is the subfield fixed by $\sigma$.
+This must hold for every $\sigma \in \Aut E/K$ so in fact we must have $\tau(K) \subset E^{\Aut E/K}$ for every $\tau \in \Aut \ext F E$.
+If we do then $F \subset \tau(K) \subset E^{\Aut E/K}$ so
+\[
+[E^{\Aut E/K} : F]
+= [E^{\Aut E/K} : \tau(K)]
+[\tau(K) : F].
+\]
+It should be easy to see that $[\tau(K) : F] = [K : F]$.
+It follows that $[E^{\Aut E/K} : \tau(K)] = [E^{\Aut E/K} : K]$ for all $\tau$.
+Maybe suppose that $K = E^{\Aut E/K}$.
+Then it would follow that $[E^{\Aut E/K} : \tau(K)] = [E^{\Aut E/K} : K] = 1$ for all $\tau$, so $\tau(K) = K$ for all $\tau \in \Aut \ext F E$.
+
+Question: Let $F \subset K \subset E$. Is $\Aut E/K \subset \Aut \ext F E$ normal if and only if $K = E^{\Aut E/K}$?
+
+
+
+
+
+\p
+What does it mean to solve an equation by radicals?
+We start with a field $F$ and a polynomial $p \in F[X]$, and consider its splitting field $\ext F E$.
+If $\alpha_1, \ldots, \alpha_n$ are the roots of $p$ in $E$ then $E = F(\alpha_1,\ldots,\alpha_n)$.
+To say that $p$ is solvable by radicals means that the roots $\alpha_j$ can be expressed in terms of the field operations and by taking roots starting from the field $F$.
+
+If we start with some elements of a field and apply the field operations we don't leave the field; this is part of what makes it a field and not, say, a ring.
+The only way to obtain an element of some larger field is thus to take roots, or to add elements of the form $\sqrt[n]a$ to $F$ where $a \in F$ and $n \in \NN$.
+This is the same as adjoining roots of the equation $X^n - a$ with $a\not= 0$ to $F$.
+Let's investigate this operation.
+
+The polynomial $q(X) = X^n - a$ has the derivative $q'(X) = n X^{n-1}$ which only has the roots $0$, which are not roots of $q$.
+Therefore $q$ is separable.
+
+
+
+
+\section{Field extensions}
+
+
+\p
+A major theme of field theory is to make our fields bigger to solve problems.
+For example, we can't factor the polynomial $X^2 - 2$ in $\QQ$, but we can factor it over the real numbers $\RR$.
+We are going to discuss fields that contain a given field systematically and need some jargon and notation make that easier.
+
+
+\begin{defi}
+If $F$ is a field contained in another field $E$ we say that \emph{$E$ is an extension of $F$} and write $\ext F E$.
+\end{defi}
+
+
+A easy way to construct field extensions is to consider rational functions over the field:
+If $F$ is a field then $F[X]$ is a ring and its field of fractions $F(X)$ is the field of rational functions over $F$.
+The field $F$ identifies with the constants in $F(X)$ so $\ext F {F(X)}$ is an extension.
+This is a rather large extension of the field; it contains the polynomials $F[X]$ which form an infinite-dimensional vector space over our field.
+Of course, if $\ext F E$ is any field extension then $E$ is a vector space over $F$.
+This provides a first tool to measure the size of field extensions.
+
+
+\begin{defi}
+The \emph{degree} of a field extension $\ext F E$ is the dimension of $E$ as a vector space over $F$, denoted $\dg F E$.
+\end{defi}
+
+
+The most basic result about the degrees of field extensions is that it is multiplicative.
+
+
+\begin{prop}
+If $F \subset K \subset E$ are field extensions then
+\[
+\dg F E = \dg F K \, \dg K E.
+\]
+\end{prop}
+
+\begin{proof}
+Write $n = \dg F E$, $m = \dg K E$ and $l = \dg F K$.
+Then there is an $F$-linear isomorphism $f : E \to F^n$, an $F$-linear isomorphism $g : K \to F^l$ and a $K$-linear isomorphism $h : E \to K^m$.
+The $K$-linear map $h$ is also $F$-linear since $F \subset K$ and remains injective and surjective when considered as an $F$-linear morphism.
+We then get an $F$-linear isomorphism $E \to K^m \to (F^l)^m$, from which we see that $n = ml$.
+\end{proof}
+
+
+\section{Algebraic elements}
+
+We care a lot about roots of polynomials.
+Over a given field those roots, when they exist, may not be elements of the original field.
+For example the roots $\pm \sqrt2$ of $X^2 - 2$ over $\QQ$ are real numbers, not rational.
+However, not every element in the extension $\ext \QQ \RR$ is the root of a polynomial:
+Recall that $\RR$ is uncountable while $\QQ$ is countable.
+Therefore the set $\QQ[X]$ is also countable, and as a polynomial of degree $n$ admits at most $n$ roots the set of roots of polynomials is also countable.
+
+
+
+\begin{defi}
+An element $\alpha$ of a field $\ext F E$ is \emph{algebraic over $F$} if there exists a polynomial $p \in F[X]$ such that $p(\alpha) = 0$.
+Otherwise the element is \emph{trancendental}.
+\end{defi}
+
+
+\begin{prop}
+If $\alpha \in \ext F E$ is algebraic there is a unique irreducible monic polynomial $\mu_a$ in $F[X]$ such that $\mu_\alpha(\alpha) = 0$ such that every other polynomial $p$ for which $p(\alpha) = 0$ is a multiple of $\mu_\alpha$. 
+\end{prop}
+
+\begin{proof}
+Given a fixed $\alpha \in E$ we have an evaluation map $\ev_\alpha : F[X] \to E$, $p \mapsto p(\alpha)$.
+This map is $F$-linear, and the element $\alpha$ is algebraic if and only if it has a nontrivial kernel.
+Since $F$ is a field the ring $F[X]$ is a principal ideal domain, so there is a polynomial $\mu_\alpha$ such that $\Ker \ev_\alpha = (\mu_\alpha)$.
+
+This polynomial must be irreducible: If $\mu_\alpha = fg$ then $0 = \mu_\alpha(\alpha) = f(\alpha) g(\alpha)$ so $f(\alpha) = 0$ or $g(\alpha) = 0$.
+Suppose $f(\alpha) = 0$.
+Then $f \in \Ker \ev_\alpha$ so there is an $h \in F[X]$ such that $f = h \mu_\alpha$, which gives $\mu_\alpha = fg = gh \mu_\alpha$, so $g$ and $h$ must both be constants for degree reasons.
+\end{proof}
+
+
+\begin{defi}
+The \emph{minimal polynomial} of an algebraic element $\alpha \in \ext F E$ is the unique irreducible monic polynomial $\mu_\alpha$ such that $\Ker \ev_\alpha = (\mu_\alpha)$.
+\end{defi}
+
+
+\begin{defi}
+If $\ext F E$ is an extension, and $S \subset E$ is a subset, we denote by $F(S)$ the intersection of all fields $F \subset K \subset E$ that contain $S$, and call it the \emph{field generated by $S$}.
+When $S = \{\alpha_1, \ldots, \alpha_n\}$ is finite, we often write $F(S)$ as $F(\alpha_1, \ldots, \alpha_n)$.
+\end{defi}
+
+
+We can describe the field generated by a single element:
+
+\begin{prop}
+Let $\alpha \in \ext F E$ be a nonzero element.
+Then $F(\alpha)$ is the set of elements $p(\alpha) / q(\alpha)$, where $p,q$ are polynomials in $F$ and $q(\alpha) \not= 0$.
+\end{prop}
+
+\begin{proof}
+Denote the set of such elements by $K$.
+It is clearly closed under the field operations, every nonzero element has a multiplicative inverse, and it contains $F$, so it is an intermediate field that contains $\alpha$.
+Therefore $F(\alpha) \subset K$.
+
+Suppose now that $F \subset L \subset E$ is a field that contains $\alpha$.
+Then $L$ also contains all images $p(\alpha)$ of polynomials in $F$ at $\alpha$, and the multiplicative inverses of those elements when they are nonzero.
+But then $K \subset L$ for every such field $L$, so $K \subset F(\alpha)$.
+\end{proof}
+
+We can compare the field $F(\alpha)$ with the ring $F[\alpha]$, which is the set of elements $p(\alpha)$ where $p \in F[X]$.
+This is just the image of the evaluation morphism $\ev_\alpha : F[X] \to E$.
+Of course $F[\alpha] \subset F(\alpha)$ as a ring.
+
+
+\begin{prop}
+If $\alpha$ is algebraic then $F[\alpha] = F(\alpha) = F[X] / (\mu_\alpha)$.
+\end{prop}
+
+\begin{proof}
+First note that since $\alpha$ is algebraic the ideal $\Ker \ev_\alpha$ is principal, generated by $\mu_\alpha$.
+Since $\mu_\alpha$ is irreducible the ideal is prime, and therefore maximal since $F[X]$ is a principal ideal domain.
+Therefore $F[X]/(\mu_\alpha)$ is a field, isomorphic to the image of $\ev_\alpha$, which is itself then a field.
+
+If $p(\alpha) / q(\alpha)$ is an element of $F(\alpha)$ we write $q = f \mu_\alpha + r$, where $\deg r < \deg \mu_\alpha$.
+Then $p(\alpha) / q(\alpha) = p(\alpha) / r(\alpha)$.
+Since $r$ and $\mu_\alpha$ are relatively prime there exist polynomials $g,h$ such that $gr + h\mu_\alpha = 1$.
+Then $g(\alpha) r(\alpha) = 1$, so $p(\alpha) / r(\alpha) = p(\alpha) g(\alpha) \in F[\alpha]$.
+\end{proof}
+
+
+\begin{coro}
+If $\alpha \in \ext F E$ is algebraic then $\ext F {F(\alpha)}$ is a finite extension and $\dg F {F(\alpha)} = \deg \mu_\alpha$.
+\end{coro}
+
+\begin{proof}
+The field $F(\alpha)$ is isomorphic to $F[X] / (\mu_\alpha)$, which is generated by $[X^k]$ for $k = 0, \ldots, \deg \mu_\alpha-1$.
+\end{proof}
+
+
+\begin{prop}
+If $\ext F E$ is finite then every element of $E$ is algebraic.
+\end{prop}
+
+
+\begin{proof}
+If $\alpha \in E$ then the elements $(1, \alpha, \alpha^2, \ldots, \alpha^{\dg F E})$ are linearly dependent, from which we get a polynomial that has $\alpha$ for a root.
+\end{proof}
+
+
+
+
+\begin{prop}
+The set of algebraic elements in $\ext F E$ form a subfield that contains $F$.
+\end{prop}
+
+\begin{proof}
+Every element of $F$ is clearly algebraic.
+Let $\alpha$ and $\beta$ be algebraic.
+Then $\ext F{F(\alpha)}$ is a finite extension.
+The element $\beta$ is also algebraic over $F(\alpha)$, so $\ext{F(\alpha)}{F(\alpha)(\beta)}$ is a finite extension.
+The elements $\alpha + \beta$, $\alpha - \beta$, $\alpha \beta$, $\alpha / \beta$ and $\beta / \alpha$ are all in $F(\alpha)(\beta)$, which is a finite extension over $F$, so they are algebraic.
+\end{proof}
+
+
+
+\section{Splitting fields}
+
+So far we have assumed we are given an extension of a field.
+In most cases these are not given a priori but things we construct as part of solving some problem.
+The first one of these we will consider is solving polynomial equations over our field.
+Suppose we take a field $F$ and a polynomial $p \in F[X]$.
+This polynomial defines a function $F \to F$ by evaluation $x \mapsto p(x)$.
+As we know examples of, the polynomial may not have any roots in $F$, or fewer roots than we expect from its degree.
+We would like to add elements to $F$ in some way to give $p$ some roots, and then do that enough times so $p$ splits into linear factors.
+
+
+\begin{defi}
+Let $F$ be a field and $p$ a polynomial over $F$.
+We say $p$ \emph{splits} over $F$ if $p$ can be written as a product of linear polynomials in $F$.
+\end{defi}
+
+
+\begin{defi}
+Let $F$ be a field and $p$ a polynomial over $F$.
+A \emph{splitting field} for $p$ is an extension $\ext F E$ in which $p$ splits, and such that for every other extension $\ext F K$ in which $p$ splits, there is a field morphism $E \to K$ that fixes $F$ such that
+\[
+\begin{tikzcd}
+F \ar[r] \ar[dr] & E \ar[d]
+\\
+& K
+\end{tikzcd}
+\]
+commutes.
+\end{defi}
+
+Note that if a splitting field exists, it is unique up to an isomorphism that fixes $F$, because we get both field morphisms $E \to K$ and $K \to E$ that fix $F$.
+The composite is then a field morphism $E \to E$. 
+Its image would be another field that contains $E$, because of the image, and is contained in $E$, so it would equal $E$ by degree calculations.
+Therefore the composite is an automorphism of $E$, so $K \to E$ must be surjective.
+It is already injective by being a field morphism, so it is an isomorphism.
+
+
+The objective of this section is to show that every polynomial has a splitting field, and that the splitting field is unique up to an isomorphism that fixes the field the polynomial is defined over.
+First we show that every polynomial has a root in some finite field extension.
+
+
+\begin{prop}
+Let $F$ be a field and $p \in F[X]$ a nonconstant polynomial.
+Then there is a finite extension $\ext F E$ where $p$ has a root.
+\end{prop}
+
+\begin{proof}
+Let $q$ be an irreducible factor of $p$.
+If $q$ is linear then it has a root in $F$.
+Otherwise set $E = F[X]/(q)$.
+Then $E$ is a finite extension of $F$, and $q([X]) = [q(X)] = 0$ in $E$, so $[X]$ is also a root of $p$ in $E$.
+\end{proof}
+
+
+
+\begin{prop}
+Let $F$ be a field and $p \in F[X]$ a nonconstant polynomial.
+Then there exists a splitting field $\ext F E$ that is a finite extension of $F$.
+\end{prop}
+
+\begin{proof}
+From the above there is a finite sequence $F \subset E_1 \subset \cdots \subset E_n$ of finite extensions such that $p$ contains $\deg p$ roots $\alpha_1, \ldots, \alpha_n$ in $E_n$.
+We let $E = F(\alpha_1, \ldots, \alpha_n)$.
+Then $p$ certainly splits over $E$.
+If $L \subset E$ is some proper subfield, then it must not contain at least two of the $\alpha_j$.
+Then $p$ cannot split over $L$, because otherwise all of its roots would be in $L$.
+
+Now let $\ext F K$ be some other extension that $p$ splits over.
+Let $\beta_1, \ldots, \beta_n$ be the roots of $p$ in $K$, so $K$ contains $F(\beta_1, \ldots, \beta_n)$.
+We define a map $E \to K$ by sending $\alpha_j$ to $\beta_j$.
+This extends to a field morphism that fixes $F$ and fits into the necessary commutative diagram.
+\end{proof}
+
+
+We can say a little bit more and estimate the degree of the splitting field over the base field.
+
+
+\begin{prop}
+Let $F$ be a field, $p \in F[X]$ a nonconstant polynomial, and $\ext F E$ a splitting field of $p$.
+Then $\dg F E \leq (\deg p)!$.
+\end{prop}
+
+\begin{proof}
+We will exhibit a splitting field $E$ of $p$ that satisfies the conclusion.
+Since any other splitting field is isomorphic to $E$, this proves the result.
+We proceed by induction on $\deg p$, the case of linear polynomials being trivial.
+
+Suppose then the result holds for polynomials of degree less than $n$, and let $p$ have degree $n+1$.
+There exists some extension $\ext F L$ in which $p$ has a root $\alpha$, so we can write $p(X) = (X - \alpha) q(X)$ with $q \in L[X]$ and $\deg q = n$.
+By hypothesis there exists a splitting field $\ext L E$ of $q$ with $\dg L E \leq n!$.
+Then $p$ splits over $\ext F E$.
+Since $\alpha$ is a root of $p$, its minimal polynomial $\mu_\alpha$ has degree at most $n+1$.
+Therefore
+\[
+\dg F E 
+=  \dg L E \dg F L
+\leq n! (n+1)
+= (n+1)!.
+\qedhere
+\]
+\end{proof}
+
+One might expect the bound to be attained, but there are some problems that can come up.
+First, our polynomial might have repeated roots in a splitting field, which will lower the degree of the extension.
+In certain fields this can happen even for irreducible polynomials.
+We'll talk more about how in the section on separability.
+Second, if $p(X) = (X-\alpha_1) \cdots (X-\alpha_n)$, the coefficient of $X^{n-1}$ in $p$ is $-\sum_j \alpha_j$.
+Since this is an element of $F$, it gives a linear relation between the roots.
+However, we might have more linear relations between them in special cases, which also lowers the degree of the extension.
+
+
+
+
+
+
+\section{Separability}
+
+
+We saw earlier that one of the things that can cause a splitting field to have degree lower than what we expect is that the polynomial we're interested in has repeated roots.
+We'll investigate this property further here.
+It is mostly treated as a technical concept in many introductory texts, because over fields of characteristic zero and finite fields any irreducible polynomial is automatically separable.
+In fact it takes a bit of work to come up with a non-separable irreducible polynomial.
+However, the proofs we want to write naturally depend on this property, so we'd better get familiar with it.
+
+
+\begin{defi}
+A polynomial $p \in F[X]$ is \emph{separable} if its irreducible factors do not have multiple roots.
+An algebraic element $x \in F$ is \emph{separable} if its minimal polynomial is separable.
+\end{defi}
+
+
+\begin{prop}
+Let $\ext F E$ be an extension and let $p,q \in F[X]$.
+Then $\gcd_F(p,q) = \gcd_E(p,q)$, that is, the greatest common divisor does not depend on the field it is calculated in.
+\end{prop}
+
+\begin{proof}
+Let $r_F$ and $r_E$ be the greatest common divisors of $p,q$ in $F$ and $E$, respectively.
+Then $r_F \mid r_E$ in $E[X]$, and by Euclid's algorithm there exist polynomials $f,g \in F[X]$ so that $fp + gq = r_F$ in $F[X] \subset E[X]$, so $r_E \mid r_F$.
+\end{proof}
+
+
+\begin{prop}
+The following are equivalent for an irreducible polynomial $p$:
+\begin{enumerate}
+\item
+$p$ is separable.
+
+\item
+$\gcd(p', p) = 1$.
+
+\item
+All the roots of $p$ in a splitting field are distinct.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Before anything, let's move to a splitting field $E$ of $p$ and write 
+\[
+p = x_0 \prod_{j=1}^n (X - x_j)^{n_j}
+\]
+with $x_j$ distinct.
+Then
+\[
+p' = x_0 \sum_{j=1}^n n_j (X - x_j)^{n_j-1} \prod_{k\not=j} (X-x_k)^{n_k},
+\]
+so
+\[
+\gcd(p,p')
+= \prod_{j=1}^n (X - x_j)^{n_j - 1}.
+\]
+Now:
+If $p$ is separable then $n_j = 1$ for all $j$ so $\gcd(p,p') = 1$.
+If $\gcd(p,p') = 1$ then $n_j = 1$ for all $j$ so all the roots of $p$ are distinct.
+If all the roots of $p$ are distinct then none of them is multiple, so $p$ is separable.
+\end{proof}
+
+
+
+\begin{prop}
+Let $f$ be a nonconstant irreducible polynomial over $F$.
+The following are equivalent:
+\begin{enumerate}
+\item
+$f$ has a multiple root.
+
+\item
+$\gcd(f', f) \not= 1$.
+
+\item
+$F$ has nonzero characteristic $p$ and $f$ is a polynomial in $X^p$.
+
+\item
+All the roots of $f$ are multiple.
+\end{enumerate}
+\end{prop}
+
+
+\begin{proof}
+Assume (1) and let $\alpha$ be a multiple root of $f$.
+Then $\alpha$ is also a root of $f'$, so $X - \alpha \mid \gcd(f',f)$ and (2) holds.
+
+Assume (2).
+Then we must have $\gcd(f',f) = f$ because $f$ is irreducible.
+But then $f$ also divides $f'$ and $\deg f' < \deg f$, so we must have $f' = 0$.
+This cannot happen over a field of characteristic zero, so $F$ must have characteristic $p$.
+Writing $f = \sum_{j \geq 0} a_j X^j$ we get
+\[
+f' = \sum_{j \geq 1} j a_j X^{j-1} = 0
+\]
+so we must have $a_j = 0$ for any $j$ such that $p$ does not divide $j$.
+Therefore $f = \sum_{k} a_{p^k} X^{p^k}$, so (3) holds.
+
+Assume (3).
+Then $f(X) = g(X^p)$ with $g \in F[X]$.
+Moving to a splitting field of $g$ we write $g(X) = a \prod_j (X - a_j)^{m_j}$.
+In some larger field each $a_j$ becomes a $p$-th power, so we can write $a_j = \alpha_j^p$.
+Then
+\[
+f(X) = g(X^p)
+= a \prod_j (X^p - \alpha_j^p)^{m_j}
+= a \prod_j (X - \alpha_j)^{p m_j},
+\]
+so (4) holds.
+
+Finally, if (4) holds then so does (1).
+\end{proof}
+
+
+In particular, an irreducible polynomial over a field of characteristic zero is always separable.
+
+
+
+
+\section{Automorphisms}
+
+
+We care a lot about extensions of a given field.
+The yoga of modern algebra suggests we should look for a category these are objects in.
+We then would like morphisms between them.
+These should clearly be morphisms of fields, but we need to say what they should do to the base field.
+A priori they could act nontrivially on it, but for many applications and examples we're interested in they do not; for example complex conjugation fixes $\RR$, and permuting the roots of a polynomial in its splitting field does not move anything in the base field.
+The morphisms of our category therefore reflect this.
+
+
+\begin{defi}
+Let $\ext F E$ and $\ext F K$ be extensions of a field $F$.
+A \emph{morphism} $f : \ext F E \to \ext F K$ is a field morphism $f : E \to K$ that fixes the field $F$.
+We denote the set of these by $\Hom_F(E,K)$.
+\end{defi}
+
+
+Recall that a field morphism is always injective, so there may not be any morphisms between two given fields:
+If there are nontrivial morphisms $E \to K$ and $K \to E$, then $E$ and $K$ are isomorphic, because the composite morphisms must be an automorphism for degree reasons.
+Therefore, for any two fields $E$ and $K$ that are not isomorphic, either there is no morphism $E \to K$ or no morphism $K \to E$.
+
+
+\begin{defi}
+We write $\Aut \ext F E$ for $\Hom_F(E,E)$.
+\end{defi}
+
+This is clearly a group and not just a set.
+We note that such an automorphism is also a $F$-linear isomorphism of vector spaces $E \to E$.
+
+
+
+\begin{prop}
+Let $\ext F E$ be an extension and $x \in E$ algebraic over $F$.
+Let $\ext F K$ be another extension.
+Then
+\[
+\Hom_F(F(x),K)
+\cong \{ \text{roots of $\mu_x$ in $K$} \}.
+\]
+\end{prop}
+
+\begin{proof}
+Let $f \in \Hom_F(F(x),K)$.
+As $\mu_x \in F[X]$ then $f$ fixes $\mu_x$.
+Then
+\[
+\mu_x(f(x)) = f(\mu_x(x)) = f(0) = 0
+\]
+so $f(x)$ is a root of $\mu_x$ in $K$.
+Any $f \in \Hom_F(F(x),K)$ is determined by its value at $x$, and for every root of $\mu_x$ in $K$ we can define an element of $\Hom_F(F(x),K)$, whence the conclusion.
+\end{proof}
+
+
+
+\begin{prop}
+\label{prop:algebraic_hom}
+Let $F$ be a field and $p \in F[X]$.
+Let $\ext F E$ be an extension generated by the roots of $p$ in $E$ and $\ext F K$ an extension splitting $p$.
+\begin{enumerate}
+\item
+There exists a morphism $f : E \to K$.
+
+\item
+$|\! \Hom_F(E,K)| \leq \dg F E$.
+
+\item
+$|\! \Hom_F(E,K)| = \dg F E$ if $p$ is separable.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+We may assume $p$ is monic.
+By hypothesis we have $E = F(x_1, \ldots, x_n)$ for some roots $x_1,\ldots,x_n$ of $p$.
+We are going to consider the tower of extensions
+\[
+F \subset F(x_1) \subset F(x_1,x_2) \subset \cdots \subset F(x_1,\ldots,x_n) = E.
+\]
+Let's write $F_k = F(x_1,\ldots,x_k)$ since we're going to be doing a lot of it and set $F_0 = F$.
+Then we have $F_{k+1} = F_k(x_{k+1})$ for $k = 0, \ldots, n-1$.
+We also get a sequence of maps
+\[
+\Hom_F(E, K)
+\to \Hom_F(F_{n-1}, K)
+\to \cdots
+\to \Hom_F(F_1, K)
+\]
+induced by restriction at every step.
+
+The idea is to study these successive restriction maps.
+We will show that each one is surjective, and then analyze its fibers.
+These will give us a recursive count of the order of $\Hom_F(E,K)$.
+
+First off, each of these maps is surjective:
+If $f$ is in $\Hom_F(F_{k}, E)$ we can define $\hat f \in \Hom_F(F_{k+1}, E)$ that extends it by setting $\hat f(x_{k+1}) = x_{k+1}$.
+Since $F_1 = F(x_1)$ then $\Hom_F(F_1, K)$ is in bijection with the roots of $\mu_{x_1}$ in $K$, of which there is at least one, which proves our first point.
+
+Let $\rho : \Hom_F(F_{k+1}, E) \to \Hom_F(F_{k}, E)$ be the restriction map at one of these steps.
+For $f$ in $\Hom_F(F_{k}, E)$ we claim that
+\[
+\rho^{-1}(f)
+\cong \Hom_{f(F_k)}(f(F_k)(x_{k+1}), E).
+\]
+If $g \in \Hom_F(F_{k+1}, E)$ extends $f$ then $g(x) = f(x)$ for every $x \in F_k$.
+Since $x_{k+1}$ is algebraic over $F$ it is algebraic over $f(F_k)$, so $f(F_k)(x_{k+1}) = f(F_k)[x_{k+1}]$.
+We then map $g$ to the morphism
+\[
+f(F_k)[x_{k+1}] \to K,
+\quad
+\sum_{j=0}^n f(a_j) x_{k+1}^j
+\mapsto \sum_{j=0}^n g(a_j) g(x_{k+1})^j.
+\]
+Since $g = f$ on $F_k$ this is an element of $\Hom_{f(F_k)}(f(F_k)(x_{k+1}), K)$.
+Conversely, if $h$ is an element of $\Hom_{f(F_k)}(f(F_k)(x_{k+1}), K)$ it is determined by its value at $x_{k+1}$.
+We define $g : F_{k+1} = F_k[x_{k+1}] \to K$ by
+\[
+g\biggl( \sum_{j=0}^n c_j x_{k+1}^j \biggr)
+= \sum_{j=0}^n f(c_j) h(x_{k+1})^j.
+\]
+Then $g$ is an element of $\Hom_F(F_{k+1},K)$ such that $g = f$ on $F_k$ and maps to $h$ under the above map.
+
+Now let $\mu_{j}$ is the minimal polynomial of $x_{j}$
+Then the number of roots of $\mu_{k}$ in $K$ is $\deg \mu_k$ for each $k$.
+Since $x_{k+1}$ is algebraic over $f(F_k)$ we see that 
+\[
+|\! \Hom_{f(F_k)}(f(F_k)(x_{k+1}), K)|
+\leq \deg \mu_{k+1}
+\]
+so
+\[
+|\! \Hom_F(F_{k+1}, K) | 
+\leq \deg \mu_{k+1} \cdot |\!\Hom_F(F_k, K) |
+\]
+and therefore
+\[
+|\! \Hom_F(E, K)|
+\leq \prod_{k=1}^n \deg \mu_k
+= \prod_{k=1}^n [F_{k} : F_{k-1}]
+= [E : F]
+\]
+which proves the second point.
+
+Finally, if $p$ is separable then $\mu_j$ and $\mu_k$ have no roots in common if $j \not= k$ since both divide $p$.
+We then have equality in all of the inequalities above, which proves the third point.
+\end{proof}
+
+
+
+\begin{coro}
+If $E_1$ and $E_2$ are both splitting fields for $p \in F[X]$ then every $F$-homomorphism $E_1 \to E_2$ is an isomorphism.
+In particular, any two splitting fields of $p$ are isomorphic.
+\end{coro}
+
+\begin{proof}
+By the above there exists a morphism $E_1 \to E_2$, which must be injective, so $[E_1:F] \leq [E_2:F]$.
+The same way we get the reverse inequality, so $[E_1:F] = [E_2:F]$ and every morphism between the two is an isomorphism.
+\end{proof}
+
+
+\begin{coro}
+Let $E$ and $L$ be extensions of $F$ with $\ext F E$ algebraic.
+The number of $F$-homomorphisms $E \to L$ is at most $[E:F]$.
+\end{coro}
+
+\begin{proof}
+Write $E = F[x_1, \ldots, x_n]$ and let $p$ be the product of the minimal polynomials of the $x_j$.
+Then $E$ is generated by the roots of the $p$ over $F$.
+Let $K/L$ be a splitting field of $p$ regarded as an element of $L[X]$.
+The injection $L \hookrightarrow K$ then gives an injection
+\(
+\Hom_F(E,L) 
+\hookrightarrow \Hom_F(E,K)
+\)
+and we know $|\!\Hom_F(E,K)| \leq [E:F]$.
+\end{proof}
+
+
+
+\begin{coro}
+\label{coro:splitting_deg}
+Let $\ext F E$ be the splitting field of a separable polynomial $p$.
+Then $\Aut \ext F E$ has order $[E:F]$.
+\end{coro}
+
+
+
+\p
+Instead of being given a field fixed by automorphisms, we may start with a field $E$ and a subgroup $G \subset \Aut E$ of all field automorphisms of $E$.
+
+
+\begin{defi}
+If $E$ is a field and $G \subset \Aut E$ a subgroup we set
+\[
+E^G = \{ x \in E \mid \text{$f(x) = x$ for all $f \in G$} \}
+\]
+and call it the \emph{fixed field} of $G$.
+\end{defi}
+
+
+This is clearly a field contained in $E$.
+
+
+\begin{prop}[Artin]
+\label{prop:artin}
+If $G \subset \Aut \ext F E$ is a finite subgroup, then
+\[
+[E : E^G] \leq |G|.
+\]
+\end{prop}
+
+Artin proved a stronger version of this result, where $G$ is only assumed to be a finite subset.
+His proof is by heroic linear algebra calculations, and it is difficult to see what makes it work.
+We've tried to streamline it a little by allowing ourselves this stronger hypothesis that $G$ is a subgroup -- which is the case we're usually interested in anyway -- and point out how the proof can be finished by a very natural averaging argument in characteristic zero.
+
+\begin{proof}
+Let $\alpha_1, \ldots, \alpha_n$ be a basis of $E$ over $E^G$.
+Also let $G = \{\sigma_1, \ldots, \sigma_m\}$.
+We can then define an $E$-linear morphism
+\[
+f : E^n \longrightarrow E^m,
+\quad
+(x_1,\ldots,x_n) \mapsto \biggl(
+\sum_{j=1}^n x_j \sigma_1(\alpha_j),
+\ldots,
+\sum_{j=1}^n x_j \sigma_m(\alpha_j)
+\biggr).
+\]
+Any $\sigma \in G$ acts componentwise on $E^n$ and $E^m$.
+Then
+\begin{align*}
+f(\sigma(x))
+&= \biggl(
+\sum_{j=1}^n \sigma(x_j) \sigma_1(\alpha_j),
+\ldots,
+\sum_{j=1}^n \sigma(x_j) \sigma_m(\alpha_j)
+\biggr)
+\\
+&= \sigma \biggl(
+\sum_{j=1}^n x_j \sigma^{-1}\sigma_1(\alpha_j),
+\ldots,
+\sum_{j=1}^n x_j \sigma^{-1}\sigma_m(\alpha_j)
+\biggr)
+= \sigma(\tau(f(x))),
+\end{align*}
+where $\tau$ is a permutation of $\{1, \ldots, m\}$ acting on $E^m$.
+If $x \in \Ker f$ we then see that $\sigma(x) \in \Ker f$.
+
+\smallskip
+\noindent
+\emph{End of proof in characteristic zero.}
+If $n > m$ there is an $x\not= 0$ in $\Ker f$.
+If $x_j \not= 0$ then $x / x_j \in \Ker f$ has $1$ in the $j$-th position.
+By the above $\sigma(x) \in \Ker f$ for any $\sigma \in G$ so $y := \sum_{\sigma \in G} \sigma(x) \in \Ker f$.
+But $y$ is fixed by $G$ so it is in $E^G$, and is not zero because its $j$-th element is~$|G|$.%
+\footnote{In finite characteristic $\operatorname{char} F$ could divide $|G|$, so we need a different path to the conclusion.}
+Then
+\[
+0 
+= \sum_{k=1}^n y_k \sigma_j(\alpha_k)
+= \sigma_j\biggl( \sum_{k=1}^n y_k \alpha_k \biggr),
+\]
+and since $\sigma_j$ is injective this gives a nontrivial dependence between the $\alpha_k$, which is a contradiction.
+
+\smallskip
+\noindent
+\emph{End of proof in arbitrary characteristic.}
+If $n > m$ then there is an $x\not=0$ in $\Ker f$.
+Let $x$ be such an element that has the fewest possible nonzero elements.
+If $x_j \not= 0$ we may divide by it and assume that $x_j = 1 \in E^G$.
+Suppose now that $x_k \not\in E^G$.
+Then there is a $\sigma \in G$ such that $\sigma(x_{k}) \not= x_{k}$.
+Then $x - \sigma(x) \in \Ker f$ is nonzero because $x_k - \sigma(x_k) \not= 0$, but has fewer nonzero elements than $x$ because $\sigma(1) = 1$.
+This is a contradiction, so $x_k \in E^G$ for all $k$.
+If $\sigma_j$ is the identity element of $G$ we then see that
+\[
+\sum_{j=1}^n x_j \alpha_j = 0
+\]
+is a nontrivial linear dependence between the $\alpha_j$, which contradicts them forming a basis.
+\end{proof}
+
+
+
+
+\begin{coro}
+\label{coro:galois_fixed}
+Let $G$ be a finite group of automorphisms of a field $E$.
+Then 
+\[
+G = \Aut E/E^G.
+\]
+\end{coro}
+
+\begin{proof}
+Since $G \subset \Aut E/E^G$ we have
+\[
+[E : E^G]
+\leq |G|
+\leq |\! \Aut E/E^G|
+\leq [E : E^G]
+\]
+where the first inequality is \cref{prop:artin} and the third one is \cref{prop:algebraic_hom}.
+\end{proof}
+
+
+
+\section{Galois extensions}
+
+We're now getting to some big definitions.
+
+
+\begin{defi}
+An algebraic extension $\ext F E$ is \emph{separable} if the minimal polynomial of every element in $E$ is separable.
+\end{defi}
+
+An extension $\ext F E$ is then separable if every irreducible polynomial over $F$ that has a root in $E$ is separable.
+Over a field of characteristic zero, every algebraic extension is separable.
+
+
+\begin{defi}
+An algebraic extension $\ext F E$ is \emph{normal} if the minimal polynomial of every element in $E$ splits in $E$.
+\end{defi}
+
+That is, an algebraic extension $\ext F E$ is normal if any irreducible polynomial over $F$ that has a root in $E$ splits over $E$.
+
+If an extension is both normal and separable, then any irreducible polynomial $p \in F[X]$ that has a root splits and has $\deg p$ roots.
+
+
+\begin{defi}
+An extension $\ext F E$ is \emph{Galois} if it is algebraic, separable and normal.
+In this case, we write $\Gal \ext F E = \Aut \ext F E$.
+\end{defi}
+
+\begin{prop}
+\label{prop:equiv_galois}
+The following are equivalent for an extension $\ext F E$:
+\begin{enumerate}
+\item
+$E$ is the splitting field of a separable polynomial $p \in F[X]$.
+
+\item
+$E$ is finite over $F$ and $F = E^{\Aut \ext F E}$.
+
+\item
+$F = E^G$ for some finite group of automorphisms $G \subset \Aut E$.
+
+\item
+$E$ is Galois over $F$.
+\end{enumerate}
+\end{prop}
+
+
+\begin{proof}
+$(1)\implies(2)$\quad
+If $E$ is the splitting field of $p$, then it is generated by the $\deg p$ roots of $p$ and thus finite.
+Since $p$ splits over $E$ then $|\!\Aut \ext F E| = [E:F]$, so $G := \Aut \ext F E$ is a finite group.
+Then $G = \Aut E/E^G$, and if $f \in \Aut E/E^G$ then $f \in \Aut \ext F E$, so $\Aut \ext F E = \Aut E/E^G \subset \Aut \ext F E$.
+We then have
+\[
+[E:F]
+= |\! \Aut \ext F E|
+= |\! \Aut E/E^G| \leq [E : E^G]
+\]
+while also $F \subset E^G \subset E$ so
+\[
+[E:F] 
+= [E:E^G] [E^G : F]
+\geq [E:F] [E^G : F]
+\]
+which gives $[E^G : F] = 1$, so $F = E^G$.
+
+$(2)\implies(3)$\quad
+Since $\ext F E$ is finite it is algebraic so $|\!\Aut \ext F E| \leq [E:F] < \infty$, and taking $G = \Aut \ext F E$ is enough.
+
+$(3)\implies(4)$\quad
+First off $[E : F] = [E : E^G] \leq |G|$, so $\ext F E$ is finite and therefore algebraic.
+Now let $\alpha \in E$ and let $\mu$ be its minimal polynomial.
+Let $\{\alpha_1, \ldots, \alpha_m\}$ be the orbit of $\alpha$ under $G$ and set $g(X) = \prod_{j=1}^m (X - \alpha_j)$.
+The coefficients of $g$ are symmetric polynomials in the $\alpha_j$, which are permuted by $G$, so $g \in F[X]$.
+As $g$ is monic and has $\alpha$ for a root, $\mu$ divides $g$.
+But $\alpha_j = \sigma_j \alpha$ for some $\sigma_j$ in $G$, so
+\[
+\mu(\alpha_j) = \mu(\sigma_j \alpha) = \sigma_j \mu(\alpha) = 0.
+\]
+Therefore $g$ also divides $\mu$, so $\mu$ splits and has distinct roots.
+
+$(4)\implies(1)$\quad
+Because $\ext F E$ is finite, $E$ is generated over $F$ by a finite number of elements $\alpha_1, \ldots, \alpha_m$, with $\alpha_j$ algebraic over $F$.
+Let $\mu_j$ be the minimal polynomial of $\alpha_j$, and let $f = \prod_j \mu_j$.
+Because $\ext F E$ is Galois, each $\mu_j$ splits over $E$, so $f$ also splits over $E$.
+Suppose $f$ splits over some field $F \subset K \subset E$.
+Then every $\mu_j$ also splits over $K$.
+Then we have $\alpha_j \in K$ for every $j$, so $K = E$, and thus $E$ is the splitting field of $f$.
+Because $\ext F E$ is separable, each $\mu_j$ is also separable, so $f$ is separable.
+\end{proof}
+
+
+
+\begin{coro}[Artin]
+Let $G \subset \Aut E$.
+Then $\ext{E^G}{E}$ is a Galois extension with Galois group $G$ and $\dg{E^G}{E} = |G|$.
+\end{coro}
+
+\begin{proof}
+The extension is Galois by point (3) above, its Galois group is $G$ by Corollary~\ref{coro:galois_fixed}, and $\dg{E^G}{E} = |G|$ by Corollary~\ref{coro:splitting_deg}.
+\end{proof}
+
+
+\begin{coro}
+Every finite separable extension $\ext F E$ is contained in a Galois extension.
+\end{coro}
+
+\begin{proof}
+Let $E = F[\alpha_1, \ldots, \alpha_n]$ and let $\mu_i$ be the minimal polynomial of $\alpha_i$.
+Then the product of the $\mu_i$ is a separable polynomial over $F$, whose splitting field is a Galois extension of $F$ that contains $E$.
+\end{proof}
+
+
+
+\begin{coro}
+Let $F \subset K \subset E$ with $\ext F E$ Galois.
+Then $\ext K E$ is also Galois.
+\end{coro}
+
+\begin{proof}
+The extension $\ext F E$ is the splitting field of some polynomial $f \in F[X]$.
+But $f$ is also a polynomial over $K$ and $E$ is still its splitting field as such.
+\end{proof}
+
+
+
+\section{Fundamental theorem of Galois theory}
+
+
+
+\end{document}

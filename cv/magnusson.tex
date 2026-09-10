@@ -1,0 +1,163 @@
+\documentclass[10pt]{article}
+
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage{textcomp}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+
+\begin{document}
+
+
+\pagestyle{empty}
+
+\begin{center}
+\Large
+Gunnar Þór Magnússon
+\end{center}
+
+\medskip
+\begin{center}
+\textbf{
+Experience
+}
+\end{center}
+
+\begin{itemize}[leftmargin=0pt]
+\item
+\makebox[50pt][l]{2022--now} \quad Senior research engineer at Tern Systems.
+
+Am the tech lead of the SESAR AWARE project, a cross-European research project with four universities and air traffic controllers in Sweden and Ukraine on the use of AI in air traffic control.
+
+Have introduced several tools for debugging and performance monitoring, including time-travel debugging with rr, recording and replaying of messages between systems for debugging, and easy-to-use generation of flame graphs.
+
+Worked on the safety net server, which monitors flight separation and other safety concerns.
+
+\item
+\makebox[50pt][l]{2020--2022} \quad Senior developer at Booking.com.
+
+Worked on tooling and maintenance of the MySQL fleet, which ran on 12.000 servers across several data centers.
+
+Worked on modernizing legacy APIs. Handled client XML messages at an API gateway and parsed them into protocol buffer messages that in-house teams could more easily work with.
+
+\item
+\makebox[50pt][l]{2019--2020} \quad Developer at Independent view.
+
+Maintained the trading backend of a hedge fund. Improved performance of in-house trading tools and ported 500.000 lines of Python 2 to Python 3 in time for the end of support, thus ensuring the fund's ongoing compliance with security requirements.
+
+\item
+\makebox[50pt][l]{2016--2019} \quad Senior developer at Booking.com.
+
+Worked on Booking's Go rewrite of Graphite, an open-source system for collecting timeseries data from distributed systems. Ran ops on a cluster of 300 machines receiving millions of writes and reads per second. Implemented rate limiting of new writes, thus ending a periodic type of outage our system had when new enthusiastic writers came online.
+
+Worked on the availability search engine at Booking; the system that finds room options for customers when they search on the website. Maintained and operated a distributed system across 1200 servers and three data centers that served 100.000 reads per second at peak. Migrated its data ingress from an ad-hoc MySQL-as-a-queue setup to Kafka. Assisted teams across the company with the design and implementation of their extensions of the search engine.
+
+\item
+\makebox[50pt][l]{2012--2016} \quad Associate publisher at Mathematical Sciences Publishing.
+
+I handled publication of two international research journals in mathematics, and maintained in-house programs.
+\end{itemize}
+
+\medskip
+\begin{center}
+\textbf{
+Technologies used
+}
+\end{center}
+
+\begin{itemize}[leftmargin=0pt]
+\item
+C++, Go, Java, Python, Perl.
+Less Rust, Scala, Lean, TLA+, Alloy.
+
+\item
+Git, Subversion, RCS.
+Github and Gitlab, including their CI.
+Jenkins.
+
+\item
+MySQL, SQL Server, Postgres, SQLite.
+Zookeeper.
+Kafka.
+
+\item
+Graphite, Prometheus, Grafana, Pagerduty, ElasticSearch.
+
+\item
+HTTP, JSON, Protocol buffers, gRPC, RabbitMQ.
+
+\item
+Docker, Podman, Kubernetes.
+
+\item
+NixOS, Arch Linux, Centos, Ubuntu, FreeBSD, OS X, Windows 10.
+\end{itemize}
+
+
+
+\medskip
+\begin{center}
+\textbf{
+Select publications and presentations
+}
+\end{center}
+
+\begin{itemize}[leftmargin=0pt]
+\item Member of a panel discussing ``The role of AI in supporting air traffic control'' at Airspace World in Lisbon in 2025.
+
+\item Presented the AWARE SESAR project at a walking tour at Airspace World in Lisbon in 2025.
+
+\item Presented ``SOA and how committees invent'' at a regular in-house talk at Tern Systems in 2025.
+
+\item Presented a hackathon project for integrating CPU profiling and flame graphs into projects at Tern Systems in 2024.
+
+\item Gave a live demo of \texttt{rr} for developers at Tern Systems in 2023.
+\end{itemize}
+
+
+\medskip
+
+\begin{itemize}[leftmargin=0pt]
+\item
+\textit{Automorphisms and examples of non-K\"ahler manifolds},
+Mathematica Scandinavica \textbf{Volume 121}, 2017, 49—56.
+
+\item
+\textit{The inner product on exterior powers of a complex vector space},
+Algebra and its Applications \textbf{Volume 504}, 2014, 372—386.
+
+\item
+\textit{Métriques naturelles associées aux familles de variétés Kahlériennes compactes}, Ph.D. thesis, defended at Institut Fourier in Grenoble, France in 2012.
+
+\item
+\textit{A natural hermitian metric associated with local universal families of compact Kähler manifolds with zero first Chern class},
+Comptes Rendus Mathematique \textbf{Volume 350}, 2012, 63—66.
+\end{itemize}
+
+
+\medskip
+\begin{center}
+\textbf{
+Education
+}
+\end{center}
+
+\begin{itemize}[leftmargin=0pt]
+\item
+\makebox[50pt][l]{2009--2012} \quad Ph.D. in mathematics from Universit\'e de Grenoble.
+
+\item
+\makebox[50pt][l]{2007--2009} \quad M.Sc. in mathematics from Universit\'e de Grenoble.
+
+\item
+\makebox[50pt][l]{2004--2007} \quad B.Sc. in mathematics from University of Iceland.
+\end{itemize}
+
+
+
+
+
+\end{document}

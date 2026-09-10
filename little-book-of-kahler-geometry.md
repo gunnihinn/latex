@@ -12,3 +12,8 @@ Can we start by stating things invariantly?
 - Curvature of Nakano-positive metrics [1]
 
 [1] https://math.stackexchange.com/questions/4007900/computing-the-chern-connection-of-a-nakano-positive-curvature-form
+
+# Metric Kahler geometry
+
+I have this idea to write some notes about the differential geometric side of Kahler geometry.
+Maybe that's just a series of chapters in the savage garden.

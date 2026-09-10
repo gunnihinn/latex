@@ -1,4 +1,4 @@
-\documentclass[11pt,draft]{article}
+\documentclass[11pt]{article}
 
 \usepackage{tgpagella}
 \linespread{1.1}
@@ -7,17 +7,29 @@
 
 \usepackage[normalem]{ulem}
 \usepackage{textcomp}
-\usepackage{hyperref}
 
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{amsthm}
+
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+}
 
 \newtheorem*{theo}{Theorem}
 \newtheorem*{fundamental}{Fundamental theorem of algebra}
 
 \newcommand{\kk}[1]{\mathbb{#1}}
 \newcommand{\cc}[1]{\mathcal{#1}}
+
+\def\QQ{\mathbf{Q}}
+\def\RR{\mathbf{R}}
+\def\CC{\mathbf{C}}
+\def\PP{\mathbf{P}}
 
 \def\ov#1{\overline{#1}}
 
@@ -272,6 +284,50 @@ It's possible to give a much more overkill proof along the same lines by
 invoking Grauert and Remmert's open mapping theorem for finite holomorphic
 morphisms between same-dimensional complex spaces. The proof then follows the
 same lines as the open mapping proof in the one-dimen\-sion\-al case.
+
+
+\section{Field theory}
+
+This and the next several ones are from \href{https://www.reddit.com/r/math/comments/1k4gnr4/whats_your_favorite_proof_of_the_fundamental/}{Reddit}.
+
+Let $F/\CC$ be a finite extension of degree $d$, so $F/\RR$ is an extension of degree $2d$.
+Bilinear maps are smooth so $F^*$ is a connected Abelian Lie group, and thus isomorphic to $T^r \times \RR^k$ for some $k, r$.
+Since $\CC^*$ is a subgroup of $F^*$ and $\CC^*$ has torsion, we must have $r > 0$, from which we see that $F^*$ must have a nontrivial fundamental group.
+Now $\RR^n \setminus \{0\}$ has a nontrivial fundamental group if and only if $n = 2$, so we have to have $2d = 2$ and therefore $d = 1$.
+
+
+
+
+\section{Gauss' topological sketch}
+
+Let $p = \sum_{k=0}^n a_k z^k$ be a complex polynomial.
+If $a_0 = 0$ then $0$ is a root, so assume $a_0 \not= 0$.
+Consider the path $\gamma(t) = f(r e^{it})$ for $r > 0$.
+
+For $r \ll |a_0|$ the function $p(z)$ behaves like the constant function $a_0$ so $\gamma(t)$ is very close to $a_0$.
+In particular, the path is contractible in $\CC^*$.
+
+For $r \gg 0$ the function $p(z)$ behaves like $z \mapsto z^n$.
+Hence the path $\gamma$ is close to $t \mapsto r^n e^{n i t}$.
+This path is not contractible in $\CC^*$ as its winds $n$ times around the origin.
+
+If $p$ has no root then there is a homotopy from the small path to the large path by scaling.
+This is impossible, since one of the paths is contractible and the other is not.
+Alternatively, the winding numbres are homotopy invariants.
+
+
+\section{Riemannian geometry}
+
+Let $p = \sum_{k=0}^n a_k z^k$ be a complex polynomial.
+Suppose $p$ has no roots.
+We are going use $p$ to build a Riemannian metric on $S^2$.
+
+
+\section{Characteristic classes}
+
+Let $p$ be a complex polynomial of degree $n$.
+It defines a section of $\cc O(n)$ on $\PP^1$.
+If it has no zeros then $\cc O(n)$ is trivial, which is only possible when $n = 0$.
 
 
 

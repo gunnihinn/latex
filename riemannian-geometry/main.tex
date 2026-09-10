@@ -1,0 +1,95 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{lmodern}
+\linespread{1.1}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage{textcomp}
+\usepackage{hyperref}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+
+\newtheorem{theo}{Theorem}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{lemm}[theo]{Lemma}
+\newtheorem{coro}[theo]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defi}[theo]{Definition}
+\newtheorem{exam}[theo]{Example}
+
+\newcommand{\kk}[1]{\mathbb{#1}}
+\newcommand{\cc}[1]{\mathcal{#1}}
+
+\def\eps{\varepsilon}
+\def\empty{\varnothing}
+
+\def\ov#1{\overline{#1}}
+
+\def\EE{\mathcal{E}}
+\def\FF{\mathcal{F}}
+\def\NN{\mathbf{N}}
+\def\ZZ{\mathbf{Z}}
+\def\QQ{\mathbf{Q}}
+\def\RR{\mathbf{R}}
+\def\CC{\mathbf{C}}
+
+\def\d{\mathrm{d}}
+\def\ric{\operatorname{Ric}}
+
+\author{Gunnar Þór Magnússon}
+\date{\today}
+\title{Notes on Riemannian geometry}
+
+\newcounter{para}[section]
+\def\p{%
+\medskip%
+\noindent%
+\stepcounter{para}%
+\textbf{\S\thepara}\quad
+}
+
+
+
+\begin{document}
+
+\maketitle
+
+
+\section{Riemannian metrics}
+
+\p
+We all know what smooth finite-dimensional manifolds are.
+We'll just call them manifolds from now on.
+We'll always assume they're connected.
+
+
+\p
+If $M$ is a manifold it has a tangent bundle $TM$.
+A Riemannian metric $g$ on $M$ is a smoothly varying section of the space of symmetric $2$-tensors on $TM$ that is positive-definite.
+It's just an inner product on each $T_xM$ that varies smoothly with $x$.
+
+If $f : M \to N$ is a map of smooth manifolds we get a symmetric $2$-tensor $f^*g_N$ on $M$.
+It may not be positive definite, though.
+It is if $df$ is injective everywhere.
+
+We're mostly interested in things we get by taking derivatives with this structure.
+There are a couple of things we can do without that.
+First we can talk about the length of paths in the manifold.
+If $\gamma : I \to M$ is a smooth path we define
+\[
+L(\gamma) = \int_a^b \| \gamma'(t) \| \, \d t
+\]
+where the norm is defined by $g$.
+If $x,y$ are two points in $M$, which we assume to be path connected, we set
+\[
+d(x,y) = \inf_{\gamma} L(\gamma)
+\]
+where $\gamma$ are paths that start at $x$ and end at $y$.
+This defines a metric on $M$ that induces the same topology as the manifold already has.
+
+
+
+\end{document}

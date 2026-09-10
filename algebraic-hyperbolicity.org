@@ -1,0 +1,63 @@
+#+title: Notes on algebraic hyperbolicity
+#+startup: latexpreview
+
+* On a surface this is cohomological
+
+Let \( S \) be a projective surface.
+We may assume it is minimal, because otherwise it contains a rational curve and is not algebraically hyperbolic.
+If \( C \) is a smooth curve on \( S \) its genus is
+\[
+2 g(C) - 2 = [C]^2 + K_S \cdot [C],
+\]
+where \( [C] \in H^2(S, \mathbf Z) \) is the class the curve defines.
+
+If \( C \) is not smooth there is a sequence of blowups of points \( S_n \to S_{n-1} \to \cdots \to S_1 = S \) with centers \( x_n, \ldots, x_1 \) such that the proper transform \( \widetilde C \subset S_n \) is the normalization of \( C \).
+I claim that if \( f : S_n \to S \) is the composite of all the blowups then \( [\widetilde C] = f^*[C] \).
+Note that
+\[
+H^2(S_n, \mathbf Z)
+= f^*H^2(S, \mathbf Z) \oplus \bigoplus_{j=2}^n E_j \mathbf Z,
+\]
+where \( E_j \subset S_j \) are the exceptional divisors.
+We also have
+\[
+K_{S_n} = f^*K_S + \sum_{j=2}^n E_j.
+\]
+On \( S_n \) we then get
+\begin{align*}
+2g(\widetilde C) - 2
+&= [\widetilde C]^2 + K_{S_n} \cdot [C]
+\\
+&= f^*[C]^2 + \biggl(f^*K_S + \sum_{j=2}^n E_j\biggr) \cdot f^*[C]
+\\
+&= [C]^2 + K_S \cdot [C].
+\end{align*}
+We can then essentially pretend the curve we're working with is smooth.
+
+* Trivial canonical bundle
+
+Let now \( S \) be a projective surface with trivial canonical bundle.
+If \( C \) is a curve on \( S \) we know from the above that
+\[
+2g(\widetilde C)
+= [C]^2 + 2.
+\]
+Let \( \omega \) be the first Chern class of an ample line bundle on \( S \).
+Then \( \deg_\omega C = \omega \cdot C \in \mathbf Z \) is a positive integer.
+We also know that
+\[
+\|C\|^2 = (\deg_\omega C)^2 - [C]^2.
+\]
+Then we're looking at the ratio
+\[
+\frac{\langle C, \omega \rangle^2 - \|C\|^2 + 2}{\langle C, \omega \rangle}
+\]
+for which we'd like a lower bound.
+
+Writing \( [C] = \frac12 \langle C, \omega \rangle \omega + [C]_p \) we get
+\[
+\|C\|^2 = \frac12 \langle C, \omega \rangle^2 + \|C_p\|^2.
+\]
+
+math.SE points out that (a) an elliptic curve in an abelian variety is a subgroup (see Milne's notes) and (b) that simple abelian varieties -- that is, ones without any sub-abelian varieties -- exist.
+Therefore there really do exist abelian varieties where a sequence of curves like we're looking for exists.

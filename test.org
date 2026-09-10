@@ -1,0 +1,7 @@
+#+startup: latexpreview
+
+Hi there. Does math like \( 1 + 2 = 3 \) work?
+How about things like
+\[
+\frac{1}{2\pi i} \int_\gamma \frac{dz}{z - p} = I(\gamma, p)
+\]

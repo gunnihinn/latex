@@ -1,0 +1,252 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{lmodern}
+\linespread{1.1}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage{textcomp}
+\usepackage{bookmark}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+
+\usepackage{tikz-cd}
+\usepackage{color}
+
+\newtheorem{theo}{Theorem}
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem{lemm}[theo]{Lemma}
+\newtheorem{coro}[theo]{Corollary}
+\theoremstyle{definition}
+\newtheorem{defi}[theo]{Definition}
+\newtheorem{ques}[theo]{Question}
+\newtheorem{exam}[theo]{Example}
+\newtheorem{cexam}[theo]{Counterexample}
+
+\allowdisplaybreaks
+
+\newcounter{para}[section]
+\def\p{%
+\medskip%
+\noindent%
+\stepcounter{para}%
+\textbf{\S\thepara}\quad
+}
+
+
+
+\newcommand{\kk}[1]{\mathbb{#1}}
+\newcommand{\cc}[1]{\mathcal{#1}}
+
+\def\^#1{^{[#1]}}
+\def\qandq{\quad\text{and}\quad}
+\def\ov#1{\overline{#1}}
+
+\def\empty{\varnothing}
+\def\eps{\varepsilon}
+\def\lra{\longrightarrow}
+
+\def\NN{\mathbf{N}}
+\def\ZZ{\mathbf{Z}}
+\def\QQ{\mathbf{Q}}
+\def\RR{\mathbf{R}}
+\def\CC{\mathbf{C}}
+\def\PP{\mathbf{P}}
+
+\DeclareMathOperator{\td}{td}
+\DeclareMathOperator{\ch}{ch}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Img}{Im}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sgn}{sgn}
+
+\newcommand{\ext}[1]{\bigwedge{}^{\!\!#1}\,}
+
+% Projective spaces
+\newcommand{\PC}[1]{\PP(\CC^{#1})}
+\newcommand{\PV}[1]{\PP(#1)}
+
+\def\<{\langle}
+\def\>{\rangle}
+\def\d{\mathrm{d}}
+
+\def\curv{\frac i{2\pi}\Theta}
+
+\newtheorem{question}{Question}
+
+\author{Gunnar Þór Magnússon}
+\date{\today}
+\title[The complex projective space without tears or local coordinates]{The complex projective space\\without tears or local coordinates}
+
+\def\pd#1#2{\frac{\partial{#1}}{\partial{#2}}}
+
+\begin{document}
+
+\maketitle
+
+
+Back in 2021, while looking for little things that could prop up my mental health during COVID like a folded piece of paper leveling a table, I saw \href{https://www.youtube.com/watch?v=deppJ2q_5a0}{Heather Macbeth's talk} about formalizing that the sphere is a manifold in Lean.
+The talk is very nice.
+Heather's insight is that it's easier to formalize the sphere when we pick more general local charts than usual; instead of using the given coordinates on the ambient space we avoid picking coordinates.
+Today we're going to follow the same general style while talking about the complex projective space.
+We will prove it is a complex manifold, construct the Fubini--Study metric, and calculate its curvature, all without using local coordinates.
+
+
+
+
+\begin{defi}
+If $V$ is a complex vector space, then the \emph{projective space} on $V$ is the set $\PV{V}$ of complex lines through the origin in $V$.
+\end{defi}
+
+If $\ell \subset V$ is a line we can parametrize it as $\ell = \{ t v + w \mid t \in \CC, v, w \in V, v \not= 0 \}$.
+If the origin is on the line there is some $t$ such that $t v + w = 0$, or $w = - t v$, so the line is in fact parametrized simply as $\ell = \{ \CC v \mid v \not= 0 \}$.
+If we can take $w = 0$ it is conversely clear that the origin is on the line.
+As a set we therefore have
+\[
+\PV{V} = \{ \CC v \mid v \in V \setminus \{0\} \}.
+\]
+
+
+\begin{prop}
+As a set, $\PV V \cong (V \setminus \{0\}) / \CC$, where $\CC$ acts by multiplication on $V$.
+\end{prop}
+
+\begin{proof}
+There is a map
+\[
+V \setminus \{0\}
+\longrightarrow
+\PV{V},
+\quad
+v \mapsto \CC v
+\]
+that is constant on the fibers of the projection $V \setminus \{0\} \to (V \setminus \{0\}) / \CC$, whence we get a map $(V \setminus \{0\}) / \CC \to \PV V$.
+This map is injective, for if two elements map to the same one they must be on the same line through the origin in $V$ and therefore be complex multiples of one another.
+It is also surjective because the projection and original map from $V \setminus \{0\}$ are both surjective.
+\end{proof}
+
+This identification gives some hints about how we can put a complex manifold structure on $\PV{V}$:
+The set $V \setminus \{0\}$ is a complex manifold, and the action by $\CC$ is holomorphic and fairly nice, so the quotient should be a complex manifold.
+This works out by general theory once we verify some details.
+
+
+\begin{prop}
+The set $(V \setminus \{0\}) / \CC$ is a complex manifold.
+\end{prop}
+
+\begin{proof}
+First off the action by $\CC$ on $V \setminus \{0\}$ is holomorphic and without fixed points, for if $t v = v$ for all $v \in \CC$ then $v = 0$.
+Now pick a Hermitian inner product on $V$ to get a norm.
+Let $K$ and $K'$ be compact sets in $V \setminus \{0\}$ and consider
+\[
+L = \{ t \in \CC \mid t K \cap K' \not= \empty \}.
+\]
+Since $K$ and $K'$ are compact there are real numbers $0 < m,M$ such that $m = \inf_{v \in K} \|v\|$ and $M = \sup_{v \in K'} \|v\|$.
+If $|t| > M / m$ then
+\[
+\| t v\|
+> \frac Mm \|v\|
+\geq \frac Mm m
+= M
+\]
+for any $v \in K$, so we cannot have $v \in K'$.
+Therefore $|t| \leq M/m$ for any $t \in L$, so $L$ is bounded.
+
+Now let $(t_n)$ be a sequence of elements of $L$ that converges to $t$.
+As $t_n K \cap K' \not= 0$ for every $n$, we can find sequences $v_n \in K$ and $w_n \in K'$ such that $t_n v_n = w_n$ for all $n$.
+Since $K'$ is compact the sequence $(w_n)$ has a subsequence $(w_{n_m})$ that converges to an element $w \in K'$.
+The corresponding sequence $(v_{n_m})$ in $K$ then itself has a subsequence $(v_{n_{m_j}})$ that converges to an element $v \in K$.
+It follows that $t v = w$, so $t \in L$.
+
+Therefore $L$ is closed and bounded and thus compact.
+The group $\CC$ then acts holomorphically, freely and properly on $V \setminus \{0\}$, so the quotient is a complex manifold by the quotient manifold theorem.
+\end{proof}
+
+
+That's great stuff.
+Since there's a set bijection between the projective space and the underlying set of this manifold, we get a complex structure on the projective space.
+This does come at some cost though.
+For one it's not easy to describe local charts on this manifold.
+We're going to try something different to do that.
+
+Think about how the usual coordinate charts for the projective space are set up.
+We place ourselves in $\CC^{n+1}$ and look at the sets
+\[
+U_j = \{ (z_0, \ldots, 1, \ldots z_n) \in \CC^{n+1} \mid z_j = 1 \}.
+\]
+These are closed and biholomorphic to $\CC^n$.
+We map these to the sets
+\[
+V_j = \{ [z_0 : \cdots : z_n] \in \PP^n \mid z_j \not= 0 \}
+\]
+simply by sending each vector to the line it defines.
+There's an inverse map defined by $[z] \mapsto (z_0 / z_j, \ldots, 1, \ldots, z_n/z_j)$, and the change of coordinate maps are holomorphic, so we get local charts on $\PP^n$.
+We plan to do essentially the same thing now but without reference to local coordinates.
+
+First note that the sets $U_j$ can be defined as $\lambda_j^{-1}(1)$, where $\lambda_j : \CC^{n+1} \to \CC$ is the $j$-th coordinate functional.
+We don't have coordinates so we can't pick special functionals, but we can instead just take any old nonzero element of the dual space.
+We thus define the sets
+\[
+U_\lambda = \lambda^{-1}(1) \subset V \setminus \{0\}
+\]
+for $\lambda \in V^* \setminus \{0\}$.
+Geometrically these are hyperplanes that do not contain the origin.
+Similarly we can define the sets 
+\[
+V_\lambda = \{ \ell \in \PV V \mid \lambda(\ell) \not= 0 \}.
+\]
+These are well-defined, because if $\ell = \CC v$ and $w = \mu v$ then $\lambda(w) = \mu \lambda(v) \not= 0$ if $\lambda(v) \not= 0$.
+We now define a map $U_\lambda \to V_\lambda$ by $v \mapsto \CC v$.
+
+This map has an inverse:
+For every line $\ell \in V_\lambda$ there is a unique vector $v \in \ell$ such that $\lambda(v) = 1$ (if $\ell = \CC w$ then $v = w/\lambda(w)$), which defines a map $V_\lambda \to U_\lambda$.
+The composite $U_\lambda \to V_\lambda \to U_\lambda$ is clearly the identity, and so is $V_\lambda \to U_\lambda \to V_\lambda$.
+
+Now let $\lambda, \mu \in V^* \setminus \{0\}$ and let's calculate the transition function from $U_\lambda$ to $U_\mu$.
+We first have to argue that $V_\lambda \cap V_\mu \not= \empty$.
+The complement of that set is the set of lines $\ell$ such that $\lambda(\ell) = 0$ or $\mu(\ell) = 0$.
+In $V$ this corresponds to the vectors in $\Ker \lambda \cup \Ker \mu$.
+Picking a vector in $V \setminus (\Ker \lambda \cup \Ker \mu)$ then gives a line $\ell$ in $V_\lambda \cap V_\mu$.
+Let's now write $f_\lambda : U_\lambda \to V_\lambda$ for the map that sends a vector to the line it defines, and similarly write $f_\mu : U_\mu \to V_\mu$.
+The transition function between the two charts is then
+\[
+f_\lambda^{-1}(V_\lambda \cap V_\mu)
+\longrightarrow f_\mu^{-1}(V_\lambda \cap V_\mu),
+\quad
+v \mapsto \frac{1}{\mu(v)} v.
+\]
+This is a linear function, which is then holomorphic, so we have a complex manifold.
+
+We have come up with two ways to define a complex manifold structure on the projective space.
+Are they the same structure?
+Eventually it turns out they are, as any compact K\"ahler manifold that looks enough like the projective space is the projective space, but it would be nice to have a more elementary way to see that. 
+
+\begin{prop}
+The manifold $\PV V$ is compact and connected.
+\end{prop}
+
+\begin{proof}
+Picking an inner product on $V$ we get a continuous surjective map $S(V) \to \PV V$ by restricting the quotient map, and since the sphere $S(V)$ is compact and connected then so is $\PV V$.
+\end{proof}
+
+
+
+
+
+
+
+
+
+\end{document}

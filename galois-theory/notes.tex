@@ -1,0 +1,118 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{lmodern}
+\linespread{1.1}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage[normalem]{ulem}
+\usepackage{textcomp}
+\usepackage{hyperref}
+\usepackage{tikz-cd}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+
+\newtheorem{theo}{Theorem}[section]
+\newtheorem{prop}[theo]{Proposition}
+\newtheorem*{lemm}{Lemma}
+\newtheorem{coro}[theo]{Corollary}
+\newtheorem*{coro*}{Corollary}
+\theoremstyle{definition}
+\newtheorem{defi}[theo]{Definition}
+\newtheorem{exam}[theo]{Example}
+\newtheorem{exer}[theo]{Exercise}
+\newtheorem*{rema}{Remark}
+
+\newcommand{\kk}[1]{\mathbb{#1}}
+\newcommand{\cc}[1]{\mathcal{#1}}
+
+\def\eps{\varepsilon}
+\def\empty{\varnothing}
+
+\def\ov#1{\overline{#1}}
+
+\def\CC{\mathbf{C}}
+\def\EE{\mathcal{E}}
+\def\FF{\mathcal{F}}
+\def\NN{\mathbf{N}}
+\def\RR{\mathbf{R}}
+\def\QQ{\mathbf{Q}}
+\def\ZZ{\mathbf{Z}}
+\def\PP{\mathbf{P}}
+
+\def\F{\mathsf{Fix}}
+\def\G{\mathsf{Aut}}
+
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Img}{Im}
+\DeclareMathOperator{\id}{id}
+
+\DeclareMathOperator{\Fld}{\mathsf{Fld}}
+\DeclareMathOperator{\Grp}{\mathsf{Grp}}
+
+\title{Notes on Galois theory}
+\author{Gunnar \TH\'or Magn\'usson}
+
+
+\begin{document}
+
+\maketitle
+
+
+
+\section{A tale of two functors}
+
+Let's consider a field $F$, which we'll suppose is of characteristic zero, and an extension $E/F$.
+Then it contains $\QQ$ as a subfield, and possibly other subfields.
+It also has a an automorphism group $\Aut E/F$.
+We can then consider two categories:
+\begin{enumerate}
+\item
+The objects of $\Fld$ are subfields $F \subset K \subset E$, and its arrows are field morphisms.
+Those are necessarily injective.
+
+\item
+The objects of $\Grp$ are subgroups of $\Aut E/F$, and its arrows are inclusions.
+\end{enumerate}
+These categories are very simple.
+They are just posets.
+
+We also have a pair of functors $\G : \Fld \to \Grp$ and $\F : \Grp \to \Fld$ ($\G$ for ``group'' and $\F$ for ``field'').
+On objects they are defined by:
+\begin{enumerate}
+\item
+$\G(K)$ is the set of automorphisms $\sigma$ of $E/F$ that fix the subfield $K$.
+
+\item
+$\F(G)$ is the set of elements $x$ of $E$ that are fixed by $G$.
+\end{enumerate}
+These take arrows to arrows, as we can check, so they are functors.
+They satisfy that $K \subset \F(G)$ if and only if $G \subset \G(K)$:
+
+Suppose that $K \subset \F(G)$ for some field $K$ and group $G$.
+We want to show that then $G \subset \G(K)$.
+Let then $\sigma \in G$ and $x \in K$.
+Since $K \subset \F(G)$ then $\sigma(x) = x$, so $\sigma$ fixes $K$.
+
+Conversely, suppose that $G \subset \G(K)$, and let's show that $K \subset \F(G)$.
+Pick $x \in K$ and $\sigma \in G$.
+Since $G \subset \G(K)$ then $\sigma(x) = x$, so $x \in \F(G)$.
+
+In poset form this can be written as $K \leq \F(G)$ if and only if $G \leq \G(K)$.
+Since there is at most one morphism between any two objects in a poset, this means that $\Hom(K, \F(G)) = \Hom(G, \G(K))$.
+Modulo taking an opposite category, this means that $\F$ and $\G$ form an adjoint pair of functors.
+
+We clearly have $K \subset \F(\G(K))$ for any field $K$.
+
+\begin{defi}
+An extension $E/F$ is \emph{Galois} if $F = \F(\G(F))$.
+\end{defi}
+
+
+
+\end{document}
