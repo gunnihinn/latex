@@ -29,6 +29,9 @@
 \newtheorem{exam}[theo]{Example}
 \newtheorem{rema}[theo]{Remark}
 
+\numberwithin{equation}{subsection}
+\newcounter{subtheo}[theo]
+
 \newcommand{\kk}[1]{\mathbb{#1}}
 \newcommand{\cc}[1]{\mathcal{#1}}
 
@@ -880,7 +883,7 @@ The Riemann Hypothesis is that $|\alpha_i|^2 = p$.
 The ideas of Artin extend to the study of the integral closure of $\FF_p[X]$ in some finite separable extension $K$ of $\FF_p[X]$.
 One can define exactly as in \eqref{3.2.2} and \eqref{3.2.3} the corresponding $\zeta$ and $Z$ functions, and ask the following questions.
 
-% TODO: Check p.16 for counters that use \ref{ch:3.5}
+\marginpar{Check p.16 for counters that use \ref{ch:3.5}}
 \begin{enumerate}
 \item
 \label{3.5.1}
@@ -1444,7 +1447,7 @@ R_S = R_S(F)
 = \{ x \in F \mid v(x) \leq 1 \}
 \end{equation}
 is a subring of $F$, and is independent of the choice of $v \in S$, by \eqref{4.1.3.2}.
-% TODO: Fix \eqref above to point to something that makes sense
+\marginpar{TODO: Fix eqref to point to something that makes sense}
 It is called the \emph{valuation ring of $F$ at $S$}, or the \emph{ring of integers at $S$}, its elements being called \emph{integers at $S$}.
 
 
@@ -1790,7 +1793,7 @@ Thus we have shown:
 
 \begin{prop}
 \label{4.6.9}
-If $K/F$ is a finite normal extension of global fields with Galois group $G$, and $S$ is a discrete spot on $F$ which is unramified over $K$\footnote{Transscriber: The original text says ``and $S$ is a discrete spot on $S$ which is unramified over $F$'', which we believe is incorrect.} then the reduction homomorphism
+If $K/F$ is a finite normal extension of global fields with Galois group $G$, and $S$ is a discrete spot on $F$ which is unramified over $K$\footnote{Transcriber: The original text says ``and $S$ is a discrete spot on $S$ which is unramified over $F$'', which we believe is incorrect.} then the reduction homomorphism
 $$
 \{ \sigma \in G \mid \sigma(T) = T \}
 \longrightarrow
@@ -1848,6 +1851,208 @@ The SMR for $\Omega_p$ provides a link between the corresponding unit discs in t
 
 \subsection{Normalized valuations}
 \label{ch:4.7}
+
+We now consider the theory of valuations applied to global fields.
+Let $K$ be a global field, $P(K)$ the set of non-trivial spots on $K$, and $S \in P(K)$.
+
+If $S$ is discrete, let $q_S$ denote the order of the finite residue field $K(S)$.
+The valuation
+\begin{equation}
+\label{4.7.1}
+x \mapsto q_S^{-\ord_S(x)}
+\end{equation}
+on $K$ which represents the spot $S$ (see \ref{ch:4.5}) is called the \emph{normalised valuation} of $S$, and is denoted by $x \mapsto |x|_S$.
+
+If on the other hand $S$ is archimedian (so that $K$ is a number field) then $S$ extends the infinite spot on $\QQ$, and $K_S$ is a finite extension of $\RR$.
+There are two cases to consider.
+
+\stepcounter{equation}
+\stepcounter{theo}
+\stepcounter{theo}
+\stepcounter{subtheo}
+\label{4.7.2.1}
+\noindent
+(\theequation.\thesubtheo) \textbf{Case 1.}
+The inclusion $\RR \to K_S$ is a continuous algebraic isomorphism.
+In this case $S$ is called a \emph{real} spot, and the valuation on $K_S$ (and by restriction on $K$) which corresponds under this isomorphism to the absolute value $x \mapsto |x|$ on $\RR$ is denoted by $x \mapsto |x|_S$ and is called the \emph{normalised valuation} of $S$ and does represent the spot $S$.
+
+\stepcounter{subtheo}
+\label{4.7.2.2}
+\noindent
+(\theequation.\thesubtheo) \textbf{Case 2.}
+The inclusion $\RR \to K_S$ is continuous, and is algebraically isomorphic to the inclusion $\RR \to \CC$.
+By uniqueness of valuations on finite extensions of complete fields \eqref{4.2.1} it follows that there is a continuous algebraic isomorphism from $K_S$ to $\CC$ which is the identity on $\RR$.
+The function $x \mapsto |x|_S$ from $K_S$ to $\RR$ which corresponds under this isomorphism to the function $x \mapsto |x|^2$ on $\CC$ is not a valuation as it fails to satisfy \eqref{4.1.1.2}.
+However it does satisfy the inequality
+\[
+|x + y|_S \leq 2(|x|_S + |y|_S)
+\quad
+\text{for all $x, y \in \CC$}
+\]
+or equivalently the function $x \mapsto |x|_S^r$ is a valuation on $K_S$ for $0 < r \leq 1/2$ and any such valuation represents the spot $S$.
+In this case, $S$ is called a \emph{complex} spot, and the function $x \mapsto |x|_S$ is often called the \emph{normalised valuation} of $S$.
+
+\begin{lemm}
+\label{4.7.3}
+Let $K$ be a global field and $L/K$ a finite separable extension.
+If $S \in P(K)$ and $T \mid S$ then
+\[
+|x|_T = \bigl| N_{L_T / K_S}(x) \bigr|_S
+\quad
+\text{for all $x \in L_T$}.
+\]
+\end{lemm}
+
+\begin{proof}
+If $S$ is archimedian then $L_T / K_S$ is isomorphic to one of the extensions $\RR / \RR$, $\CC / \RR$ or $\CC / \CC$ in which case the result is trivially true.
+
+Suppose then that $S$ is discrete.
+By \eqref{4.2.1} we know that there is a real number $r > 0$ such that $|x|_T = |N_{L_T / K_S}(x)|_S^r$ for all $x \in L_T$.
+Let $f$ be the relative degree $\deg(L(T) / K(S))$ and $e$ the ramification index of $T$ over $S$, so that $q_T = q_S^f$ and $\ord_T(x) = e \ord_S(x)$.
+
+If $x$ is an element of $K_S$ then we have $|x|_T = q_T^{-\ord_T(x)} = q_S^{-ef \ord_S(x)} = |x|_S^n$ since $ef = n$ by \ref{4.6.6}.
+But in this case, $N_{L_T / K_S}(x) = x^n$, so it follows $r = 1$.
+\end{proof}
+
+
+\begin{coro}
+\label{4.7.4}
+If $K$ is a global field, $L/K$ a finite separable extension and $S \in P(K)$, then
+\[
+\prod_{T \mid S} |x|_T = | N_{L/K}(x) |_S.
+\]
+\end{coro}
+
+\begin{proof}
+Immediate from \ref{4.7.3} and 4.2.11.\marginpar{Transcriber: 4.2.11 does not exist in the original.}
+\end{proof}
+
+This leads to the \emph{Artin--Whaples} formula.\footnote{\fnfifo}
+
+\begingroup
+\newcounter{savedeq}
+\setcounter{savedeq}{\value{equation}}
+\numberwithin{equation}{theo}
+\begin{theo}
+\label{4.7.5}
+If $K$ is a global field, then for any $x \in K^*$ we have
+\begin{align}
+|x|_T &= 1 \quad\text{for almost all $T \in P(K)$,}
+\label{4.7.5.1}
+\\
+\prod_{T \in P(K)} |x|_T &= 1.
+\label{4.7.5.2}
+\end{align}
+\end{theo}
+\numberwithin{equation}{subsection}
+\setcounter{equation}{\value{savedeq}}
+\endgroup
+
+
+\begin{proof}
+By definition, $K$ is a finite separable extension of $F$, where $F$ is either $\QQ$ or $\FF_p(X)$.
+As usual the proof follows from the result for $K = F$.
+
+If $x$ is an element of $K$, then there exist elements $a_0, \ldots, a_{n-1}$ such that $x^n + a_{n-1} x^{n-1} + \cdots + a_0 = 0$.
+Since \eqref{4.7.5.2} is trivially true for $K = F$ (by \ref{4.1.8} or \ref{4.1.9}) we see that $\{a_0, \ldots, a_{n-1}\} \subset R_S$ for almost all spots $S \in P(F)$.
+\marginpar{$\RR_S$?}
+From \ref{4.4.1} and the fact that each element of $P(F)$ admits only a finite number of extensions to $K$ by \eqref{4.2.3} we see that $x \in R_T$ for almost all $T \in P(K)$.
+Similarly $x^{-1} \in R_T$ for almost all $T \in P(K)$, which proves \eqref{4.7.5.2}.
+
+By using \ref{4.7.3} we see that
+\begin{align*}
+\prod_{T \in P(K)} |x|_T
+&= \prod_{S \in P(F)\, T \mid S} |x|_T
+\\
+&= \prod_{S \in P(F)} |N_{K/F}(x)|_S
+\\
+&= 1
+\end{align*}
+since \eqref{4.7.5.2} is trivially true for $K = F$.
+\end{proof}
+
+Thus there is an ``infinite relation'' between the spots on $K$.
+However, there can be no finite relation between them, as we now show by using the \emph{Weak Approximation Theorem}:\footnote{\fnfifi}
+
+
+\begin{theo}
+\label{4.7.6}
+Let $v_1, \ldots, v_n$ be a finite set of inequivalent non-trivial valuations on a field $F$.
+Then for any $x_1, \ldots, x_n \in F$ and any $\epsilon > 0$ there exists an $x \in F$ such that $v_i(x - i_x) < \epsilon$ for all $i$.
+\end{theo}
+
+It is easy to show that such an $x$ can be chosen non-zero.
+
+\begin{coro}
+\label{4.7.7}
+Let $v_1, \ldots, v_n$ be a finite set of inequivalent non-trivial valuations on a field $F$.
+If $c_1, \ldots, c_n$ are real numbers such that
+\[
+\prod_{i=1}^n v_i(x)^{c_i} = 1
+\quad
+\text{for all $x \in F^*$}
+\]
+then $c_i = 0$ for all $i$.
+\end{coro}
+
+\begin{proof}
+Let $a = \sum_{c_i > 0} c_i$ and $b = - \sum_{c_i < 0} c_i$;\marginpar{Original has $c_i > 0$ in $b$} assume without loss of generality that $a$ is non-zero.
+Let $\epsilon$ be a real number such that $0 < \epsilon < 1$ and $\epsilon^a(1-\epsilon)^{-b} < 1$.
+By \ref{4.7.6} there exists an $x \in F^*$ such that
+\begin{align}
+\label{4.7.7.1}
+v_i(x) &< \epsilon \quad\text{if }c_i > 0,
+\\
+\notag
+v_i(x-1) &< \epsilon \quad\text{if } c_i < 0.
+\end{align}
+If $c_i < 0$ then we have $v_i(1) - v_i(x) < \epsilon$, so $v_i(x) > 1 - \epsilon$, i.e.,
+\begin{equation}
+\label{4.7.72}
+v_i(x)^{c_i} < (1-\epsilon)^{c_i}
+\quad
+\text{for $c_i < 0$}.
+\end{equation}
+Putting together \eqref{4.7.7.1} and \eqref{4.7.7.2} we obtain\marginpar{Orig says 4.7.12.1 and 4.7.12.2}
+\[
+\prod_i v_i(x)^{c_i} < \epsilon^a(1-\epsilon)^{-b} < 1
+\]
+which is a contradiction.
+\end{proof}
+
+The Artin--Whaples formula enables us to prove the following important result.
+
+\begin{prop}
+\label{4.7.8}
+If $L/K$ is a finite separable extension of global fields, then almost all spots on $K$ are unramified.
+\end{prop}
+
+\begin{proof}
+By taking the normal closure of $L/K$ if necessary, we can assume that $L/K$ is a normal extension, since a spot on $K$ which is unramified on $L$ is a fortiori unramified over any subfield of $L$ over $K$.
+Since all residue fields are finite, all extensions of residue fields are separable.
+
+Let $\alpha_1 \in L$ be a primitive element with minimum polynomial $f(X)$ of degree $n = \deg(L/K)$.
+Let $\alpha_1,\ldots,\alpha_n$ be the distinct roots of $f(X)$ in $L$.
+By \ref{4.7.5} $f(X) \in R_S[X]$ for almost all spots $S \in P(K)$ and so $\{\alpha_1, \ldots, \alpha_n\} \subset R_T$ for almost all $T \in P(L)$.
+Suppose that some $S$ is ramified so that $r = \deg(L(T) / K(S))$ is less than $m = \deg(L_T / K_S)$.
+Let $f_1(X)$ be the minimum polynomial of $\alpha_1$ over $K_S$ so that $\deg f_1(X) = m$ and the roots of $f_1(X)$ are in the set $\{\alpha_1, \ldots, \alpha_n\}$.
+Let $\bar g(X)$ be the minimum polynomial of $\rho(\alpha_1)$ over $K(S)$ which has degree less than or equal to $r$, so that $\rho f(X) = \bar g(X) \bar h(X)$ where $h(X)$ is some non-constant polynomial over $K(S)$.
+By Hensel's lemma \eqref{4.5.5}, $g(X)$ and $h(X)$ have a common factor since $f_1$ is irreducible over $K_S$, and since the roots of $\bar g(X)$ and $\bar h(X)$ (in $L(T)$) are of the form $\rho(\alpha_i)$ for some $i$, it follows that $\rho(\alpha_i) = \rho(\alpha_j)$ for some $i,j$ with $i \not= j$.
+If $D = \prod_{i \not= j} (\alpha_i - \alpha_j)$ \in R_T$ then $\rho(D) = 0$, and so $D \in m_T$.
+The element $D$ is non-zero since the roots of $f(X)$ are distinct.
+
+Hence we have shown that if a spot $T$ on $L$ is ramified, then either $\{a_0, \ldots, a_{n-1}\} \not\subset R_S$ (where $S$ is $T$ restricted to $K$) or $\{a_0 ,\ldots, a_{n-1}\} \subset R_S$ and $D \in m_T$.
+In either case the set of possibilities is finite by \ref{4.7.5} which proves the proposition.
+\end{proof}
+
+
+\begin{rema}
+\label{4.7.9}
+The element $D$ defined in \ref{4.7.8} is invariant under the Galois group of $L/K$ so it lies in $K$.
+It is called the \emph{discriminant} of the polynomial $f(X)$.
+The previous proposition thus shows that if $f(X) \in R_S[X]$ and $S$ is ramified, then $|D|_S < 1$.
+\end{rema}
+
 
 \section{Global fields}
 \label{ch:5}
